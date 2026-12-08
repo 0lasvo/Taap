@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Perfil{% endblock %}
+{% from "_avatar.html" import avatar_html %}
+{% block content %}
+<header class="page-head"><div><h1>Perfil</h1><p class="sub">Así te saluda Taap. Todo se guarda solo en esta computadora.</p></div></header>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="card text-center h-100"><div class="card-body p-4">
+      <div class="perfil-hero">{{ avatar_html(avatar, perfil, 96) }}</div>
+      <h2 class="h4 mt-3 mb-0">{{ perfil.nombre }}</h2>
+      <p class="text-body-secondary mb-3">{% if perfil.edad %}{{ perfil.edad }} años · {% endif %}nivel {{ s.nivel }}</p>
+      <div class="row g-2 text-center">
+        <div class="col-4"><div class="kpi-value fs-4">{{ s.racha }}</div><div class="small text-body-secondary">🔥 racha</div></div>
+        <div class="col-4"><div class="kpi-value fs-4">{{ s.horas }}</div><div class="small text-body-secondary">horas</div></div>
+        <div class="col-4"><div class="kpi-value fs-4">{{ v.dominadas }}</div><div class="small text-body-secondary">dominadas</div></div>
+      </div>
+    </div></section>
+  </div>
+  <div class="col-lg-8">
+    <section class="card"><div class="card-body">
+      <h2 class="card-title">Editar perfil</h2>
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <div class="row g-3">
+          <div class="col-sm-8"><label class="form-label" for="n">Nombre</label>
+            <input class="form-control" id="n" name="nombre" maxlength="40" value="{{ perfil.nombre }}" required></div>
+          <div class="col-sm-4"><label class="form-label" for="e">Edad</label>
+            <input class="form-control" id="e" type="number" name="edad" min="5" max="120" value="{{ perfil.edad or '' }}"></div>
+          <div class="col-12"><label class="form-label">Avatar</label>
+            {% with actual=perfil.avatar %}{% include "_avatar_picker.html" %}{% endwith %}</div>
+        </div>
+        <button class="btn btn-primary mt-4"><i class="bi bi-check2 me-1"></i> Guardar perfil</button>
+      </form>
+    </div></section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='perfil.js') }}"></script>{% endblock %}

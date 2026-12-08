@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% from "_avatar.html" import avatar_html %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div id="dash" data-api-serie="{{ url_for('api_dashboard_serie') }}" data-api-dia="{{ url_for('api_dia') }}"
+     data-api-sumar="{{ url_for('api_registro_sumar') }}" data-api-pronostico="{{ url_for('api_vocab_pronostico') }}"
+     data-meta="{{ s.meta }}" data-minimo="{{ s.minimo }}">
+
+{% if s.antes_inicio %}
+<div class="alert alert-info"><i class="bi bi-info-circle me-1"></i> Tu plan empieza el {{ s.inicio }}. Puedes cambiar la fecha en Ajustes.</div>
+{% endif %}
+
+<!-- ===== Hoy ===== -->
+<section class="card hoy-card mb-4">
+  <div class="card-body">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          {{ avatar_html(avatar, perfil, 52) }}
+          <div>
+            <div class="text-body-secondary small" data-saludo>Hola</div>
+            <h1 class="h3 m-0">{{ perfil.nombre.split()[0] }}</h1>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-4">
+          <div class="hoy-ring" aria-label="Minutos de hoy">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52"/>
+              <circle class="prog" cx="60" cy="60" r="52" style="stroke-dasharray:326.7;stroke-dashoffset:326.7" data-ring/>
+              <line class="min-mark" x1="103" y1="60" x2="117" y2="60" data-min-mark/>
+            </svg>
+            <div class="center"><b class="nums" data-hoy-total>{{ s.hoy }}</b><small>/ {{ s.meta }} min</small></div>
+          </div>
+          <div class="hoy-info">
+            <div class="fw-semibold mb-1" data-hoy-msg></div>
+            <div class="small text-body-secondary">Nivel <b class="text-body">{{ s.nivel }}</b>{% if s.sig_nivel %} · ~{{ s.horas_sig }} h para <b class="text-body">{{ s.sig_nivel }}</b>{% endif %}</div>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <div class="input-group input-group-sm w-auto">
+                <select class="form-select form-select-sm" data-quick-pomo-skill aria-label="Habilidad del Pomodoro">
+                  {% for k, name in SKILLS %}<option value="{{ k }}">{{ name.split(' (')[0] }}</option>{% endfor %}
+                </select>
+                <button class="btn btn-primary" type="button" data-quick-pomo><i class="bi bi-play-fill"></i> Pomodoro</button>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary" type="button" data-pomo-popout title="Ventana flotante"><i class="bi bi-pip"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <span class="kpi-label">Registro rápido de hoy</span>
+          <span class="small text-body-secondary">Toca + para sumar minutos</span>
+        </div>
+        <div class="quick-grid" data-quick></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KPIs ===== -->
+<section class="row g-3 mb-4">
+  {% for icon, label, value, sub, key in [
+    ('bi-fire', 'Racha actual', s.racha, 'días seguidos', 'racha'),
+    ('bi-award', 'Mejor racha', s.racha_max, 'días', ''),
+    ('bi-hourglass-split', 'Horas totales', s.horas, s.dias_cumplidos ~ ' días cumplidos', 'horas'),
+    ('bi-graph-up', 'Promedio 7 días', s.prom7, 'min/día', 'prom7')] %}
+  <div class="col-6 col-lg-3">
+    <div class="card h-100 kpi-card"><div class="card-body d-flex gap-3 align-items-start">
+      <div class="kpi-icon"><i class="bi {{ icon }}"></i></div>
+      <div><div class="kpi-label">{{ label }}</div><div class="kpi-value" {% if key %}data-kpi="{{ key }}"{% endif %}>{{ value }}</div><div class="small text-body-secondary">{{ sub }}</div></div>
+    </div></div>
+  </div>
+  {% endfor %}
+  <div class="col-12">
+    <div class="card aprendizaje"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-3">
+        <h2 class="card-title m-0">Aprendizaje real <span class="tip" tabindex="0" data-tip="Los minutos miden esfuerzo. Estas cifras miden resultado: cuánto recuerdas y produces de verdad.">i</span></h2>
+        <span class="small text-body-secondary">{% if ap.nivel_test %}Nivel confirmado por test: <b class="text-body">{{ ap.nivel_test }}</b> ({{ ap.fecha_test }}){% else %}Sin test de nivel todavía · <a href="{{ url_for('hitos') }}">registrar uno</a>{% endif %}</span>
+      </div>
+      <div class="row g-3">
+        {% for valor, sufijo, etiqueta, ayuda, estado in [
+          (ap.retencion, '%', 'Retención (30 días)', 'Repasos que recordaste (Difícil, Bien o Fácil). Lo sano está entre 85 y 90 %. Si baja de 80 %, reduce las palabras nuevas por día.', ('' if ap.retencion is none else 'ok' if ap.retencion >= 85 else 'warn' if ap.retencion >= 75 else 'bad')),
+          (ap.retencion_madura, '%', 'Retención madura', 'Lo mismo, pero solo con palabras que ya aguantaban 21 días o más. Es la mejor señal de memoria a largo plazo.', ('' if ap.retencion_madura is none else 'ok' if ap.retencion_madura >= 85 else 'warn' if ap.retencion_madura >= 75 else 'bad')),
+          (ap.estables, '', 'Palabras estables', 'Palabras que recuerdas con intervalos de 21 días o más.', ''),
+          (ap.produccion, '%', 'Precisión al escribir', 'Aciertos en los retos «Escribir» y «Completar frases» (últimos 30 días): producir, no solo reconocer.', ''),
+          (ap.atascadas, '', 'Atascadas', 'Palabras que olvidaste 4 veces o más. Escríbeles una frase propia en la tarjeta.', ('bad' if ap.atascadas else 'ok'))] %}
+        <div class="col-6 col-lg">
+          <div class="metrica {{ estado }}">
+            <div class="kpi-label">{{ etiqueta }} <span class="tip" tabindex="0" data-tip="{{ ayuda }}">i</span></div>
+            <div class="kpi-value">{% if valor is none %}<span class="text-body-secondary">—</span>{% else %}{{ valor }}{{ sufijo }}{% endif %}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if ap.atascadas %}<a class="small" href="{{ url_for('vocab_palabras', estado='atascadas') }}">Ver mis palabras atascadas →</a>{% endif %}
+      {% if not ap.repasos_30 %}<p class="small text-body-secondary mb-0 mt-2">Aparecerán cuando empieces a repasar palabras.</p>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-12">
+    <div class="card"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2">
+        <div><div class="kpi-label">Horas hacia C2 <span class="tip" tabindex="0" data-tip="Estimación por horas de estudio (Cambridge English). No mide tu nivel: para eso están los tests de Hitos y las métricas de aprendizaje real.">i</span></div><div class="kpi-value">{{ s.pct_c2 }}%</div></div>
+        <div class="small text-body-secondary">~{{ s.restantes }} h restantes ·
+          {% if s.fecha_c2 %}fecha estimada <b class="text-body">{{ s.fecha_c2 }}</b> a tu ritmo ({{ s.ritmo }} min/día){% else %}registra días para estimar tu fecha{% endif %}</div>
+      </div>
+      <div class="c2-track mt-2">
+        {% for lv in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] %}<span class="{{ 'on' if s.nivel in ['A1','A2','B1','B2','C1','C2'] and loop.index0 <= ['A1','A2','B1','B2','C1','C2'].index(s.nivel) else '' }}" title="{{ lv }}">{{ lv }}</span>{% endfor %}
+      </div>
+      <div class="bar thin mt-2"><div class="fill green" style="width: {{ s.pct_c2 }}%"></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===== Actividad ===== -->
+<section class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h2 class="card-title m-0">Actividad</h2>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Rango" data-rango>
+        <button type="button" class="btn btn-outline-secondary" data-dias="7">7 días</button>
+        <button type="button" class="btn btn-outline-secondary active" data-dias="30">30 días</button>
+        <button type="button" class="btn btn-outline-secondary" data-dias="90">3 meses</button>
+        <button type="button" class="btn btn-outline-secondary" data-dias="365">1 año</button>
+        <button type="button" class="btn btn-outline-secondary" data-dias="0">Todo</button>
+      </div>
+    </div>
+    <div class="row g-3 mb-3 text-center rango-kpis">
+      <div class="col-4"><div class="kpi-value fs-4 nums" data-r="horas">0</div><div class="small text-body-secondary">horas</div></div>
+      <div class="col-4"><div class="kpi-value fs-4 nums" data-r="activos">0</div><div class="small text-body-secondary">días activos</div></div>
+      <div class="col-4"><div class="kpi-value fs-4 nums" data-r="promedio">0</div><div class="small text-body-secondary">min/día promedio</div></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8"><div class="chart"><canvas id="chActividad"></canvas></div>
+        <p class="small text-body-secondary mt-1 mb-0"><i class="bi bi-hand-index"></i> Toca una barra para ver ese día · toca la leyenda para ocultar una habilidad.</p></div>
+      <div class="col-lg-4"><div class="chart"><canvas id="chHabilidades"></canvas></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Constancia ===== -->
+<section class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h2 class="card-title m-0">Constancia (últimas 18 semanas)</h2>
+      <div class="legend"><span class="sq"></span>nada <span class="sq l1"></span>&lt; mínimo <span class="sq l2"></span>mínimo <span class="sq l3"></span>½ meta <span class="sq l4"></span>meta</div>
+    </div>
+    <div class="heat">
+      <div class="heat-days"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div>
+      <div class="heat-weeks">
+      {% for col in s.heat %}
+        <div class="heat-col">
+          {% for c in col %}{% if c.lvl >= 0 %}<button type="button" class="sq l{{ c.lvl }}" data-dia="{{ c.iso }}" title="{{ c.fecha }}: {{ c.min }} min" aria-label="{{ c.fecha }}: {{ c.min }} min"></button>{% else %}<span class="sq lf"></span>{% endif %}{% endfor %}
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Vocabulario y tests ===== -->
+<section class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+      <div>
+        <h2 class="card-title mb-1">Vocabulario</h2>
+        <div class="small text-body-secondary"><b class="text-body nums">{{ v.pendientes }}</b> para repasar hoy · <b class="text-body nums">{{ v.nuevas_hoy }}</b> nuevas ·
+          <b class="text-body nums">{{ v.dominadas }}</b> dominadas de {{ '{:,}'.format(v.total).replace(',', '.') }}</div>
+      </div>
+      <div class="d-flex gap-2 flex-shrink-0">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('vocab_retos') }}"><i class="bi bi-controller"></i> Reto</a>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('vocab_estudiar') }}"><i class="bi bi-lightning-charge"></i> Estudiar</a>
+      </div>
+    </div>
+    <div class="chart chart-sm"><canvas id="chPronostico"></canvas></div>
+    <p class="small text-body-secondary mt-1 mb-0">Repasos que te tocan los próximos 7 días.</p>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="card-title">Resultados de tests</h2>
+    {% if s.charts.tests %}<div class="chart chart-sm"><canvas id="chTests"></canvas></div>
+    {% else %}<p class="text-body-secondary">Registra tus tests de nivel en <a href="{{ url_for('hitos') }}">Hitos</a> para ver tu evolución aquí.</p>{% endif %}
+  </div></div></div>
+</section>
+</div>
+
+<!-- ===== Detalle de un día ===== -->
+<div class="modal fade" id="diaModal" tabindex="-1" aria-labelledby="diaTitulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="diaTitulo">Día</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body" id="diaCuerpo"></div>
+    <div class="modal-footer"><a class="btn btn-primary" id="diaEditar" href="#"><i class="bi bi-pencil"></i> Editar este día</a></div>
+  </div></div>
+</div>
+
+<script id="chart-data" type="application/json">{{ {'tests': s.charts.tests, 'hoy': hoy} | tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

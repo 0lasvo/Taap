@@ -1,0 +1,22 @@
+{# Selector de avatar: presets con emoji, iniciales o una foto propia (se reduce en el navegador). #}
+<div class="avatar-picker" data-avatar-picker>
+  <input type="hidden" name="avatar" value="{{ actual }}" data-avatar-input>
+  <input type="hidden" name="foto" value="{{ actual if actual.startswith('data:') else '' }}" data-foto-input>
+  <div class="avatar-grid">
+    {% for id, icono, color in avatares %}
+    <button type="button" class="avatar-op {{ 'sel' if actual == id else '' }}" data-avatar="{{ id }}" aria-label="Avatar {{ id }}">
+      <span class="avatar" style="background:{{ color }}"><i class="bi {{ icono }}"></i></span></button>
+    {% endfor %}
+    <button type="button" class="avatar-op {{ 'sel' if actual == 'iniciales' else '' }}" data-avatar="iniciales" aria-label="Mis iniciales" title="Mis iniciales">
+      <span class="avatar avatar-ini" style="background:var(--yellow)" data-iniciales>{{ perfil.iniciales if perfil.completo else 'AB' }}</span></button>
+    <label class="avatar-op avatar-subir {{ 'sel' if actual.startswith('data:') else '' }}" title="Subir una foto">
+      {% if actual.startswith('data:') %}
+      <img class="avatar" src="{{ actual }}" alt="" data-foto-preview>
+      {% else %}
+      <span class="avatar" data-foto-preview-ph><i class="bi bi-camera"></i></span><img class="avatar" alt="" data-foto-preview hidden>
+      {% endif %}
+      <input type="file" accept="image/*" hidden data-foto-file>
+    </label>
+  </div>
+  <div class="form-text" data-foto-msg>Elige un avatar o sube una foto (se recorta y se reduce automáticamente).</div>
+</div>

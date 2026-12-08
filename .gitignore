@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# PyInstaller / instalador (se generan con construir_exe.bat)
+build/
+dist/
+Output/
+*.zip
+
+# Datos del usuario (se crean al usar la app en modo proyecto)
+datos/
+respaldos/
+instance/
+*.db
+*.db-journal
+*.sqlite3
+
+# Credenciales de Google (contiene client_secret); ver google_client.example.json
+google_client.json
+token*.json
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Registrar día{% endblock %}
+{% set TIPS = {
+  'vocab': 'Aprender palabras. Si estudias en Vocabulario (Anki) de esta app, los minutos se suman solos.',
+  'listening': 'Escucha activa: audios, videos, shadowing o dictados.',
+  'reading': 'Leer en inglés: libros graduados, artículos, noticias.',
+  'speaking': 'Hablar: tutor, conversación, grabarte o practicar con una IA de voz.',
+  'writing': 'Escribir: diario, mensajes o ensayos (mejor si alguien te corrige).',
+  'gramatica': 'Reglas y ejercicios de gramática.',
+  'pasivo': 'Inglés de fondo: series, podcasts, videojuegos.'
+} %}
+{% set NCOLS = SKILLS | length + 5 %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Registrar día</h1>
+    <p class="sub">Los minutos del Pomodoro y de Vocabulario se suman solos.</p>
+  </div>
+  <form method="get" class="d-flex align-items-center gap-2">
+    <a class="btn btn-icon" href="{{ url_for('registro', fecha=prev) }}" title="Día anterior"><i class="bi bi-chevron-left"></i></a>
+    <input class="form-control" type="date" name="fecha" value="{{ e.fecha.isoformat() }}" max="{{ hoy_iso }}" data-autosubmit aria-label="Fecha a registrar">
+    {% if not es_hoy %}<a class="btn btn-icon" href="{{ url_for('registro', fecha=next) }}" title="Día siguiente"><i class="bi bi-chevron-right"></i></a>{% endif %}
+    {% if not es_hoy %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('registro') }}">Hoy</a>{% endif %}
+  </form>
+</header>
+
+<section class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-2">
+      <h2 class="card-title m-0">{{ 'Hoy' if es_hoy else 'Día' }} · {{ e.fecha.strftime('%d/%m/%Y') }}</h2>
+      <span class="small text-body-secondary">Minutos por habilidad. Deja en 0 lo que no hiciste.</span>
+    </div>
+
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="fecha" value="{{ e.fecha.isoformat() }}">
+      <input type="hidden" name="version" value="{{ e.actualizado or '' }}">
+
+      <div class="table-responsive">
+        <table class="table reg-input">
+          <thead><tr>
+            {% for k, name in SKILLS %}<th>{{ name.split(' (')[0] }} <span class="tip" tabindex="0" data-tip="{{ TIPS[k] }}">i</span></th>{% endfor %}
+            <th>Total</th>
+          </tr></thead>
+          <tbody><tr>
+            {% for k, name in SKILLS %}
+            <td><input class="form-control mins" type="number" name="{{ k }}" min="0" max="1440" step="5" inputmode="numeric"
+                       value="{{ e[k] or 0 }}" aria-label="{{ name }} (minutos)"></td>
+            {% endfor %}
+            <td class="tot-cell"><b id="totalLive">0</b> <small class="text-body-secondary">min</small></td>
+          </tr></tbody>
+        </table>
+      </div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-sm-4">
+          <label class="form-label" for="fase">Fase <span class="tip" tabindex="0" data-tip="Etapa del plan en la que estás (ver Guía).">i</span></label>
+          <select class="form-select" id="fase" name="fase">{% for f in FASES %}<option {{ 'selected' if e.fase == f else '' }}>{{ f }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="nuevas">Palabras nuevas <span class="tip" tabindex="0" data-tip="Palabras NUEVAS aprendidas hoy (los repasos no cuentan). Se llena sola al estudiar en Vocabulario.">i</span></label>
+          <input class="form-control" id="nuevas" type="number" name="anki_nuevas" min="0" placeholder="0" value="{{ e.anki_nuevas if e.anki_nuevas is not none else '' }}">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="energia">Energía / foco <span class="tip" tabindex="0" data-tip="1 = muy disperso, 5 = muy enfocado. Opcional.">i</span></label>
+          <select class="form-select" id="energia" name="energia">
+            <option value="">—</option>
+            {% for n, t in [(1, '1 · muy disperso'), (2, '2 · disperso'), (3, '3 · normal'), (4, '4 · enfocado'), (5, '5 · muy enfocado')] %}
+            <option value="{{ n }}" {{ 'selected' if e.energia == n else '' }}>{{ t }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="notas">Notas <span class="fw-normal">(opcional)</span></label>
+          <input class="form-control" id="notas" type="text" name="notas" maxlength="1000" placeholder="¿Qué funcionó hoy? ¿Qué te distrajo?" value="{{ e.notas or '' }}">
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 flex-wrap mt-4">
+        <div class="bar flex-grow-1" style="min-width: 140px"><div class="fill" id="totalFill" style="width:0%"></div>
+          <div class="mark" style="left: {{ [100, (minimo / meta * 100) | round] | min }}%" title="Mínimo: {{ minimo }} min"></div></div>
+        <span id="totalBadge" class="badge rounded-pill" data-min="{{ minimo }}" data-meta="{{ meta }}"></span>
+        <button class="btn btn-primary"><i class="bi bi-check2 me-1"></i> Guardar día</button>
+      </div>
+      <p class="small text-body-secondary mt-2 mb-0">Mínimo para mantener la racha: <b>{{ minimo }} min</b> · Meta ideal: <b>{{ meta }} min</b></p>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-body">
+    <h2 class="card-title">Días registrados</h2>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Fecha</th><th>Fase</th>{% for k, name in SKILLS %}<th>{{ name.split(' (')[0] }}</th>{% endfor %}<th>Nuevas</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+      {% for r in recientes %}
+        <tr class="{{ 'current' if r.fecha == e.fecha else '' }}"{% if r.notas %} title="{{ r.notas }}"{% endif %}>
+          <td>{{ r.fecha.strftime('%d/%m/%Y') }}{% if r.notas %} <i class="bi bi-chat-left-text text-body-secondary small"></i>{% endif %}</td>
+          <td class="text-body-secondary">{{ r.fase }}</td>
+          {% for k, _ in SKILLS %}<td>{{ r[k] or '·' }}</td>{% endfor %}
+          <td>{{ r.anki_nuevas or '·' }}</td>
+          <td><b class="{{ 'text-success' if r.total >= minimo else 'text-danger' }}">{{ r.total }}</b></td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('registro', fecha=r.fecha.isoformat()) }}" title="Editar"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{{ url_for('registro_borrar') }}" class="d-inline" data-confirm="¿Borrar el registro del {{ r.fecha.strftime('%d/%m/%Y') }}?">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="fecha" value="{{ r.fecha.isoformat() }}">
+              <button class="btn btn-sm btn-outline-danger" title="Borrar"><i class="bi bi-trash"></i></button></form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="{{ NCOLS }}" class="text-body-secondary">Aún no hay días registrados. ¡El primero es el más importante!</td></tr>
+      {% endfor %}
+      </tbody></table></div>
+  </div>
+</section>
+{% endblock %}

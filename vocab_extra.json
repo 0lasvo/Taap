@@ -1,0 +1,3151 @@
+[
+{
+"w": "get up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"levantarse"
+],
+"rev": 1,
+"id": "x1"
+},
+{
+"w": "wake up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"despertarse"
+],
+"rev": 1,
+"id": "x2"
+},
+{
+"w": "sit down",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"sentarse"
+],
+"rev": 1,
+"id": "x3"
+},
+{
+"w": "stand up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"ponerse de pie",
+"levantarse"
+],
+"rev": 1,
+"id": "x4"
+},
+{
+"w": "turn on",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"encender",
+"prender"
+],
+"rev": 1,
+"id": "x5"
+},
+{
+"w": "turn off",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"apagar"
+],
+"rev": 1,
+"id": "x6"
+},
+{
+"w": "put on",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"ponerse (ropa)"
+],
+"rev": 1,
+"id": "x7"
+},
+{
+"w": "take off",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"quitarse (ropa)",
+"despegar (avión)"
+],
+"rev": 1,
+"id": "x8"
+},
+{
+"w": "come back",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"volver",
+"regresar"
+],
+"rev": 1,
+"id": "x9"
+},
+{
+"w": "go out",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"salir"
+],
+"rev": 1,
+"id": "x10"
+},
+{
+"w": "come in",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"entrar",
+"pasar"
+],
+"rev": 1,
+"id": "x11"
+},
+{
+"w": "look for",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"buscar"
+],
+"rev": 1,
+"id": "x12"
+},
+{
+"w": "look at",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"mirar"
+],
+"rev": 1,
+"id": "x13"
+},
+{
+"w": "find out",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"averiguar",
+"descubrir"
+],
+"rev": 1,
+"id": "x14"
+},
+{
+"w": "give back",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"devolver"
+],
+"rev": 1,
+"id": "x15"
+},
+{
+"w": "pick up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"recoger",
+"levantar"
+],
+"rev": 1,
+"id": "x16"
+},
+{
+"w": "write down",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"anotar",
+"apuntar"
+],
+"rev": 1,
+"id": "x17"
+},
+{
+"w": "try on",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"probarse (ropa)"
+],
+"rev": 1,
+"id": "x18"
+},
+{
+"w": "turn up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"subir (volumen)",
+"aparecer"
+],
+"rev": 1,
+"id": "x19"
+},
+{
+"w": "turn down",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"bajar (volumen)",
+"rechazar"
+],
+"rev": 1,
+"id": "x20"
+},
+{
+"w": "grow up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"crecer",
+"criarse"
+],
+"rev": 1,
+"id": "x21"
+},
+{
+"w": "hurry up",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"darse prisa"
+],
+"rev": 1,
+"id": "x22"
+},
+{
+"w": "wait for",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"esperar (a)"
+],
+"rev": 1,
+"id": "x23"
+},
+{
+"w": "listen to",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"escuchar"
+],
+"rev": 1,
+"id": "x24"
+},
+{
+"w": "fill out",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"rellenar; llenar (un formulario)"
+],
+"rev": 1,
+"id": "x25",
+"alt": "fill in"
+},
+{
+"w": "throw away",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"tirar (a la basura)"
+],
+"rev": 1,
+"id": "x26"
+},
+{
+"w": "go on",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"continuar",
+"pasar (ocurrir)"
+],
+"rev": 1,
+"id": "x27"
+},
+{
+"w": "look after",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"cuidar"
+],
+"rev": 1,
+"id": "x28"
+},
+{
+"w": "check in",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"registrarse (hotel, aeropuerto)"
+],
+"rev": 1,
+"id": "x29"
+},
+{
+"w": "check out",
+"pos": "verbo frasal",
+"lvl": "A2",
+"tr": [
+"dejar el hotel",
+"echar un vistazo"
+],
+"rev": 1,
+"id": "x30"
+},
+{
+"w": "give up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"rendirse",
+"dejar (un hábito)"
+],
+"rev": 1,
+"id": "x31"
+},
+{
+"w": "look forward to",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"esperar con ganas"
+],
+"rev": 1,
+"id": "x32"
+},
+{
+"w": "get on with",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"seguir con (una tarea)"
+],
+"rev": 1,
+"id": "x33"
+},
+{
+"w": "run out of",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"quedarse sin"
+],
+"rev": 1,
+"id": "x34"
+},
+{
+"w": "carry on",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"continuar",
+"seguir"
+],
+"rev": 1,
+"id": "x35"
+},
+{
+"w": "set up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"montar",
+"establecer"
+],
+"rev": 1,
+"id": "x36"
+},
+{
+"w": "work out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"hacer ejercicio",
+"resolver",
+"salir bien"
+],
+"rev": 1,
+"id": "x37"
+},
+{
+"w": "figure out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"entender",
+"resolver"
+],
+"rev": 1,
+"id": "x38"
+},
+{
+"w": "come up with",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"ocurrírsele",
+"idear"
+],
+"rev": 1,
+"id": "x39"
+},
+{
+"w": "put off",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"posponer",
+"aplazar"
+],
+"rev": 1,
+"id": "x40"
+},
+{
+"w": "call off",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"cancelar"
+],
+"rev": 1,
+"id": "x41"
+},
+{
+"w": "bring up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"criar",
+"sacar (un tema)"
+],
+"rev": 1,
+"id": "x42"
+},
+{
+"w": "break down",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"averiarse",
+"romper a llorar"
+],
+"rev": 1,
+"id": "x43"
+},
+{
+"w": "get over",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"superar",
+"recuperarse de"
+],
+"rev": 1,
+"id": "x44"
+},
+{
+"w": "look up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"buscar (en un diccionario o en internet)"
+],
+"rev": 1,
+"id": "x45"
+},
+{
+"w": "look up to",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"admirar"
+],
+"rev": 1,
+"id": "x46"
+},
+{
+"w": "look down on",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"menospreciar"
+],
+"rev": 1,
+"id": "x47"
+},
+{
+"w": "make up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"inventar",
+"reconciliarse",
+"maquillarse"
+],
+"rev": 1,
+"id": "x48"
+},
+{
+"w": "put up with",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"aguantar",
+"soportar"
+],
+"rev": 1,
+"id": "x49"
+},
+{
+"w": "take after",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"parecerse a (un familiar)"
+],
+"rev": 1,
+"id": "x50"
+},
+{
+"w": "take up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"empezar (una afición)",
+"ocupar (espacio)"
+],
+"rev": 1,
+"id": "x51"
+},
+{
+"w": "get along",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"llevarse bien"
+],
+"rev": 1,
+"id": "x52"
+},
+{
+"w": "show up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"aparecer",
+"presentarse"
+],
+"rev": 1,
+"id": "x53"
+},
+{
+"w": "show off",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"presumir",
+"lucirse"
+],
+"rev": 1,
+"id": "x54"
+},
+{
+"w": "calm down",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"calmarse"
+],
+"rev": 1,
+"id": "x55"
+},
+{
+"w": "cheer up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"animar(se)"
+],
+"rev": 1,
+"id": "x56"
+},
+{
+"w": "end up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"acabar (en una situación)"
+],
+"rev": 1,
+"id": "x57"
+},
+{
+"w": "catch up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"ponerse al día",
+"alcanzar"
+],
+"rev": 1,
+"id": "x58"
+},
+{
+"w": "keep up with",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"seguir el ritmo de"
+],
+"rev": 1,
+"id": "x59"
+},
+{
+"w": "drop off",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"dejar (a alguien en un lugar)"
+],
+"rev": 1,
+"id": "x60"
+},
+{
+"w": "get back",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"volver",
+"recuperar"
+],
+"rev": 1,
+"id": "x61"
+},
+{
+"w": "go back",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"regresar"
+],
+"rev": 1,
+"id": "x62"
+},
+{
+"w": "hang out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"pasar el rato"
+],
+"rev": 1,
+"id": "x63"
+},
+{
+"w": "hang up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"colgar (el teléfono)"
+],
+"rev": 1,
+"id": "x64"
+},
+{
+"w": "hold on",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"esperar un momento",
+"agarrarse"
+],
+"rev": 1,
+"id": "x65"
+},
+{
+"w": "let down",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"decepcionar",
+"defraudar"
+],
+"rev": 1,
+"id": "x66"
+},
+{
+"w": "move in",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"mudarse (a un lugar)"
+],
+"rev": 1,
+"id": "x67"
+},
+{
+"w": "move out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"mudarse (de un lugar)"
+],
+"rev": 1,
+"id": "x68"
+},
+{
+"w": "pay back",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"devolver (dinero)"
+],
+"rev": 1,
+"id": "x69"
+},
+{
+"w": "put away",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"guardar",
+"recoger"
+],
+"rev": 1,
+"id": "x70"
+},
+{
+"w": "put out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"apagar (fuego o cigarro)"
+],
+"rev": 1,
+"id": "x71"
+},
+{
+"w": "run into",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"encontrarse con (por casualidad)"
+],
+"rev": 1,
+"id": "x72"
+},
+{
+"w": "sort out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"resolver",
+"organizar"
+],
+"rev": 1,
+"id": "x73"
+},
+{
+"w": "take care of",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"cuidar de",
+"encargarse de"
+],
+"rev": 1,
+"id": "x74"
+},
+{
+"w": "think over",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"pensarlo bien"
+],
+"rev": 1,
+"id": "x75"
+},
+{
+"w": "turn into",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"convertirse en"
+],
+"rev": 1,
+"id": "x76"
+},
+{
+"w": "use up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"agotar",
+"gastar del todo"
+],
+"rev": 1,
+"id": "x77"
+},
+{
+"w": "work on",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"trabajar en",
+"mejorar"
+],
+"rev": 1,
+"id": "x78"
+},
+{
+"w": "break up",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"romper (una relación)",
+"terminar"
+],
+"rev": 1,
+"id": "x79"
+},
+{
+"w": "cut down on",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"reducir (el consumo de)"
+],
+"rev": 1,
+"id": "x80"
+},
+{
+"w": "fall out",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"pelearse",
+"enemistarse"
+],
+"rev": 1,
+"id": "x81"
+},
+{
+"w": "go off",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"sonar (alarma)",
+"explotar",
+"echarse a perder (comida)"
+],
+"rev": 1,
+"id": "x82"
+},
+{
+"w": "get rid of",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"deshacerse de"
+],
+"rev": 1,
+"id": "x83"
+},
+{
+"w": "look into",
+"pos": "verbo frasal",
+"lvl": "B1",
+"tr": [
+"investigar",
+"examinar"
+],
+"rev": 1,
+"id": "x84"
+},
+{
+"w": "bring about",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"provocar",
+"causar"
+],
+"rev": 1,
+"id": "x85"
+},
+{
+"w": "carry out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"llevar a cabo",
+"realizar"
+],
+"rev": 1,
+"id": "x86"
+},
+{
+"w": "come across",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"encontrarse con",
+"dar la impresión de"
+],
+"rev": 1,
+"id": "x87"
+},
+{
+"w": "come down with",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"enfermarse de"
+],
+"rev": 1,
+"id": "x88"
+},
+{
+"w": "count on",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"contar con"
+],
+"rev": 1,
+"id": "x89"
+},
+{
+"w": "deal with",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"tratar con",
+"ocuparse de"
+],
+"rev": 1,
+"id": "x90"
+},
+{
+"w": "do without",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"arreglárselas sin"
+],
+"rev": 1,
+"id": "x91"
+},
+{
+"w": "fall behind",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"quedarse atrás",
+"atrasarse"
+],
+"rev": 1,
+"id": "x92"
+},
+{
+"w": "fall through",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"fracasar",
+"no concretarse"
+],
+"rev": 1,
+"id": "x93"
+},
+{
+"w": "get away with",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"salirse con la suya"
+],
+"rev": 1,
+"id": "x94"
+},
+{
+"w": "get across",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"hacer entender",
+"transmitir"
+],
+"rev": 1,
+"id": "x95"
+},
+{
+"w": "give in",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"ceder",
+"rendirse"
+],
+"rev": 1,
+"id": "x96"
+},
+{
+"w": "go through",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"pasar por (una experiencia)",
+"revisar"
+],
+"rev": 1,
+"id": "x97"
+},
+{
+"w": "hold back",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"contener(se)",
+"retener"
+],
+"rev": 1,
+"id": "x98"
+},
+{
+"w": "kick off",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"comenzar"
+],
+"rev": 1,
+"id": "x99"
+},
+{
+"w": "lay off",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"despedir (por recorte de personal)"
+],
+"rev": 1,
+"id": "x100"
+},
+{
+"w": "leave out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"omitir",
+"dejar fuera"
+],
+"rev": 1,
+"id": "x101"
+},
+{
+"w": "live up to",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"estar a la altura de"
+],
+"rev": 1,
+"id": "x102"
+},
+{
+"w": "make out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"distinguir",
+"entender"
+],
+"rev": 1,
+"id": "x103"
+},
+{
+"w": "pass away",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"fallecer"
+],
+"rev": 1,
+"id": "x104"
+},
+{
+"w": "pass out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"desmayarse"
+],
+"rev": 1,
+"id": "x105"
+},
+{
+"w": "point out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"señalar",
+"indicar"
+],
+"rev": 1,
+"id": "x106"
+},
+{
+"w": "pull over",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"detenerse a un lado (vehículo)"
+],
+"rev": 1,
+"id": "x107"
+},
+{
+"w": "put forward",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"proponer",
+"plantear"
+],
+"rev": 1,
+"id": "x108"
+},
+{
+"w": "rule out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"descartar"
+],
+"rev": 1,
+"id": "x109"
+},
+{
+"w": "set off",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"salir de viaje",
+"hacer estallar"
+],
+"rev": 1,
+"id": "x110"
+},
+{
+"w": "stand out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"destacar",
+"sobresalir"
+],
+"rev": 1,
+"id": "x111"
+},
+{
+"w": "stand for",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"significar (siglas)",
+"tolerar"
+],
+"rev": 1,
+"id": "x112"
+},
+{
+"w": "step down",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"dimitir",
+"renunciar"
+],
+"rev": 1,
+"id": "x113"
+},
+{
+"w": "take on",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"asumir",
+"contratar"
+],
+"rev": 1,
+"id": "x114"
+},
+{
+"w": "take over",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"tomar el control",
+"asumir"
+],
+"rev": 1,
+"id": "x115"
+},
+{
+"w": "talk into",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"convencer de"
+],
+"rev": 1,
+"id": "x116"
+},
+{
+"w": "turn out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"resultar"
+],
+"rev": 1,
+"id": "x117"
+},
+{
+"w": "wear out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"desgastar",
+"agotar"
+],
+"rev": 1,
+"id": "x118"
+},
+{
+"w": "back up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"respaldar",
+"hacer una copia de seguridad"
+],
+"rev": 1,
+"id": "x119"
+},
+{
+"w": "blow up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"explotar",
+"enfadarse"
+],
+"rev": 1,
+"id": "x120"
+},
+{
+"w": "break into",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"entrar a robar",
+"irrumpir"
+],
+"rev": 1,
+"id": "x121"
+},
+{
+"w": "bring in",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"introducir",
+"generar (ingresos)"
+],
+"rev": 1,
+"id": "x122"
+},
+{
+"w": "call for",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"exigir",
+"requerir"
+],
+"rev": 1,
+"id": "x123"
+},
+{
+"w": "come up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"surgir"
+],
+"rev": 1,
+"id": "x124"
+},
+{
+"w": "cut off",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"cortar (suministro)",
+"aislar"
+],
+"rev": 1,
+"id": "x125"
+},
+{
+"w": "drop out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"abandonar (estudios)"
+],
+"rev": 1,
+"id": "x126"
+},
+{
+"w": "fill up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"llenar (el tanque)"
+],
+"rev": 1,
+"id": "x127"
+},
+{
+"w": "get by",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"arreglárselas"
+],
+"rev": 1,
+"id": "x128"
+},
+{
+"w": "hand in",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"entregar (un trabajo)"
+],
+"rev": 1,
+"id": "x129"
+},
+{
+"w": "keep on",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"seguir (haciendo algo)"
+],
+"rev": 1,
+"id": "x130"
+},
+{
+"w": "look out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"tener cuidado"
+],
+"rev": 1,
+"id": "x131"
+},
+{
+"w": "make up for",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"compensar"
+],
+"rev": 1,
+"id": "x132"
+},
+{
+"w": "own up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"confesar",
+"admitir"
+],
+"rev": 1,
+"id": "x133"
+},
+{
+"w": "put across",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"transmitir (una idea)"
+],
+"rev": 1,
+"id": "x134"
+},
+{
+"w": "run over",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"atropellar"
+],
+"rev": 1,
+"id": "x135"
+},
+{
+"w": "settle down",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"establecerse",
+"calmarse"
+],
+"rev": 1,
+"id": "x136"
+},
+{
+"w": "slow down",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"ir más despacio",
+"frenar"
+],
+"rev": 1,
+"id": "x137"
+},
+{
+"w": "speak up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"hablar más alto",
+"dar su opinión"
+],
+"rev": 1,
+"id": "x138"
+},
+{
+"w": "take in",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"engañar",
+"asimilar"
+],
+"rev": 1,
+"id": "x139"
+},
+{
+"w": "tell off",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"regañar"
+],
+"rev": 1,
+"id": "x140"
+},
+{
+"w": "throw up",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"vomitar"
+],
+"rev": 1,
+"id": "x141"
+},
+{
+"w": "try out",
+"pos": "verbo frasal",
+"lvl": "B2",
+"tr": [
+"probar"
+],
+"rev": 1,
+"id": "x142"
+},
+{
+"w": "account for",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"explicar",
+"representar (una proporción)"
+],
+"rev": 1,
+"id": "x143"
+},
+{
+"w": "brush up on",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"repasar",
+"refrescar (conocimientos)"
+],
+"rev": 1,
+"id": "x144"
+},
+{
+"w": "bring forward",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"adelantar (una fecha)"
+],
+"rev": 1,
+"id": "x145"
+},
+{
+"w": "come around",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"volver en sí",
+"cambiar de opinión"
+],
+"rev": 1,
+"id": "x146",
+"alt": "come round"
+},
+{
+"w": "cut back",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"recortar"
+],
+"rev": 1,
+"id": "x147"
+},
+{
+"w": "draw up",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"redactar"
+],
+"rev": 1,
+"id": "x148"
+},
+{
+"w": "fend off",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"repeler",
+"esquivar"
+],
+"rev": 1,
+"id": "x149"
+},
+{
+"w": "iron out",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"resolver (detalles)"
+],
+"rev": 1,
+"id": "x150"
+},
+{
+"w": "jot down",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"apuntar rápidamente"
+],
+"rev": 1,
+"id": "x151"
+},
+{
+"w": "lash out",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"arremeter",
+"atacar verbalmente"
+],
+"rev": 1,
+"id": "x152"
+},
+{
+"w": "phase out",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"eliminar gradualmente"
+],
+"rev": 1,
+"id": "x153"
+},
+{
+"w": "play down",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"restar importancia"
+],
+"rev": 1,
+"id": "x154"
+},
+{
+"w": "pull through",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"recuperarse",
+"salir adelante"
+],
+"rev": 1,
+"id": "x155"
+},
+{
+"w": "single out",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"destacar",
+"señalar (a alguien)"
+],
+"rev": 1,
+"id": "x156"
+},
+{
+"w": "stem from",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"provenir de",
+"derivar de"
+],
+"rev": 1,
+"id": "x157"
+},
+{
+"w": "wind down",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"relajarse",
+"ir terminando"
+],
+"rev": 1,
+"id": "x158"
+},
+{
+"w": "zero in on",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"centrarse en"
+],
+"rev": 1,
+"id": "x159"
+},
+{
+"w": "boil down to",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"reducirse a"
+],
+"rev": 1,
+"id": "x160"
+},
+{
+"w": "chip in",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"contribuir",
+"aportar"
+],
+"rev": 1,
+"id": "x161"
+},
+{
+"w": "crack down on",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"tomar medidas enérgicas contra"
+],
+"rev": 1,
+"id": "x162"
+},
+{
+"w": "weigh up",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"sopesar",
+"evaluar"
+],
+"rev": 1,
+"id": "x163"
+},
+{
+"w": "bottle up",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"reprimir (emociones)"
+],
+"rev": 1,
+"id": "x164"
+},
+{
+"w": "kick in",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"empezar a surtir efecto"
+],
+"rev": 1,
+"id": "x165"
+},
+{
+"w": "follow through",
+"pos": "verbo frasal",
+"lvl": "C1",
+"tr": [
+"llevar hasta el final",
+"cumplir"
+],
+"rev": 1,
+"id": "x166"
+},
+{
+"w": "egg on",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"incitar",
+"animar (a hacer algo malo)"
+],
+"rev": 1,
+"id": "x167"
+},
+{
+"w": "fob off",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"dar largas",
+"despachar con excusas"
+],
+"rev": 1,
+"id": "x168"
+},
+{
+"w": "gloss over",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"pasar por alto",
+"minimizar"
+],
+"rev": 1,
+"id": "x169"
+},
+{
+"w": "hammer out",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"negociar con esfuerzo",
+"acordar"
+],
+"rev": 1,
+"id": "x170"
+},
+{
+"w": "peter out",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"ir desapareciendo",
+"agotarse"
+],
+"rev": 1,
+"id": "x171"
+},
+{
+"w": "rake in",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"ganar mucho dinero"
+],
+"rev": 1,
+"id": "x172"
+},
+{
+"w": "stave off",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"evitar",
+"contener"
+],
+"rev": 1,
+"id": "x173"
+},
+{
+"w": "tide over",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"sacar de un apuro (temporalmente)"
+],
+"rev": 1,
+"id": "x174"
+},
+{
+"w": "whip up",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"preparar rápidamente",
+"avivar"
+],
+"rev": 1,
+"id": "x175"
+},
+{
+"w": "muddle through",
+"pos": "verbo frasal",
+"lvl": "C2",
+"tr": [
+"arreglárselas como sea"
+],
+"rev": 1,
+"id": "x176"
+},
+{
+"w": "by the way",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"por cierto"
+],
+"rev": 1,
+"id": "x177"
+},
+{
+"w": "of course",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"por supuesto",
+"claro"
+],
+"rev": 1,
+"id": "x178"
+},
+{
+"w": "at least",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"al menos",
+"por lo menos"
+],
+"rev": 1,
+"id": "x179"
+},
+{
+"w": "as soon as possible",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"lo antes posible"
+],
+"rev": 1,
+"id": "x180"
+},
+{
+"w": "for example",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"por ejemplo"
+],
+"rev": 1,
+"id": "x181"
+},
+{
+"w": "on time",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"a tiempo",
+"puntual"
+],
+"rev": 1,
+"id": "x182"
+},
+{
+"w": "at the moment",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"en este momento"
+],
+"rev": 1,
+"id": "x183"
+},
+{
+"w": "in fact",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"de hecho"
+],
+"rev": 1,
+"id": "x184"
+},
+{
+"w": "right now",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"ahora mismo"
+],
+"rev": 1,
+"id": "x185"
+},
+{
+"w": "see you later",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"hasta luego"
+],
+"rev": 1,
+"id": "x186"
+},
+{
+"w": "never mind",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"no importa",
+"olvídalo"
+],
+"rev": 1,
+"id": "x187"
+},
+{
+"w": "no problem",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"no hay problema"
+],
+"rev": 1,
+"id": "x188"
+},
+{
+"w": "take a break",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"tomarse un descanso"
+],
+"rev": 1,
+"id": "x189"
+},
+{
+"w": "make a mistake",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"cometer un error"
+],
+"rev": 1,
+"id": "x190"
+},
+{
+"w": "have fun",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"divertirse"
+],
+"rev": 1,
+"id": "x191"
+},
+{
+"w": "take a photo",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"tomar una foto"
+],
+"rev": 1,
+"id": "x192"
+},
+{
+"w": "go shopping",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"ir de compras"
+],
+"rev": 1,
+"id": "x193"
+},
+{
+"w": "do homework",
+"pos": "expresión",
+"lvl": "A2",
+"tr": [
+"hacer la tarea",
+"hacer los deberes"
+],
+"rev": 1,
+"id": "x194"
+},
+{
+"w": "on the other hand",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"por otro lado"
+],
+"rev": 1,
+"id": "x195"
+},
+{
+"w": "as well as",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"además de",
+"así como"
+],
+"rev": 1,
+"id": "x196"
+},
+{
+"w": "as long as",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"siempre que",
+"mientras"
+],
+"rev": 1,
+"id": "x197"
+},
+{
+"w": "in other words",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"en otras palabras"
+],
+"rev": 1,
+"id": "x198"
+},
+{
+"w": "at first",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"al principio"
+],
+"rev": 1,
+"id": "x199"
+},
+{
+"w": "in the end",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"al final"
+],
+"rev": 1,
+"id": "x200"
+},
+{
+"w": "by heart",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"de memoria"
+],
+"rev": 1,
+"id": "x201"
+},
+{
+"w": "on purpose",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"a propósito"
+],
+"rev": 1,
+"id": "x202"
+},
+{
+"w": "by accident",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"por accidente",
+"sin querer"
+],
+"rev": 1,
+"id": "x203"
+},
+{
+"w": "in a hurry",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"con prisa"
+],
+"rev": 1,
+"id": "x204"
+},
+{
+"w": "it's up to you",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"depende de ti",
+"tú decides"
+],
+"rev": 1,
+"id": "x205"
+},
+{
+"w": "make a decision",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"tomar una decisión"
+],
+"rev": 1,
+"id": "x206"
+},
+{
+"w": "pay attention",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"prestar atención"
+],
+"rev": 1,
+"id": "x207"
+},
+{
+"w": "keep in touch",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"mantenerse en contacto"
+],
+"rev": 1,
+"id": "x208"
+},
+{
+"w": "change your mind",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"cambiar de opinión"
+],
+"rev": 1,
+"id": "x209"
+},
+{
+"w": "make sense",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"tener sentido"
+],
+"rev": 1,
+"id": "x210"
+},
+{
+"w": "take part in",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"participar en"
+],
+"rev": 1,
+"id": "x211"
+},
+{
+"w": "take place",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"tener lugar",
+"ocurrir"
+],
+"rev": 1,
+"id": "x212"
+},
+{
+"w": "make an effort",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"hacer un esfuerzo"
+],
+"rev": 1,
+"id": "x213"
+},
+{
+"w": "do your best",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"hacer lo mejor posible"
+],
+"rev": 1,
+"id": "x214"
+},
+{
+"w": "catch a cold",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"resfriarse"
+],
+"rev": 1,
+"id": "x215"
+},
+{
+"w": "lose weight",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"bajar de peso"
+],
+"rev": 1,
+"id": "x216"
+},
+{
+"w": "break the rules",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"romper las reglas"
+],
+"rev": 1,
+"id": "x217"
+},
+{
+"w": "save time",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"ahorrar tiempo"
+],
+"rev": 1,
+"id": "x218"
+},
+{
+"w": "waste time",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"perder el tiempo"
+],
+"rev": 1,
+"id": "x219"
+},
+{
+"w": "tell the truth",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"decir la verdad"
+],
+"rev": 1,
+"id": "x220"
+},
+{
+"w": "keep a secret",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"guardar un secreto"
+],
+"rev": 1,
+"id": "x221"
+},
+{
+"w": "feel like",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"tener ganas de"
+],
+"rev": 1,
+"id": "x222"
+},
+{
+"w": "be used to",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"estar acostumbrado a"
+],
+"rev": 1,
+"id": "x223"
+},
+{
+"w": "get used to",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"acostumbrarse a"
+],
+"rev": 1,
+"id": "x224"
+},
+{
+"w": "piece of cake",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"pan comido",
+"muy fácil"
+],
+"rev": 1,
+"id": "x225"
+},
+{
+"w": "break the ice",
+"pos": "expresión",
+"lvl": "B1",
+"tr": [
+"romper el hielo"
+],
+"rev": 1,
+"id": "x226"
+},
+{
+"w": "as a matter of fact",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"de hecho",
+"en realidad"
+],
+"rev": 1,
+"id": "x227"
+},
+{
+"w": "in the long run",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"a la larga"
+],
+"rev": 1,
+"id": "x228"
+},
+{
+"w": "on the whole",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"en general"
+],
+"rev": 1,
+"id": "x229"
+},
+{
+"w": "by and large",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"en general",
+"en términos generales"
+],
+"rev": 1,
+"id": "x230"
+},
+{
+"w": "to some extent",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"hasta cierto punto"
+],
+"rev": 1,
+"id": "x231"
+},
+{
+"w": "in terms of",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"en cuanto a",
+"en términos de"
+],
+"rev": 1,
+"id": "x232"
+},
+{
+"w": "regardless of",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"independientemente de"
+],
+"rev": 1,
+"id": "x233"
+},
+{
+"w": "take into account",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"tener en cuenta"
+],
+"rev": 1,
+"id": "x234"
+},
+{
+"w": "take for granted",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"dar por sentado"
+],
+"rev": 1,
+"id": "x235"
+},
+{
+"w": "come to terms with",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"aceptar",
+"asumir"
+],
+"rev": 1,
+"id": "x236"
+},
+{
+"w": "make ends meet",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"llegar a fin de mes"
+],
+"rev": 1,
+"id": "x237"
+},
+{
+"w": "get the hang of",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"agarrarle el truco a"
+],
+"rev": 1,
+"id": "x238"
+},
+{
+"w": "keep an eye on",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"vigilar",
+"echar un ojo a"
+],
+"rev": 1,
+"id": "x239"
+},
+{
+"w": "once in a blue moon",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"muy de vez en cuando"
+],
+"rev": 1,
+"id": "x240"
+},
+{
+"w": "hit the nail on the head",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"dar en el clavo"
+],
+"rev": 1,
+"id": "x241"
+},
+{
+"w": "under the weather",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"algo enfermo",
+"indispuesto"
+],
+"rev": 1,
+"id": "x242"
+},
+{
+"w": "call it a day",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"dejarlo por hoy"
+],
+"rev": 1,
+"id": "x243"
+},
+{
+"w": "cost an arm and a leg",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"costar un ojo de la cara"
+],
+"rev": 1,
+"id": "x244"
+},
+{
+"w": "the last straw",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"la gota que colmó el vaso"
+],
+"rev": 1,
+"id": "x245"
+},
+{
+"w": "beat around the bush",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"andarse con rodeos"
+],
+"rev": 1,
+"id": "x246"
+},
+{
+"w": "on the same page",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"en la misma sintonía",
+"de acuerdo"
+],
+"rev": 1,
+"id": "x247"
+},
+{
+"w": "a blessing in disguise",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"una bendición disfrazada",
+"no hay mal que por bien no venga"
+],
+"rev": 1,
+"id": "x248"
+},
+{
+"w": "get out of hand",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"descontrolarse"
+],
+"rev": 1,
+"id": "x249"
+},
+{
+"w": "in the meantime",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"mientras tanto"
+],
+"rev": 1,
+"id": "x250"
+},
+{
+"w": "sooner or later",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"tarde o temprano"
+],
+"rev": 1,
+"id": "x251"
+},
+{
+"w": "meet a deadline",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"cumplir un plazo"
+],
+"rev": 1,
+"id": "x252"
+},
+{
+"w": "raise awareness",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"concienciar",
+"crear conciencia"
+],
+"rev": 1,
+"id": "x253"
+},
+{
+"w": "pose a threat",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"suponer una amenaza"
+],
+"rev": 1,
+"id": "x254"
+},
+{
+"w": "play a role",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"desempeñar un papel"
+],
+"rev": 1,
+"id": "x255"
+},
+{
+"w": "run a risk",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"correr un riesgo"
+],
+"rev": 1,
+"id": "x256"
+},
+{
+"w": "draw a conclusion",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"sacar una conclusión"
+],
+"rev": 1,
+"id": "x257"
+},
+{
+"w": "heavy traffic",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"tráfico denso"
+],
+"rev": 1,
+"id": "x258"
+},
+{
+"w": "strong coffee",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"café cargado"
+],
+"rev": 1,
+"id": "x259"
+},
+{
+"w": "highly likely",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"muy probable"
+],
+"rev": 1,
+"id": "x260"
+},
+{
+"w": "bitterly disappointed",
+"pos": "expresión",
+"lvl": "B2",
+"tr": [
+"profundamente decepcionado"
+],
+"rev": 1,
+"id": "x261"
+},
+{
+"w": "by no means",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"de ninguna manera",
+"en absoluto"
+],
+"rev": 1,
+"id": "x262"
+},
+{
+"w": "for the time being",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"por el momento"
+],
+"rev": 1,
+"id": "x263"
+},
+{
+"w": "in the wake of",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"a raíz de",
+"tras"
+],
+"rev": 1,
+"id": "x264"
+},
+{
+"w": "on the verge of",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"al borde de",
+"a punto de"
+],
+"rev": 1,
+"id": "x265"
+},
+{
+"w": "with regard to",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"con respecto a"
+],
+"rev": 1,
+"id": "x266"
+},
+{
+"w": "in light of",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"a la luz de",
+"considerando"
+],
+"rev": 1,
+"id": "x267"
+},
+{
+"w": "bear in mind",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"tener presente"
+],
+"rev": 1,
+"id": "x268"
+},
+{
+"w": "come to light",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"salir a la luz"
+],
+"rev": 1,
+"id": "x269"
+},
+{
+"w": "go out of your way",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"hacer todo lo posible",
+"desvivirse"
+],
+"rev": 1,
+"id": "x270"
+},
+{
+"w": "jump to conclusions",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"sacar conclusiones precipitadas"
+],
+"rev": 1,
+"id": "x271"
+},
+{
+"w": "keep a low profile",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"pasar desapercibido"
+],
+"rev": 1,
+"id": "x272"
+},
+{
+"w": "pull someone's leg",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"tomarle el pelo a alguien"
+],
+"rev": 1,
+"id": "x273"
+},
+{
+"w": "cut corners",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"hacer las cosas a medias",
+"ahorrar esfuerzo"
+],
+"rev": 1,
+"id": "x274"
+},
+{
+"w": "bite off more than you can chew",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"abarcar demasiado"
+],
+"rev": 1,
+"id": "x275"
+},
+{
+"w": "the elephant in the room",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"el tema que nadie quiere tocar"
+],
+"rev": 1,
+"id": "x276"
+},
+{
+"w": "a double-edged sword",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"un arma de doble filo"
+],
+"rev": 1,
+"id": "x277"
+},
+{
+"w": "turn a blind eye",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"hacer la vista gorda"
+],
+"rev": 1,
+"id": "x278"
+},
+{
+"w": "play it by ear",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"improvisar sobre la marcha"
+],
+"rev": 1,
+"id": "x279"
+},
+{
+"w": "get cold feet",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"echarse para atrás (por miedo)"
+],
+"rev": 1,
+"id": "x280"
+},
+{
+"w": "in a nutshell",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"en pocas palabras"
+],
+"rev": 1,
+"id": "x281"
+},
+{
+"w": "a far cry from",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"muy distinto de"
+],
+"rev": 1,
+"id": "x282"
+},
+{
+"w": "draw the line",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"poner límites"
+],
+"rev": 1,
+"id": "x283"
+},
+{
+"w": "be on the fence",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"estar indeciso"
+],
+"rev": 1,
+"id": "x284"
+},
+{
+"w": "wishful thinking",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"pensamiento ilusorio",
+"hacerse ilusiones"
+],
+"rev": 1,
+"id": "x285"
+},
+{
+"w": "vested interest",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"interés personal"
+],
+"rev": 1,
+"id": "x286"
+},
+{
+"w": "bear the brunt of",
+"pos": "expresión",
+"lvl": "C1",
+"tr": [
+"llevarse la peor parte de"
+],
+"rev": 1,
+"id": "x287"
+},
+{
+"w": "for all intents and purposes",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"a efectos prácticos"
+],
+"rev": 1,
+"id": "x288",
+"alt": "to all intents and purposes"
+},
+{
+"w": "by the same token",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"del mismo modo",
+"por la misma razón"
+],
+"rev": 1,
+"id": "x289"
+},
+{
+"w": "be that as it may",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"sea como sea"
+],
+"rev": 1,
+"id": "x290"
+},
+{
+"w": "a moot point",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"una cuestión que ya no importa",
+"un tema discutible"
+],
+"rev": 1,
+"id": "x291"
+},
+{
+"w": "the tip of the iceberg",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"la punta del iceberg"
+],
+"rev": 1,
+"id": "x292"
+},
+{
+"w": "lose sleep over",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"quitarle el sueño (algo)"
+],
+"rev": 1,
+"id": "x293"
+},
+{
+"w": "a foregone conclusion",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"un resultado previsible"
+],
+"rev": 1,
+"id": "x294"
+},
+{
+"w": "par for the course",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"lo normal",
+"lo esperable"
+],
+"rev": 1,
+"id": "x295"
+},
+{
+"w": "rest on your laurels",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"dormirse en los laureles"
+],
+"rev": 1,
+"id": "x296"
+},
+{
+"w": "sit on the fence",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"no tomar partido"
+],
+"rev": 1,
+"id": "x297"
+},
+{
+"w": "throw caution to the wind",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"lanzarse sin pensar en los riesgos"
+],
+"rev": 1,
+"id": "x298"
+},
+{
+"w": "the lion's share",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"la mayor parte"
+],
+"rev": 1,
+"id": "x299"
+},
+{
+"w": "a red herring",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"una pista falsa",
+"una distracción"
+],
+"rev": 1,
+"id": "x300"
+},
+{
+"w": "split hairs",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"buscarle tres pies al gato"
+],
+"rev": 1,
+"id": "x301"
+},
+{
+"w": "err on the side of caution",
+"pos": "expresión",
+"lvl": "C2",
+"tr": [
+"pecar de prudente"
+],
+"rev": 1,
+"id": "x302"
+}
+]

@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Retos{% endblock %}
+{% set MODO_INFO = {
+  'mixto': ('bi-shuffle', 'Un poco de todo: traducir, escribir, formas, frases y emparejar.'),
+  'frases': ('bi-chat-quote', 'Frases reales con un hueco: elige la palabra o la forma correcta (gave / given / giving).'),
+  'dictado': ('bi-headphones', 'Escucha una frase real y escríbela. Entrena el oído: -ed, -s, the/a, contracciones.'),
+  'traduccion': ('bi-ui-radios', 'Elige la traducción correcta entre 4 opciones parecidas.'),
+  'escribir': ('bi-keyboard', 'Escribe la palabra en inglés. El más difícil y el que más fija.'),
+  'formas': ('bi-diagram-3', 'Pasado, participio, plural, comparativo… entre errores típicos.'),
+  'emparejar': ('bi-link-45deg', 'Une 4 palabras con sus traducciones lo más rápido posible.'),
+} %}
+{% block content %}
+<div id="reto" data-api="{{ url_for('api_vocab_reto') }}" data-api-fin="{{ url_for('api_vocab_reto_terminar') }}"
+     data-reglas="{{ url_for('vocab_reglas') }}">
+
+<!-- ===== Configuración ===== -->
+<section id="setup">
+  <header class="page-head">
+    <div>
+      <h1>Retos</h1>
+      <p class="sub">Ponte a prueba: aquí tienes que comparar, recordar y escribir, no solo voltear tarjetas.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-outline-secondary" href="{{ url_for('vocab_reglas') }}"><i class="bi bi-book me-1"></i> Reglas</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('vocab_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Vocabulario</a>
+    </div>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <section class="card"><div class="card-body">
+        <h2 class="card-title">1. Elige el tipo de reto</h2>
+        <div class="row g-2 mb-4" role="radiogroup">
+          {% for k, nombre in modos.items() %}
+          <div class="col-sm-6">
+            <input type="radio" class="btn-check" name="modo" id="m-{{ k }}" value="{{ k }}" {{ 'checked' if loop.first else '' }}>
+            <label class="modo-card" for="m-{{ k }}">
+              <i class="bi {{ MODO_INFO[k][0] }}"></i>
+              <span><b>{{ nombre }}</b><small>{{ MODO_INFO[k][1] }}</small></span>
+              {% if records.get(k) %}<span class="record" title="Tu récord"><i class="bi bi-trophy"></i> {{ records[k].puntos }}</span>{% endif %}
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+
+        <h2 class="card-title">2. ¿Con qué palabras?</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-7">
+            <select class="form-select" id="fuente" aria-label="Palabras del reto">
+              <option value="estudiadas">Las que ya estudié ({{ v.aprendiendo + v.dominadas }})</option>
+              <option value="dificiles">Mis palabras difíciles (las que más fallo)</option>
+              <option value="nivel">Palabras de un nivel…</option>
+            </select>
+          </div>
+          <div class="col-sm-5" id="nivelBox" hidden>
+            <select class="form-select" id="nivel" aria-label="Nivel">
+              {% for l in niveles %}<option {{ 'selected' if l == cfg.nivel_inicio else '' }}>{{ l }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <h2 class="card-title">3. Cantidad y dificultad</h2>
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+          <div class="btn-group" role="group" aria-label="Cantidad de preguntas">
+            {% for n in [10, 15, 20, 30] %}
+            <input type="radio" class="btn-check" name="n" id="n{{ n }}" value="{{ n }}" {{ 'checked' if n == 15 else '' }}>
+            <label class="btn btn-outline-secondary" for="n{{ n }}">{{ n }}</label>
+            {% endfor %}
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="reloj">
+            <label class="form-check-label" for="reloj"><i class="bi bi-stopwatch"></i> Contrarreloj <span class="text-body-secondary small">(15 s por pregunta, más puntos si respondes rápido)</span></label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" id="bEmpezar" type="button"><i class="bi bi-play-fill"></i> Empezar reto</button>
+        <div class="alert alert-danger mt-3 mb-0" id="setupErr" hidden></div>
+      </div></section>
+    </div>
+
+    <div class="col-lg-4">
+      <section class="card mb-4"><div class="card-body">
+        <h2 class="card-title">Cómo se puntúa</h2>
+        <ul class="small mb-0 d-grid gap-1">
+          <li><b>10 puntos</b> por acierto.</li>
+          <li><b>Racha</b> 🔥: hasta +10 extra si encadenas aciertos.</li>
+          <li><b>Contrarreloj</b>: puntos extra por los segundos que te sobren.</li>
+          <li>En «Escribir», un error de una letra cuenta como <b>casi</b> (5 puntos).</li>
+          <li>Las palabras que ya estudiaste y fallas <b>vuelven a tu repaso de hoy</b>, como «Otra vez» en Anki.</li>
+          <li>El tiempo del reto se suma a <b>Vocabulario</b> en tu registro del día.</li>
+        </ul>
+      </div></section>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Juego ===== -->
+<section id="juego" class="study" hidden>
+  <div class="d-flex align-items-center gap-3 mb-2">
+    <button class="btn btn-sm btn-outline-secondary" id="bSalir" type="button"><i class="bi bi-x-lg"></i> Terminar</button>
+    <div class="bar flex-grow-1"><div class="fill" id="gProg" style="width:0%"></div></div>
+    <span class="small text-body-secondary nums" id="gCount">0 / 0</span>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="racha" id="gRacha" title="Racha de aciertos">🔥 0</span>
+    <span class="puntos nums" id="gPuntos">0 pts</span>
+  </div>
+  <div class="bar thin mb-3" id="gRelojBar" hidden><div class="fill" id="gReloj" style="width:100%"></div></div>
+
+  <div class="card reto-card" id="qCard">
+    <div class="card-body">
+      <div class="text-center mb-3"><span class="badge text-bg-light" id="qTipo"></span> <span class="badge text-bg-light" id="qNivel"></span></div>
+      <div class="reto-prompt" id="qPrompt"></div>
+      <div class="text-center text-body-secondary small mb-3" id="qSub"></div>
+
+      <div class="dictado" id="qDictado" hidden>
+        <button type="button" class="btn btn-primary btn-lg" id="qPlay"><i class="bi bi-volume-up-fill"></i> Escuchar <kbd>R</kbd></button>
+        <button type="button" class="btn btn-outline-secondary" id="qLento"><i class="bi bi-speedometer"></i> Más lento</button>
+      </div>
+      <div class="dictado-diff" id="qDiff" hidden></div>
+      <div class="d-grid gap-2" id="qOpciones"></div>
+
+      <form class="d-flex gap-2" id="qEscribir" hidden autocomplete="off">
+        <input class="form-control form-control-lg" id="qInput" placeholder="Escribe en inglés…" autocapitalize="off" spellcheck="false" aria-label="Tu respuesta">
+        <button class="btn btn-primary" type="submit">Comprobar</button>
+      </form>
+      <button class="btn btn-link btn-sm mt-1 p-0" id="qPista" type="button" hidden><i class="bi bi-lightbulb"></i> Pista (−3 pts)</button>
+
+      <div class="row g-2" id="qMatch" hidden>
+        <div class="col-6 d-grid gap-2" id="qMatchIzq"></div>
+        <div class="col-6 d-grid gap-2" id="qMatchDer"></div>
+      </div>
+
+      <div id="qFeedback" class="mt-3" hidden>
+        <div class="alert mb-2" id="qFbAlert"></div>
+        <div class="alert alert-warning falso-amigo py-2 mb-2" id="qFalso" hidden></div>
+        <div id="qReglaBox" hidden><a class="regla-chip" id="qRegla" target="_blank"><i class="bi bi-book"></i><span></span></a>
+          <p class="small text-body-secondary mt-2 mb-0" id="qReglaTxt"></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="text-center mt-3">
+    <button class="btn btn-primary btn-lg px-5" id="bSiguiente" type="button" hidden>Siguiente <kbd>Enter</kbd></button>
+  </div>
+  <p class="small text-body-secondary text-center mt-2" id="gAtajos">Atajos: <kbd>1</kbd>–<kbd>4</kbd> elegir · <kbd>Enter</kbd> comprobar / siguiente · <kbd>R</kbd> repetir audio (dictado)</p>
+</section>
+
+<!-- ===== Resultado ===== -->
+<section id="fin" class="study" hidden>
+  <div class="card text-center"><div class="card-body p-4">
+    <div class="fs-1" id="fEmoji">🏁</div>
+    <h2 class="h4" id="fTitulo">¡Reto terminado!</h2>
+    <div class="badge text-bg-warning mb-2" id="fRecord" hidden><i class="bi bi-trophy-fill"></i> ¡Nuevo récord!</div>
+    <div class="row my-3">
+      <div class="col"><div class="kpi-label">Puntos</div><div class="kpi-value" id="fPuntos">0</div></div>
+      <div class="col"><div class="kpi-label">Aciertos</div><div class="kpi-value" id="fAciertos">0%</div></div>
+      <div class="col"><div class="kpi-label">Mejor racha</div><div class="kpi-value" id="fRacha">0</div></div>
+    </div>
+    <p class="text-body-secondary" id="fMsg"></p>
+    <div id="fFallosBox" hidden class="text-start">
+      <h3 class="h6 mt-3">Para repasar</h3>
+      <ul class="list-group list-group-flush small" id="fFallos"></ul>
+    </div>
+    <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
+      <button class="btn btn-outline-primary" id="bRepetir" type="button" hidden><i class="bi bi-arrow-repeat"></i> Repetir mis errores</button>
+      <button class="btn btn-primary" id="bOtro" type="button"><i class="bi bi-play-fill"></i> Otro reto</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('vocab_inicio') }}">Volver</a>
+    </div>
+  </div></div>
+</section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='retos.js') }}"></script>{% endblock %}

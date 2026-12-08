@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Vocabulario{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Vocabulario <span class="tip" tabindex="0" data-tip="Tarjetas con repaso espaciado (como Anki): cada palabra vuelve justo antes de que la olvides. Si te cuesta, vuelve pronto; si la sabes, tarda cada vez más en volver.">i</span></h1>
+    <p class="sub">Repaso espaciado con {{ 'FSRS (el algoritmo moderno de Anki)' if v.algoritmo == 'FSRS' else 'SM-2' }}, de A1 a C2.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-outline-secondary" href="{{ url_for('vocab_palabras') }}"><i class="bi bi-list-ul me-1"></i> Palabras</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('vocab_reglas') }}"><i class="bi bi-book me-1"></i> Reglas</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('vocab_retos') }}"><i class="bi bi-controller me-1"></i> Retos</a>
+    <a class="btn btn-primary" href="{{ url_for('vocab_estudiar') }}"><i class="bi bi-lightning-charge me-1"></i> Estudiar ahora</a>
+  </div>
+</header>
+
+{% if v.error %}<div class="alert alert-danger">{{ v.error }}</div>{% endif %}
+
+<section class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body d-flex gap-3">
+    <div class="kpi-icon"><i class="bi bi-arrow-repeat"></i></div>
+    <div><div class="kpi-label">Para repasar hoy <span class="tip" tabindex="0" data-tip="Palabras que ya viste y que hoy toca repasar para no olvidarlas. Hazlas primero: son las más importantes.">i</span></div>
+      <div class="kpi-value">{{ v.pendientes }}</div><div class="small text-body-secondary">{{ v.hoy.repasos }} repasadas hoy</div></div>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body d-flex gap-3">
+    <div class="kpi-icon"><i class="bi bi-stars"></i></div>
+    <div><div class="kpi-label">Nuevas disponibles <span class="tip" tabindex="0" data-tip="Palabras nuevas que te quedan por aprender hoy según tu límite diario. Puedes cambiar el límite abajo.">i</span></div>
+      <div class="kpi-value">{{ v.nuevas_hoy }}</div><div class="small text-body-secondary">{{ v.hoy.nuevas }} aprendidas hoy · límite {{ v.cfg.nuevas_dia }}</div></div>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body d-flex gap-3">
+    <div class="kpi-icon"><i class="bi bi-patch-check"></i></div>
+    <div><div class="kpi-label">Dominadas <span class="tip" tabindex="0" data-tip="Palabras que recuerdas bien desde hace tiempo (aparecen cada 3 semanas o más) o que marcaste como “Ya la sé”.">i</span></div>
+      <div class="kpi-value">{{ v.dominadas }} <small>/ {{ '{:,}'.format(v.total).replace(',', '.') }}</small></div><div class="small text-body-secondary">{{ v.aprendiendo }} en aprendizaje</div></div>
+  </div></div></div>
+</section>
+
+<section class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+      <h2 class="card-title m-0">Progreso por nivel</h2>
+      <div class="legend"><span class="sq l4"></span>dominadas <span class="sq lacc"></span>aprendiendo <span class="sq"></span>sin ver</div>
+    </div>
+    <div class="d-grid gap-1">
+      {% for n in v.niveles %}
+      <a class="level-row" href="{{ url_for('vocab_palabras', nivel=n.nivel) }}">
+        <span class="badge text-bg-light">{{ n.nivel }}</span>
+        <div class="bar stack">
+          <div class="fill green" style="width: {{ (n.dominadas / n.total * 100) | round(1) }}%"></div>
+          <div class="fill" style="width: {{ (n.aprendiendo / n.total * 100) | round(1) }}%"></div>
+        </div>
+        <span class="small text-body-secondary nums">{{ n.dominadas }} / {{ n.total }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="small text-body-secondary mt-3 mb-0">A1 y A2 tienen traducciones revisadas a mano. Desde B1 las traducciones son automáticas:
+      si ves una incorrecta, corrígela en la tarjeta o en “Ver todas las palabras”.</p>
+  </div>
+</section>
+
+<section class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="card-title">Cómo estudiar (sesiones cortas)</h2>
+    <ul class="mb-0 d-grid gap-2">
+      <li>Una sesión = <b>10–15 min</b>. Mejor 2 sesiones cortas que una larga.</li>
+      <li>Primero los <b>repasos</b>, luego las nuevas (la app las mezcla sola).</li>
+      <li>Escucha la palabra (<i class="bi bi-volume-up"></i>) y <b>repítela en voz alta</b>.</li>
+      <li>Al voltear la tarjeta verás sus <b>modos de empleo</b>: pasado, participio, plural, comparativo…</li>
+      <li>Si ya la conoces, pulsa <b>“Ya la sé”</b>: sale del mazo sin gastar tu límite.</li>
+      <li>Después de estudiar, haz un <b>Reto</b>: comparar opciones y escribir la palabra fija mucho más que voltear tarjetas.</li>
+      <li>Atajos: <kbd>Espacio</kbd> mostrar · <kbd>1</kbd>–<kbd>4</kbd> calificar · <kbd>0</kbd> ya la sé · <kbd>R</kbd> escuchar · <kbd>T</kbd> tiempos verbales.</li>
+      <li>Los minutos se suman solos a tu <b>Registro del día</b>.</li>
+    </ul>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="card-title">Preferencias</h2>
+    <form method="post" action="{{ url_for('vocab_config') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="row g-3">
+        <div class="col-sm-6"><label class="form-label" for="nd">Palabras nuevas por día <span class="tip" tabindex="0" data-tip="Recomendado: 10–20. Cada palabra nueva genera repasos los días siguientes; si subes mucho el número, los repasos se acumulan.">i</span></label>
+          <input class="form-control" id="nd" type="number" name="nuevas_dia" min="0" max="200" value="{{ v.cfg.nuevas_dia }}"></div>
+        <div class="col-sm-6"><label class="form-label" for="ni">Empezar desde el nivel <span class="tip" tabindex="0" data-tip="Las palabras nuevas salen en orden A1 → C2 desde este nivel. Si eres A2, empezar en A1 está bien: marca “Ya la sé” en las que conozcas y avanzarás rápido.">i</span></label>
+          <select class="form-select" id="ni" name="nivel_inicio">{% for l in ['A1','A2','B1','B2','C1','C2'] %}<option {{ 'selected' if v.cfg.nivel_inicio == l else '' }}>{{ l }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="form-check form-switch my-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="aa" name="audio_auto" value="1" {{ 'checked' if v.cfg.audio_auto else '' }}>
+        <label class="form-check-label" for="aa">Pronunciar la palabra automáticamente</label>
+      </div>
+      <button class="btn btn-primary">Guardar</button>
+    </form>
+  </div></div></div>
+</section>
+
+<p class="small text-body-secondary mt-4">Listas por nivel: CEFR-J Wordlist v1.5 (Tono Laboratory, TUFS) y Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0).
+  Traducciones base: FreeDict / WikDict (CC BY-SA 4.0). Frases de ejemplo: Tatoeba (CC BY 2.0 FR). Phrasal verbs y expresiones: lista propia de Taap.</p>
+{% endblock %}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light" data-paleta="{{ paleta }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Inicio{% endblock %} · Taap</title>
+  <meta name="csrf" content="{{ csrf_token() }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style id="paleta-css">:root, [data-bs-theme] { {{ paleta_css }} }</style>
+</head>
+{% from "_avatar.html" import avatar_html %}
+<body class="{% block body_class %}{% endblock %}">
+{% if perfil.completo and not mini %}
+{% set ep = request.endpoint or '' %}
+{% set NAV = [
+  ('dashboard', 'bi-speedometer2', 'Dashboard', ep == 'dashboard'),
+  ('registro', 'bi-journal-check', 'Registrar día', ep.startswith('registro')),
+  ('pomodoro', 'bi-stopwatch', 'Pomodoro', ep == 'pomodoro'),
+  ('vocab_inicio', 'bi-translate', 'Vocabulario (Anki)', ep.startswith('vocab')),
+  ('practica_inicio', 'bi-mortarboard', 'Práctica', ep.startswith('practica')),
+  ('hitos', 'bi-trophy', 'Hitos', ep == 'hitos'),
+  ('guia', 'bi-signpost-2', 'Guía', ep == 'guia'),
+  ('perfil_view', 'bi-person-circle', 'Perfil', ep == 'perfil_view'),
+  ('config', 'bi-gear', 'Ajustes', ep == 'config'),
+] %}
+<header class="topbar d-lg-none">
+  <button class="btn btn-icon" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Abrir menú">
+    <i class="bi bi-list"></i></button>
+  <span class="brand"><img src="{{ url_for('static', filename='icon.png') }}" alt="" width="22" height="22"> Taap</span>
+  <span class="pomo-chip" data-pomo-chip hidden></span>
+</header>
+<div class="app-shell">
+  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Menú principal">
+    <div class="sidebar-inner">
+      <div class="brand px-3 pt-3 pb-4 d-none d-lg-flex"><img src="{{ url_for('static', filename='icon.png') }}" alt="" width="26" height="26"> Taap</div>
+      <nav class="nav flex-column gap-1 px-2">
+        {% for endpoint, icon, label, active in NAV %}
+        <a class="nav-link {{ 'active' if active else '' }}" href="{{ url_for(endpoint) }}" {{ 'aria-current=page' if active else '' }}>
+          <i class="bi {{ icon }}"></i><span>{{ label }}</span></a>
+        {% endfor %}
+      </nav>
+
+      <div class="side-pomo mx-2 mt-4" data-pomo-side hidden>
+        <div class="d-flex align-items-center justify-content-between">
+          <span class="small text-body-secondary" data-pomo-fase>Enfoque</span>
+          <button class="btn btn-icon btn-sm" type="button" data-pomo-popout title="Abrir ventana flotante"><i class="bi bi-box-arrow-up-right"></i></button>
+        </div>
+        <a class="side-pomo-time" href="{{ url_for('pomodoro') }}" data-pomo-time>25:00</a>
+        <div class="small text-body-secondary text-truncate" data-pomo-skill></div>
+      </div>
+
+      <div class="mt-auto p-3 d-flex align-items-center gap-2 border-top">
+        <a class="perfil-chip" href="{{ url_for('perfil_view') }}" title="Mi perfil">
+          {{ avatar_html(avatar, perfil, 30) }}<span class="text-truncate">{{ perfil.nombre.split()[0] if perfil.nombre else 'Perfil' }}</span></a>
+        {% if sync_on %}<button class="btn btn-icon btn-sm ms-auto" type="button" data-sync title="Sincronizar ahora · {{ sync_texto }}"
+          aria-label="Sincronizar ahora"><i class="bi bi-arrow-repeat"></i></button>{% endif %}
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container-xl py-4 px-3 px-md-4">
+      {% include "_flash.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% else %}
+<main class="{{ 'popout-main' if popout else 'auth-main' }}">
+  {% if not popout %}{% include "_flash.html" %}{% endif %}
+  {% block bare %}{% endblock %}
+</main>
+{% endif %}
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% if perfil.completo %}
+<script id="pomo-config" type="application/json">{{ {
+  'registrar': url_for('api_pomodoro_registrar'), 'hoy': url_for('api_hoy'),
+  'estado': url_for('api_pomodoro'), 'accion': url_for('api_pomodoro_accion'), 'flotante': url_for('api_flotante'),
+  'mini': url_for('pomodoro_mini'), 'encima': url_for('api_ventana_encima'), 'ping': url_for('api_ping'),
+  'skills': SKILLS } | tojson }}</script>
+<script src="{{ url_for('static', filename='pomodoro.js') }}"></script>
+{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

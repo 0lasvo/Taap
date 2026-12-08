@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Práctica{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Práctica</h1>
+    <p class="sub">Usa el inglés de verdad: leer textos completos, imitar la pronunciación, escribir y medir tu nivel.</p>
+  </div>
+</header>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_lecturas') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-book-half"></i></div>
+      <div><h2 class="card-title mb-1">Lectura graduada</h2>
+        <p class="small text-body-secondary mb-2">Textos originales de A1 a C2 con preguntas de comprensión. Toca cualquier palabra para ver su traducción y su pronunciación, y agrégala a tu repaso.</p>
+        <span class="badge text-bg-light">{{ n_lect }} / {{ n_total }} leídas</span> <span class="badge text-bg-light">Suma a Reading</span></div>
+    </div></a>
+  </div>
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_shadowing') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-mic"></i></div>
+      <div><h2 class="card-title mb-1">Shadowing</h2>
+        <p class="small text-body-secondary mb-2">Escucha una frase real, grábate repitiéndola y compara tu voz con el modelo. Con IPA palabra por palabra.</p>
+        <span class="badge text-bg-light">Suma a Speaking</span></div>
+    </div></a>
+  </div>
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_escritura') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-pencil-square"></i></div>
+      <div><h2 class="card-title mb-1">Escritura con corrección</h2>
+        <p class="small text-body-secondary mb-2">Escribe sobre un tema de tu nivel. {% if ia %}La IA corrige cada error y te lo explica en español.{% else %}Cópialo con las instrucciones de corrección a cualquier chat de IA, que te explicará cada error en español.{% endif %}</p>
+        <span class="badge text-bg-light">{{ n_esc }} textos</span> <span class="badge text-bg-light">Suma a Writing</span></div>
+    </div></a>
+  </div>
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_test') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-clipboard-check"></i></div>
+      <div><h2 class="card-title mb-1">Test de ubicación</h2>
+        <p class="small text-body-secondary mb-2">10 minutos: vocabulario (con palabras trampa) y gramática de A1 a C2. Te dice tu nivel real y desde dónde empezar el mazo.</p>
+        {% if test %}<span class="badge text-bg-primary">Último resultado: {{ test.nivel }} ({{ test.fecha }})</span>{% else %}<span class="badge text-bg-light">Aún no lo has hecho</span>{% endif %}</div>
+    </div></a>
+  </div>
+</div>
+{% endblock %}

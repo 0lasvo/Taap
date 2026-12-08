@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Bienvenida{% endblock %}
+{% block bare %}
+<div class="bienvenida">
+  <div class="card shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <img src="{{ url_for('static', filename='icon.png') }}" alt="" width="36" height="36" style="border-radius:9px">
+        <span class="brand fs-3">Taap</span>
+      </div>
+      <h1 class="h4 mb-1">Hola 👋 Vamos a crear tu perfil</h1>
+      <p class="text-body-secondary mb-4">Taap es tu plan para llegar a C2: vocabulario con repaso espaciado, retos, Pomodoro y tu progreso diario.
+        Todo se guarda solo en esta computadora; no hace falta crear cuenta ni contraseña.</p>
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <div class="row g-3">
+          <div class="col-sm-8"><label class="form-label" for="n">¿Cómo te llamas?</label>
+            <input class="form-control form-control-lg" id="n" name="nombre" maxlength="40" required autofocus autocomplete="given-name"></div>
+          <div class="col-sm-4"><label class="form-label" for="e">Edad <span class="fw-normal">(opcional)</span></label>
+            <input class="form-control form-control-lg" id="e" type="number" name="edad" min="5" max="120"></div>
+          <div class="col-12"><label class="form-label">Tu avatar</label>
+            {% with actual='rayo' %}{% include "_avatar_picker.html" %}{% endwith %}</div>
+          <div class="col-sm-7"><label class="form-label" for="nv">Tu nivel de inglés hoy</label>
+            <select class="form-select" id="nv" name="nivel">
+              {% for l, t in [('Cero', 'Cero (empiezo de nuevo)'), ('A1', 'A1 · principiante'), ('A2', 'A2 · básico'), ('B1', 'B1 · intermedio'),
+                              ('B2', 'B2 · intermedio alto'), ('C1', 'C1 · avanzado'), ('C2', 'C2 · dominio')] %}
+              <option value="{{ l }}" {{ 'selected' if l == 'A2' else '' }}>{{ t }}</option>{% endfor %}
+            </select>
+            <div class="form-text">¿No lo sabes? Haz el test gratis de EF SET y cámbialo luego en Ajustes.</div></div>
+          <div class="col-sm-5"><label class="form-label" for="md">Meta diaria</label>
+            <div class="input-group"><input class="form-control" id="md" type="number" name="meta_diaria" min="5" max="1440" value="60"><span class="input-group-text">min</span></div></div>
+        </div>
+        <button class="btn btn-primary btn-lg w-100 mt-4">Empezar <i class="bi bi-arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='perfil.js') }}"></script>{% endblock %}

@@ -1,0 +1,9 @@
+{% macro avatar_html(av, p, size=40) -%}
+{%- if av.tipo == 'foto' -%}
+<img class="avatar" src="{{ av.src }}" alt="" width="{{ size }}" height="{{ size }}" style="--s:{{ size }}px">
+{%- elif av.tipo == 'iniciales' -%}
+<span class="avatar" style="--s:{{ size }}px;background:{{ av.color }};font-size:{{ (size * 0.4) | int }}px">{{ p.iniciales }}</span>
+{%- else -%}
+<span class="avatar" style="--s:{{ size }}px;background:{{ av.color }};font-size:{{ (size * 0.48) | int }}px"><i class="bi {{ av.icono }}"></i></span>
+{%- endif -%}
+{%- endmacro %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Escritura{% endblock %}
+{% block content %}
+<div id="escritura" data-api="{{ url_for('api_practica_escritura') }}" data-ia="{{ 1 if ia else 0 }}">
+<header class="page-head">
+  <div>
+    <h1>Escritura</h1>
+    <p class="sub">Escribe sobre un tema de tu nivel. Después corrígelo y repasa cada error.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+</header>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="card"><div class="card-body">
+      <div class="row g-2 mb-3">
+        <div class="col-sm-3">
+          <select class="form-select" id="eNivel" aria-label="Nivel">
+            {% for l in niveles %}<option {{ 'selected' if l == nivel else '' }}>{{ l }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-sm-9">
+          <select class="form-select" id="eTema" aria-label="Tema" lang="en"></select>
+        </div>
+      </div>
+      <script id="temas" type="application/json">{{ {'temas': temas, 'meta': meta} | tojson }}</script>
+      <textarea class="form-control escritura-txt" id="eTexto" rows="12" lang="en" spellcheck="false"
+                placeholder="Write here…" aria-label="Tu texto"></textarea>
+      <div class="d-flex justify-content-between small text-body-secondary mt-1">
+        <span><span id="ePalabras">0</span> palabras · meta: <span id="eMeta"></span></span>
+        <span id="eTiempo">0:00</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        {% if ia %}<button class="btn btn-primary" type="button" id="eCorregir"><i class="bi bi-magic"></i> Guardar y corregir con IA</button>{% endif %}
+        <button class="btn {{ 'btn-outline-secondary' if ia else 'btn-primary' }}" type="button" id="eGuardar"><i class="bi bi-save"></i> {{ 'Solo guardar' if ia else 'Guardar' }}</button>
+        <button class="btn btn-outline-secondary" type="button" id="eCopiar"><i class="bi bi-clipboard"></i> Copiar para otro chat</button>
+      </div>
+      {% if not ia %}<p class="small text-body-secondary mt-2 mb-0">Para corregirlo, «Copiar para otro chat» copia tu texto con las instrucciones
+        de corrección; pégalo en el asistente de IA que prefieras (por ejemplo, Claude.ai). Taap no gasta tokens.</p>{% endif %}
+      <div class="alert mt-3 mb-0" id="eMsg" hidden></div>
+    </div></section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card"><div class="card-body">
+      <h2 class="card-title">Tus textos</h2>
+      {% if escritos %}
+      <ul class="list-unstyled mb-0 d-grid gap-2">
+        {% for e in escritos %}
+        <li><a href="{{ url_for('practica_escrito', eid=e.id) }}"><b>{{ e.fecha }}</b> · {{ e.nivel }} · {{ e.palabras }} palabras</a>
+          <div class="small text-body-secondary text-truncate" lang="en">{{ e.tema }}</div>
+          {% if e.correccion %}<span class="badge text-bg-success">Corregido · {{ e.correccion.errores | length }} errores · {{ e.correccion.nivel_estimado }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="small text-body-secondary mb-0">Aún no has escrito nada.</p>{% endif %}
+    </div></section>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='practica.js') }}"></script>{% endblock %}

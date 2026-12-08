@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Pomodoro{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Pomodoro</h1>
+    <p class="sub">Elige la habilidad, inicia el bloque y al terminar los minutos se suman solos a tu día.</p>
+  </div>
+  <button class="btn btn-outline-secondary" type="button" data-flot="alternar">
+    <i class="bi bi-pip me-1"></i> <span data-flot-label>Abrir ventana flotante</span></button>
+</header>
+
+<div class="row g-4" data-pomo-ui>
+  <div class="col-lg-7">
+    <section class="card h-100">
+      <div class="card-body text-center py-4">
+        <div class="skill-pick mb-4" role="group" aria-label="Habilidad">
+          {% for k, name in SKILLS %}
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-skill="{{ k }}">{{ name.split(' (')[0] }}</button>
+          {% endfor %}
+        </div>
+
+        <div class="pomo-ring" data-pomo-ring>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="prog" cx="60" cy="60" r="54"/></svg>
+          <div class="center">
+            <div class="pomo-time" data-pomo-big aria-live="off">25:00</div>
+            <div class="pomo-fase" data-pomo-label>Enfoque</div>
+            <div class="pomo-dots" data-pomo-dots title="Bloques del ciclo"></div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2 flex-wrap mt-4">
+          <button type="button" class="btn btn-lg btn-primary px-4" data-pomo-btn="toggle"><i class="bi bi-play-fill"></i> Iniciar</button>
+          <button type="button" class="btn btn-lg btn-outline-secondary" data-pomo-btn="reset" title="Reiniciar este bloque"><i class="bi bi-arrow-counterclockwise"></i></button>
+          <button type="button" class="btn btn-lg btn-outline-secondary" data-pomo-btn="skip" title="Saltar al siguiente (no registra)"><i class="bi bi-skip-forward-fill"></i></button>
+        </div>
+        <button type="button" class="btn btn-link btn-sm mt-2" data-pomo-btn="save" disabled>
+          <i class="bi bi-check2-circle"></i> Terminar ahora y guardar los minutos hechos</button>
+        <div class="alert alert-success py-2 mt-2 mb-0 small" data-pomo-aviso hidden></div>
+        <p class="small text-body-secondary mt-3 mb-0"><kbd>Espacio</kbd> iniciar / pausar · El temporizador sigue aunque cambies de página.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-lg-5 d-flex flex-column gap-4">
+    <section class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <h2 class="card-title m-0">Hoy</h2>
+          <span class="small text-body-secondary"><b data-hoy-pomos>{{ hoy.pomodoros }}</b> pomodoros</span>
+        </div>
+        <div class="kpi-value mb-1"><span data-hoy-total>{{ hoy.total }}</span> <small>/ {{ hoy.meta }} min</small></div>
+        <div class="bar mb-1"><div class="fill" data-hoy-fill style="width: 0%"></div>
+          <div class="mark" style="left: {{ [100, (hoy.minimo / hoy.meta * 100) | round] | min }}%"></div></div>
+        <div class="small text-body-secondary mb-3" data-hoy-meta></div>
+        <div class="d-grid gap-2" data-pomo-hoy></div>
+      </div>
+    </section>
+
+    <section class="card" data-flot-panel>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="card-title m-0">Ventana flotante</h2>
+          <span class="badge" data-flot-estado>Cerrada</span>
+        </div>
+        <div class="alert alert-warning small py-2" data-flot-nodisp hidden>
+          La ventana flotante sin bordes se activa cuando abres Taap desde su acceso directo (o <code>iniciar.bat</code>).
+          Desde aquí se abrirá una versión en ventana del navegador.</div>
+        <div class="row g-3 align-items-end">
+          <div class="col-sm-7">
+            <label class="form-label">Tamaño</label>
+            <div class="btn-group btn-group-sm w-100" role="group" aria-label="Tamaño de la ventana flotante">
+              <button type="button" class="btn btn-outline-secondary" data-flot="tamano" data-valor="minimo" title="Solo el tiempo">Mínimo</button>
+              <button type="button" class="btn btn-outline-secondary" data-flot="tamano" data-valor="compacto">Compacto</button>
+              <button type="button" class="btn btn-outline-secondary" data-flot="tamano" data-valor="detalle">Detalle</button>
+            </div>
+          </div>
+          <div class="col-sm-5">
+            <label class="form-label">Esquina</label>
+            <div class="esquinas" role="group" aria-label="Mover a una esquina">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-flot="esquina" data-valor="sup-izq" title="Arriba a la izquierda"><i class="bi bi-arrow-up-left"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-flot="esquina" data-valor="sup-der" title="Arriba a la derecha"><i class="bi bi-arrow-up-right"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-flot="esquina" data-valor="inf-izq" title="Abajo a la izquierda"><i class="bi bi-arrow-down-left"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-flot="esquina" data-valor="inf-der" title="Abajo a la derecha"><i class="bi bi-arrow-down-right"></i></button>
+            </div>
+          </div>
+          <div class="col-sm-7">
+            <label class="form-label">Tema</label>
+            <div class="btn-group btn-group-sm w-100" role="group" aria-label="Tema de la ventana flotante">
+              <button type="button" class="btn btn-outline-secondary" data-flot="tema" data-valor="claro"><i class="bi bi-sun"></i> Claro</button>
+              <button type="button" class="btn btn-outline-secondary" data-flot="tema" data-valor="oscuro"><i class="bi bi-moon-stars"></i> Oscuro</button>
+            </div>
+          </div>
+          <div class="col-sm-5">
+            <div class="form-check form-switch mb-1">
+              <input class="form-check-input" type="checkbox" role="switch" id="flotEncima" data-flot-encima>
+              <label class="form-check-label" for="flotEncima">Siempre visible</label>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button type="button" class="btn btn-primary btn-sm" data-flot="abrir"><i class="bi bi-box-arrow-up-right"></i> Abrir</button>
+          <button type="button" class="btn btn-outline-danger btn-sm" data-flot="cerrar"><i class="bi bi-x-lg"></i> Cerrar</button>
+        </div>
+        <p class="small text-body-secondary mt-3 mb-0">En la ventana: <b>clic</b> inicia o pausa · <b>arrastra</b> para moverla ·
+          <b>rueda del mouse</b> cambia el tamaño · <b>clic derecho</b> abre el menú. No tiene botones de Windows para no estorbar.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 class="card-title">Bloques de hoy</h2>
+        <ul class="list-group list-group-flush small" data-hoy-bloques></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 class="card-title">Configuración</h2>
+        <form data-pomo-cfg>
+          <div class="row g-2">
+            <div class="col-6 col-sm-3"><label class="form-label" for="c1">Enfoque</label>
+              <div class="input-group input-group-sm"><input class="form-control" id="c1" type="number" name="trabajo" min="1" max="240"><span class="input-group-text">min</span></div></div>
+            <div class="col-6 col-sm-3"><label class="form-label" for="c2">Descanso</label>
+              <div class="input-group input-group-sm"><input class="form-control" id="c2" type="number" name="corto" min="1" max="60"><span class="input-group-text">min</span></div></div>
+            <div class="col-6 col-sm-3"><label class="form-label" for="c3">Desc. largo</label>
+              <div class="input-group input-group-sm"><input class="form-control" id="c3" type="number" name="largo" min="1" max="90"><span class="input-group-text">min</span></div></div>
+            <div class="col-6 col-sm-3"><label class="form-label" for="c4">Largo cada</label>
+              <div class="input-group input-group-sm"><input class="form-control" id="c4" type="number" name="ciclos" min="1" max="12"><span class="input-group-text">bloq.</span></div></div>
+          </div>
+          <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="c5" name="autoDescanso">
+            <label class="form-check-label" for="c5">Iniciar el descanso automáticamente</label></div>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="c6" name="autoTrabajo">
+            <label class="form-check-label" for="c6">Iniciar el siguiente bloque automáticamente</label></div>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="c7" name="sonido">
+            <label class="form-check-label" for="c7">Sonido al terminar</label></div>
+        </form>
+        <p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-info-circle"></i> Las sesiones de <b>Vocabulario (Anki)</b> ya registran su tiempo solas:
+          no hace falta correr un Pomodoro de Vocabulario a la vez.</p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pomodoro-ui.js') }}"></script>{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Test de ubicación{% endblock %}
+{% block content %}
+<div id="testNivel" data-api="{{ url_for('api_practica_test') }}" data-api-eval="{{ url_for('api_practica_test_evaluar') }}">
+<header class="page-head">
+  <div>
+    <h1>Test de ubicación</h1>
+    <p class="sub">Unos 10 minutos. Sin diccionario y sin prisa: el resultado solo sirve si respondes con honestidad.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+</header>
+
+<section class="card" id="tParte1"><div class="card-body">
+  <h2 class="card-title">Parte 1 de 2 · ¿Conoces estas palabras?</h2>
+  <p class="small text-body-secondary">Marca «Sí» solo si sabes lo que significa. Ojo: algunas palabras son inventadas, y marcarlas como conocidas baja tu puntuación.</p>
+  <div class="test-palabras" id="tPalabras" lang="en"></div>
+  <button class="btn btn-primary mt-3" type="button" id="tSiguiente">Siguiente: gramática <i class="bi bi-arrow-right"></i></button>
+</div></section>
+
+<section class="card" id="tParte2" hidden><div class="card-body">
+  <h2 class="card-title">Parte 2 de 2 · Completa la frase</h2>
+  <p class="small text-body-secondary">Elige la opción correcta. Si no lo sabes, deja la pregunta sin responder: es mejor que adivinar.</p>
+  <form id="tGram"></form>
+  <button class="btn btn-primary mt-2" type="button" id="tTerminar">Ver mi nivel</button>
+</div></section>
+
+<section class="card" id="tResultado" hidden><div class="card-body">
+  <h2 class="card-title">Tu nivel estimado: <span id="tNivel"></span></h2>
+  <div class="alert alert-warning small" id="tAviso" hidden></div>
+  <div class="table-responsive"><table class="table table-sm mb-3"><thead><tr><th>Nivel</th><th>Vocabulario</th><th>Gramática</th><th>Total</th></tr></thead>
+    <tbody id="tDetalle"></tbody></table></div>
+  <p class="small text-body-secondary">El resultado se guardó en Hitos. Este test mide vocabulario y gramática; no mide comprensión auditiva ni expresión oral.</p>
+  <form method="post" action="{{ url_for('practica_test_aplicar') }}" class="d-flex flex-wrap gap-3 align-items-center">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="nivel" id="tNivelInput">
+    <div class="form-check m-0"><input class="form-check-input" type="checkbox" name="mazo" value="1" id="tMazo" checked>
+      <label class="form-check-label" for="tMazo">Empezar el mazo un nivel por debajo (<span id="tMazoNivel"></span>)</label></div>
+    <button class="btn btn-primary" type="submit">Usar este nivel</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}">No cambiar nada</a>
+  </form>
+</div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='practica.js') }}"></script>{% endblock %}

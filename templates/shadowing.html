@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Shadowing{% endblock %}
+{% block content %}
+<div id="shadowing" data-api="{{ url_for('api_practica_shadowing') }}" data-api-min="{{ url_for('api_practica_minutos') }}">
+<header class="page-head">
+  <div>
+    <h1>Shadowing</h1>
+    <p class="sub">Escucha, repite imitando el ritmo y la entonación, grábate y compara. Repite cada frase hasta que suene parecida.</p>
+  </div>
+  <div class="d-flex gap-2 align-items-center">
+    <select class="form-select" id="sNivel" aria-label="Nivel">
+      {% for l in niveles %}<option {{ 'selected' if l == nivel else '' }}>{{ l }}</option>{% endfor %}
+    </select>
+    <a class="btn btn-outline-secondary text-nowrap" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+  </div>
+</header>
+
+<section class="card reto-card"><div class="card-body">
+  <div class="d-flex justify-content-between small text-body-secondary mb-2"><span id="sCount"></span><span id="sTiempo"></span></div>
+  <div class="shadow-frase" id="sFrase" lang="en"></div>
+  <div class="text-center text-body-secondary small mb-3" id="sEs"></div>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+    <button class="btn btn-primary" type="button" id="sOir"><i class="bi bi-volume-up-fill"></i> Escuchar</button>
+    <button class="btn btn-outline-secondary" type="button" id="sLento"><i class="bi bi-speedometer"></i> Lento</button>
+    <button class="btn btn-danger" type="button" id="sGrabar"><i class="bi bi-record-circle"></i> Grabarme</button>
+    <button class="btn btn-outline-secondary" type="button" id="sMia" disabled><i class="bi bi-play-fill"></i> Mi voz</button>
+    <button class="btn btn-outline-secondary" type="button" id="sAmbas" disabled><i class="bi bi-arrow-left-right"></i> Modelo + mi voz</button>
+  </div>
+  <div class="alert alert-light small mb-3" id="sReco" hidden></div>
+  <div class="alert alert-warning small" id="sErr" hidden></div>
+  <div class="d-flex justify-content-between">
+    <button class="btn btn-outline-secondary" type="button" id="sPrev"><i class="bi bi-chevron-left"></i> Anterior</button>
+    <button class="btn btn-outline-secondary" type="button" id="sFin"><i class="bi bi-check2"></i> Terminar y guardar tiempo</button>
+    <button class="btn btn-outline-secondary" type="button" id="sNext">Siguiente <i class="bi bi-chevron-right"></i></button>
+  </div>
+</div></section>
+<p class="small text-body-secondary mt-3"><i class="bi bi-info-circle"></i> La primera vez el navegador te pedirá permiso para usar el micrófono.
+  Tu grabación no se guarda: solo existe mientras estás en esta página. Si tu navegador puede reconocer voz, también verás qué palabras entendió.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='practica.js') }}"></script>{% endblock %}

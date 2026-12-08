@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Pomodoro{% endblock %}
+{% block body_class %}mini{% endblock %}
+{% block bare %}
+<div class="pm" id="pm" data-fase="trabajo" data-estado="idle">
+  <div class="pm-main">
+    <button type="button" class="pm-ring" id="pmToggle" title="Iniciar / pausar (Espacio)" aria-label="Iniciar o pausar">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15" id="pmProg"/></svg>
+      <i class="bi bi-play-fill" id="pmIcon"></i>
+    </button>
+    <div class="pm-info">
+      <div class="pm-time nums" id="pmTime">25:00</div>
+      <div class="pm-sub"><span class="pm-dot"></span><span id="pmSkill">Listening</span><span class="pm-sep">·</span><span class="nums" id="pmHoy">0 min</span></div>
+    </div>
+    <div class="pm-ctrls" role="toolbar" aria-label="Controles">
+      <button type="button" id="pmSave" title="Terminar y guardar los minutos" aria-label="Terminar y guardar"><i class="bi bi-check2"></i></button>
+      <button type="button" id="pmSkip" title="Saltar al siguiente bloque" aria-label="Saltar"><i class="bi bi-skip-forward-fill"></i></button>
+      <button type="button" id="pmPin" title="Siempre visible" aria-label="Siempre visible" aria-pressed="true"><i class="bi bi-pin-angle-fill"></i></button>
+    </div>
+  </div>
+  <div class="pm-bar"><div id="pmBar"></div></div>
+
+  <!-- Se ve solo si agrandas la ventana -->
+  <div class="pm-extra">
+    <select class="form-select form-select-sm" id="pmSelect" aria-label="Habilidad">
+      {% for k, name in SKILLS %}<option value="{{ k }}">{{ name.split(' (')[0] }}</option>{% endfor %}
+    </select>
+    <div class="pm-hoy" id="pmLista"></div>
+  </div>
+  <div class="pm-toast" id="pmToast" hidden></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pomodoro-mini.js') }}"></script>{% endblock %}

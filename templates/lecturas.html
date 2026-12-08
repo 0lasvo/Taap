@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Lectura graduada{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Lectura graduada</h1>
+    <p class="sub">Lee textos completos de tu nivel. Toca una palabra para ver qué significa y cómo se pronuncia.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+</header>
+
+{% for nv in niveles %}
+{% set del_nivel = lecturas | selectattr('nivel', 'equalto', nv) | list %}
+{% if del_nivel %}
+<h2 class="h5 mt-4 mb-2">{{ nv }}{% if nv == nivel %} <span class="badge text-bg-primary fw-normal">tu nivel</span>{% endif %}</h2>
+<div class="row g-3">
+  {% for l in del_nivel %}
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_lectura', lid=l.id) }}"><div class="card-body">
+      <h3 class="card-title mb-1">{{ l.titulo }}</h3>
+      <div class="small text-body-secondary mb-2">{{ l.palabras }} palabras · ~{{ l.minutos }} min · {{ l.preguntas | length }} preguntas</div>
+      {% if l.hecha %}<span class="badge text-bg-success">Leída · mejor resultado {{ l.hecha.mejor }} %</span>
+      {% else %}<span class="badge text-bg-light">Sin leer</span>{% endif %}
+    </div></a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+{% endblock %}

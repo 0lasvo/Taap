@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Hitos{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Hitos</h1><p class="sub">Tests de nivel y logros por etapa.</p></div></header>
+
+<section class="card mb-4">
+  <div class="card-body">
+    <h2 class="card-title">Registrar un test</h2>
+    <p class="text-body-secondary">Haz un test cada 4–6 semanas (EF SET, Exam English, British Council…). Para speaking: grábate 2 min o haz un examen simulado con IA o tutor.</p>
+    <form method="post" action="{{ url_for('test_nuevo') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg"><label class="form-label" for="tf">Fecha</label><input class="form-control" id="tf" type="date" name="fecha" value="{{ hoy }}" required></div>
+        <div class="col-sm-6 col-lg"><label class="form-label" for="tt">Test</label><input class="form-control" id="tt" name="test" placeholder="EF SET 50 min" required></div>
+        <div class="col-sm-4 col-lg"><label class="form-label" for="tp">Puntaje</label><input class="form-control" id="tp" name="puntaje" placeholder="38/100"></div>
+        <div class="col-sm-4 col-lg"><label class="form-label" for="tn">Nivel</label>
+          <select class="form-select" id="tn" name="nivel">{% for l in LEVELS[1:] %}<option>{{ l }}</option>{% endfor %}</select></div>
+        <div class="col-sm-4 col-lg"><label class="form-label" for="th">Habilidad</label>
+          <select class="form-select" id="th" name="habilidad">
+            <option>Reading + Listening</option><option>Speaking</option><option>Writing</option><option>Gramática / Vocab</option><option>General</option></select></div>
+        <div class="col-12"><label class="form-label" for="tno">Notas</label><input class="form-control" id="tno" name="notas" placeholder="Listening más débil que reading"></div>
+      </div>
+      <button class="btn btn-primary mt-3"><i class="bi bi-plus-lg me-1"></i> Guardar test</button>
+    </form>
+    {% if tests %}
+    <div class="table-responsive mt-4"><table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Fecha</th><th>Test</th><th>Puntaje</th><th>Nivel</th><th>Habilidad</th><th>Notas</th><th></th></tr></thead>
+      <tbody>{% for i, t in tests %}
+        <tr><td>{{ t.fecha.strftime('%d/%m/%Y') if t.fecha else '' }}</td><td>{{ t.test }}</td><td>{{ t.puntaje }}</td>
+          <td><span class="badge text-bg-light">{{ t.nivel }}</span></td><td>{{ t.habilidad }}</td><td class="text-wrap">{{ t.notas }}</td>
+          <td class="text-end"><form method="post" action="{{ url_for('test_borrar') }}" class="d-inline" data-confirm="¿Borrar este test?">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="idx" value="{{ i }}">
+            <button class="btn btn-sm btn-outline-danger" title="Borrar"><i class="bi bi-trash"></i></button></form></td></tr>
+      {% endfor %}</tbody></table></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="card-title m-0">Logros por nivel</h2><span class="badge rounded-pill text-bg-light fs-6">{{ hechos }} / {{ total }}</span>
+    </div>
+    <div class="progress mb-3" style="height: 6px"><div class="progress-bar bg-success" style="width: {{ (hechos / total * 100) | round if total else 0 }}%"></div></div>
+    <ul class="list-group list-group-flush">
+      {% for i, l in logros %}
+      <li class="list-group-item d-flex align-items-center gap-3 px-0 {{ 'text-body-secondary' if l.hecho else '' }}">
+        <form method="post" action="{{ url_for('logro_toggle') }}" class="d-inline">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="idx" value="{{ i }}">
+          <button class="btn btn-sm {{ 'btn-success' if l.hecho else 'btn-outline-secondary' }} btn-icon" title="Marcar / desmarcar">
+            <i class="bi {{ 'bi-check-lg' if l.hecho else '' }}"></i></button>
+        </form>
+        <span class="badge text-bg-light">{{ l.nivel }}</span>
+        <span class="flex-grow-1 {{ 'text-decoration-line-through' if l.hecho else '' }}">{{ l.logro }}</span>
+        {% if l.fecha %}<span class="small text-body-secondary">{{ l.fecha.strftime('%d/%m/%Y') }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{{ url_for('logro_nuevo') }}" class="d-flex gap-2 flex-wrap mt-3">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <select class="form-select w-auto" name="nivel" aria-label="Nivel">{% for l in LEVELS[1:] %}<option>{{ l }}</option>{% endfor %}</select>
+      <input class="form-control flex-grow-1 w-auto" name="logro" placeholder="Nuevo logro personal…" required aria-label="Logro">
+      <button class="btn btn-primary">Agregar</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

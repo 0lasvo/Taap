@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Ajustes{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Ajustes</h1></header>
+
+<section class="card mb-4" id="apariencia" data-api="{{ url_for('api_apariencia') }}">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h2 class="card-title m-0">Apariencia</h2>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Tema">
+        <button type="button" class="btn btn-outline-secondary" data-theme-set="light"><i class="bi bi-sun"></i> Claro</button>
+        <button type="button" class="btn btn-outline-secondary" data-theme-set="auto"><i class="bi bi-circle-half"></i> Automático</button>
+        <button type="button" class="btn btn-outline-secondary" data-theme-set="dark"><i class="bi bi-moon-stars"></i> Oscuro</button>
+      </div>
+    </div>
+    <p class="small text-body-secondary">Paleta de colores. Todas mantienen el mismo estilo: solo cambian los colores de los botones,
+      estados y gráficas. Se aplica al instante, también en la ventana flotante del Pomodoro.</p>
+    <div class="paletas" role="radiogroup" aria-label="Paleta de colores">
+      {% for id, p in paletas.items() %}
+      <button type="button" class="paleta-op {{ 'sel' if id == paleta else '' }}" data-paleta="{{ id }}" role="radio"
+              aria-checked="{{ 'true' if id == paleta else 'false' }}"
+              data-css="--pink: {{ p.primario }}; --yellow: {{ p.aviso }}; --teal: {{ p.exito }}; --coral: {{ p.error }}; --extra1: {{ p.extra1 }}; --extra2: {{ p.extra2 }};">
+        <span class="paleta-chips">
+          {% for c in [p.primario, p.aviso, p.exito, p.error] %}<i style="background: {{ c }}"></i>{% endfor %}
+        </span>
+        <span class="paleta-nombre">{{ p.nombre }}</span>
+        <span class="paleta-demo" style="background: {{ p.primario }}">Guardar</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="card mb-4">
+  <div class="card-body">
+    <h2 class="card-title">Mi plan de estudio</h2>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3"><label class="form-label" for="fi">Fecha de inicio</label>
+          <input class="form-control" id="fi" type="date" name="fecha_inicio" value="{{ c.fecha_inicio.isoformat() }}" required></div>
+        <div class="col-sm-6 col-lg-3"><label class="form-label" for="md">Meta diaria (min)</label>
+          <input class="form-control" id="md" type="number" name="meta_diaria" min="5" max="1440" value="{{ c.meta_diaria }}" required></div>
+        <div class="col-sm-6 col-lg-3"><label class="form-label" for="mn">Mínimo para la racha (min)</label>
+          <input class="form-control" id="mn" type="number" name="minimo_diario" min="1" max="1440" value="{{ c.minimo_diario }}" required></div>
+        <div class="col-sm-6 col-lg-3"><label class="form-label" for="na">Nivel actual (MCER)</label>
+          <select class="form-select" id="na" name="nivel_actual">{% for l in LEVELS %}<option {{ 'selected' if c.nivel_actual == l else '' }}>{{ l }}</option>{% endfor %}</select></div>
+      </div>
+      <p class="small text-body-secondary mt-2">Cambia tu nivel cuando un test confirme que subiste: así se recalcula tu fecha estimada para C2.</p>
+      <button class="btn btn-primary">Guardar</button>
+    </form>
+  </div>
+</section>
+
+<section class="card mb-4">
+  <div class="card-body d-flex align-items-center gap-3 flex-wrap">
+    <div class="flex-grow-1"><h2 class="card-title mb-1">Perfil</h2>
+      <p class="small text-body-secondary mb-0">Tu nombre, edad y avatar se cambian en la sección Perfil.</p></div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('perfil_view') }}"><i class="bi bi-person-circle me-1"></i> Ir a mi perfil</a>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-body">
+    <h2 class="card-title">Tus datos</h2>
+    <p>Todo se guarda en una base de datos SQLite:</p>
+    <code class="path mb-3">{{ archivo }}</code>
+    <p class="small text-body-secondary">Cada día se crea un respaldo automático en la carpeta <code>respaldos</code> junto a la base (se guardan los últimos 30).
+      Si quieres ver tus datos en Excel, descarga una copia: es solo para mirar, la app no lee ese archivo.</p>
+    <a class="btn btn-outline-secondary" href="{{ url_for('exportar') }}"><i class="bi bi-file-earmark-spreadsheet me-1"></i> Descargar copia en Excel</a>
+  </div>
+</section>
+
+<section class="card mt-4" id="cuenta">
+  <div class="card-body">
+    <h2 class="card-title"><i class="bi bi-cloud-arrow-up me-1"></i> Cuenta y sincronización</h2>
+    <p class="small text-body-secondary">Inicia sesión con tu cuenta de Google para guardar tu progreso en tu Google Drive (en una carpeta
+      oculta que solo usa Taap) y tenerlo al día en todas tus computadoras. Taap no puede ver tus otros archivos de Drive.</p>
+    {% if sync.error %}<div class="alert alert-warning small"><i class="bi bi-exclamation-triangle me-1"></i>{{ sync.error }}</div>{% endif %}
+    {% if not sync.configurado %}
+      <p class="small text-body-secondary mb-0"><i class="bi bi-info-circle me-1"></i>La sincronización con Google no está
+        disponible en esta versión de Taap. Tu progreso se guarda en esta computadora.</p>
+    {% elif not sync.conectado %}
+      <a class="btn btn-primary" href="{{ url_for('cuenta_google') }}"><i class="bi bi-google me-1"></i> Iniciar sesión con Google</a>
+    {% else %}
+      <p class="mb-2">Conectado como <b>{{ sync.email or 'tu cuenta de Google' }}</b>.</p>
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <button class="btn btn-primary" type="button" data-sync><i class="bi bi-arrow-repeat me-1"></i> Sincronizar ahora</button>
+        <span class="small text-body-secondary" data-sync-texto>{{ sync_texto }}</span>
+      </div>
+      <form method="post" action="{{ url_for('config_sync') }}" class="mb-3">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="auto" value="0">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" name="auto" value="1" id="syncAuto" data-autosubmit {{ 'checked' if sync.auto else '' }}>
+          <label class="form-check-label" for="syncAuto">Sincronizar automáticamente al abrir y al cerrar Taap</label>
+        </div>
+        <noscript><button class="btn btn-sm btn-outline-secondary mt-2">Guardar</button></noscript>
+      </form>
+      <form method="post" action="{{ url_for('cuenta_salir') }}" data-confirm="¿Cerrar la sesión de Google? Tus datos se quedan en esta computadora.">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card mt-4">
+  <div class="card-body">
+    <h2 class="card-title">Corrección de escritura con IA</h2>
+    {% if not ia_activa %}
+    <p class="small text-body-secondary mb-0"><i class="bi bi-slash-circle me-1"></i><b class="text-body">Desactivada.</b>
+      Taap no se conecta a ninguna IA y no gasta tokens ni dinero. Para que corrijan tus textos, usa «Copiar para otro chat»
+      en Escritura y pega el texto en el asistente de IA que prefieras.</p>
+    {% else %}
+    <p class="small text-body-secondary">Opcional. Para que Taap corrija tus textos con Claude, pega aquí una clave de API de Anthropic
+      (se crea en console.anthropic.com; el uso se cobra en tu cuenta de Anthropic). Se guarda solo en esta computadora.
+      Sin clave puedes usar «Copiar para otro chat» y pegar el texto en cualquier asistente de IA.</p>
+    <form method="post" action="{{ url_for('config_ia') }}" class="d-flex flex-wrap gap-2 align-items-center">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input class="form-control" style="max-width: 26rem" type="password" name="clave" autocomplete="off"
+             placeholder="{{ ia_clave or 'sk-ant-…' }}" aria-label="Clave de API de Anthropic">
+      <button class="btn btn-primary" type="submit">Guardar clave</button>
+      {% if ia_clave %}<button class="btn btn-outline-secondary" type="submit" name="borrar" value="1">Quitar clave</button>
+      <span class="small text-body-secondary"><i class="bi bi-check-circle"></i> Configurada: {{ ia_clave }}</span>{% endif %}
+    </form>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card mt-4">
+  <div class="card-body">
+    <h2 class="card-title">Acerca de</h2>
+    <p class="mb-2">Taap · versión {{ version }}. Funciona sin internet y tus datos nunca salen de esta computadora.</p>
+    <p class="small text-body-secondary mb-0">Listas de palabras: CEFR-J Wordlist v1.5 (Tono Laboratory, TUFS) y Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0).
+      Traducciones base: FreeDict / WikDict (CC BY-SA 4.0). Frases de ejemplo: Tatoeba (tatoeba.org, CC BY 2.0 FR). Pronunciación: CMU Pronouncing Dictionary, © 1993-2015 Carnegie Mellon University (licencia BSD). Repaso espaciado: FSRS (py-fsrs, MIT). Interfaz: Bootstrap y Bootstrap Icons (MIT). Gráficas: Chart.js (MIT).</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='apariencia.js') }}"></script>{% endblock %}

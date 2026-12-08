@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Texto del {{ e.fecha }}{% endblock %}
+{% block content %}
+<div id="escrito" data-api="{{ url_for('api_practica_escritura') }}" data-id="{{ e.id }}">
+<header class="page-head">
+  <div>
+    <h1>Texto del {{ e.fecha }}</h1>
+    <p class="sub"><span class="badge text-bg-light">{{ e.nivel }}</span> {{ e.palabras }} palabras · <span lang="en">{{ e.tema }}</span></p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_escritura') }}"><i class="bi bi-arrow-left me-1"></i> Escritura</a>
+</header>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="card h-100"><div class="card-body">
+      <h2 class="card-title">Lo que escribiste</h2>
+      <div class="escrito-txt" lang="en">{{ e.texto }}</div>
+    </div></section>
+  </div>
+  <div class="col-lg-6">
+    <section class="card h-100"><div class="card-body">
+      <h2 class="card-title">Versión corregida</h2>
+      {% if e.correccion %}
+      <div class="escrito-txt" lang="en">{{ e.correccion.texto_corregido }}</div>
+      {% else %}
+      <p class="text-body-secondary">Todavía no está corregido.</p>
+      <div class="d-flex flex-wrap gap-2">
+        {% if ia %}<button class="btn btn-primary" type="button" id="eRecorregir"><i class="bi bi-magic"></i> Corregir con IA</button>{% endif %}
+        <button class="btn btn-outline-secondary" type="button" id="eCopiarGuardado"><i class="bi bi-clipboard"></i> Copiar para otro chat</button>
+      </div>
+      <textarea id="eCopiarTxt" hidden>{{ copiar }}</textarea>
+      <div class="alert mt-3 mb-0" id="eMsg" hidden></div>
+      {% endif %}
+    </div></section>
+  </div>
+</div>
+
+{% if e.correccion %}{% set c = e.correccion %}
+<div class="row g-4 mt-1">
+  <div class="col-lg-8">
+    <section class="card"><div class="card-body">
+      <h2 class="card-title">Errores ({{ c.errores | length }})</h2>
+      {% if c.errores %}
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Escribiste</th><th>Corrección</th><th>Por qué</th></tr></thead>
+        <tbody>
+        {% for x in c.errores %}
+        <tr><td lang="en"><s class="text-danger">{{ x.original }}</s></td><td lang="en"><b class="text-success">{{ x.correccion }}</b></td>
+          <td><span class="badge text-bg-light">{{ x.tipo }}</span> <span class="small">{{ x.explicacion }}</span></td></tr>
+        {% endfor %}
+        </tbody></table></div>
+      {% else %}<p class="mb-0">No encontró errores. ¡Excelente!</p>{% endif %}
+    </div></section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card"><div class="card-body">
+      <h2 class="card-title">Nivel estimado: {{ c.nivel_estimado }}</h2>
+      {% if c.puntos_fuertes %}<h3 class="h6 mt-3">Puntos fuertes</h3>
+      <ul class="small">{% for p in c.puntos_fuertes %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+      <h3 class="h6">Qué practicar ahora</h3>
+      <p class="small mb-0">{{ c.consejo }}</p>
+    </div></section>
+  </div>
+</div>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='practica.js') }}"></script>{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Guía{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Guía: tu camino a C2</h1><p class="sub">Cómo usar el plan día a día.</p></div></header>
+
+<div class="alert alert-primary border-0 d-flex gap-2"><i class="bi bi-lightbulb"></i><div>
+  <b>Regla de oro:</b> no gana quien estudia más en un día, gana quien <b>no rompe la cadena</b>.
+  Mejor 20 minutos todos los días que 4 horas un sábado. Y si fallas un día: <b>nunca dos seguidos</b>.
+</div></div>
+
+<section class="card mb-4"><div class="card-body">
+  <h2 class="card-title">Tu punto de partida</h2>
+  {% macro dur(h, hd) %}{% set m = h / (hd * 30.4) %}{% if h <= 0 %}—{% elif m < 1 %}menos de 1 mes{% elif m < 12 %}~{{ m | round | int }} meses{% else %}~{{ ((m / 12) | round(1) | string).replace('.', ',') }} años{% endif %}{% endmacro %}
+  <p>Tu nivel actual es <b>{{ s.nivel }}</b> <span class="text-body-secondary">(cámbialo en <a href="{{ url_for('config') }}">Ajustes</a> cuando un test confirme que subiste)</span>.
+    Te faltan unas <b>{{ s.restantes }} horas</b> de estudio para C2 (estimación basada en las horas guiadas de Cambridge English).</p>
+  <div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>Ritmo</th>{% if s.sig_nivel %}<th>Hasta {{ s.sig_nivel }} (~{{ s.horas_sig }} h)</th>{% endif %}<th>Hasta C2 (~{{ s.restantes }} h)</th></tr></thead>
+    <tbody>
+      {% for hd in [1, 2, 3] %}
+      <tr><td>{% if hd == 2 %}<b>{{ hd }} h/día</b>{% else %}{{ hd }} h/día{% endif %}</td>
+        {% if s.sig_nivel %}<td>{{ dur(s.horas_sig, hd) }}</td>{% endif %}<td>{{ dur(s.restantes, hd) }}</td></tr>
+      {% endfor %}
+    </tbody></table></div>
+</div></section>
+
+<section class="card mb-4"><div class="card-body">
+  <h2 class="card-title">Principios para mantener el foco <span class="tip" tabindex="0" data-tip="Pensados para personas a las que les cuesta concentrarse (por ejemplo con TDAH), pero le sirven a cualquiera.">i</span></h2>
+  <ul class="mb-0 d-grid gap-2">
+    <li><b>Bloques cortos:</b> Pomodoro 25/5 (o 15/5 si cuesta). Usa la sección <b>Pomodoro</b> y su ventana flotante: los minutos se registran solos.</li>
+    <li><b>Mínimo innegociable:</b> 20 min. En un mal día haces solo eso y la racha sigue viva.</li>
+    <li><b>Variedad:</b> cada bloque es una habilidad distinta. El aburrimiento es tu enemigo #1.</li>
+    <li><b>Interés &gt; disciplina:</b> usa contenido que te enganche (series, YouTube, juegos, tus hobbies).</li>
+    <li><b>Cero fricción:</b> deja todo listo la noche anterior: la app abierta, episodio elegido, audífonos cargados.</li>
+    <li><b>Ancla el hábito:</b> “después de [café / almuerzo] hago mi bloque 1”. Siempre a la misma hora.</li>
+    <li><b>Recompensa inmediata:</b> registra el día apenas termines y mira crecer la racha 🔥.</li>
+    <li><b>Body doubling:</b> estudia con alguien al lado, en un café o con videos “study with me”.</li>
+    <li><b>Celular fuera</b> o con modo concentración. Bloquea redes (Forest, Cold Turkey, Freedom).</li>
+    <li><b>Muévete:</b> podcasts caminando, shadowing de pie.</li>
+  </ul>
+</div></section>
+
+<section class="card mb-4"><div class="card-body">
+  <h2 class="card-title">Rutina diaria (~2 h en bloques)</h2>
+  <div class="blocks">
+    <div class="block"><span class="badge text-bg-light">15 min</span><b>Vocabulario</b><p>Sección <b>Vocabulario</b> de esta app: 15 palabras nuevas + repasos. Escucha cada palabra y repítela en voz alta.</p></div>
+    <div class="block"><span class="badge text-bg-light">25 min</span><b>Listening + shadowing</b><p>Audio corto: escuchar y luego repetir en voz alta imitando ritmo y entonación.</p></div>
+    <div class="block"><span class="badge text-bg-light">25 min</span><b>Reading</b><p>Libro graduado. Anota 5 expresiones útiles y agrégalas en Vocabulario → “Agregar mi propia palabra”.</p></div>
+    <div class="block"><span class="badge text-bg-light">25 min</span><b>Speaking / Writing</b><p>Alternar: tutor, grabarte o IA de voz · diario de 5–10 frases corregido.</p></div>
+    <div class="block"><span class="badge text-bg-light">15 min</span><b>Gramática</b><p>Una unidad de <i>English Grammar in Use</i> por día.</p></div>
+    <div class="block"><span class="badge text-bg-light">extra</span><b>Pasivo</b><p>Series con subtítulos EN INGLÉS, podcasts en el transporte, celular en inglés.</p></div>
+  </div>
+  <p class="text-body-secondary mt-3 mb-0">¿No te alcanza para 2 h seguidas? 2 bloques en la mañana, 2 en la tarde y pasivo en la noche.</p>
+</div></section>
+
+<section class="card mb-4"><div class="card-body">
+  {% set fase = {'Cero': 1, 'A1': 1, 'A2': 1, 'B1': 2, 'B2': 3, 'C1': 4}.get(s.nivel, 5) %}
+  <h2 class="card-title">Fases</h2>
+  <ul class="mb-0 d-grid gap-2">
+    <li><span class="badge {{ 'text-bg-primary' if fase == 1 else 'text-bg-light' }}">Fase 1 · A1/A2→B1{% if fase == 1 %} · ahora{% endif %}</span> Las palabras de A1 y A2 en la sección Vocabulario, <i>comprehensible input</i> (Comprehensible English, Easy English, BBC 6 Minute English), libros graduados nivel 2–3, <i>Grammar in Use</i> azul, 5 frases escritas al día.</li>
+    <li><span class="badge {{ 'text-bg-primary' if fase == 2 else 'text-bg-light' }}">Fase 2 · B1→B2{% if fase == 2 %} · ahora{% endif %}</span> 2+ h de input al día, shadowing diario, 2–3 clases de conversación por semana (italki / Preply / Cambly), diario corregido, series con subtítulos en inglés.</li>
+    <li><span class="badge {{ 'text-bg-primary' if fase == 3 else 'text-bg-light' }}">Fase 3 · B2→C1{% if fase == 3 %} · ahora{% endif %}</span> Podcasts y YouTube para nativos, novelas, noticias (BBC, The Guardian), debates con tutor, collocations y phrasal verbs, ensayos de 250+ palabras.</li>
+    <li><span class="badge {{ 'text-bg-primary' if fase == 4 else 'text-bg-light' }}">Fase 4 · C1→C2{% if fase == 4 %} · ahora{% endif %}</span> Matices, modismos, registros formal/informal/académico, prensa de opinión (The Economist, The Atlantic), práctica del examen Cambridge C2 Proficiency.</li>
+  </ul>
+</div></section>
+
+<section class="card mb-4"><div class="card-body">
+  <h2 class="card-title">Semana y mes</h2>
+  <ul class="mb-0 d-grid gap-2">
+    <li><b>Lunes a viernes:</b> rutina completa (o el mínimo en días malos).</li>
+    <li><b>Sábado:</b> día divertido: película, videojuego o podcast largo en inglés.</li>
+    <li><b>Domingo (15 min):</b> revisa el Dashboard, ajusta y elige el contenido de la semana.</li>
+    <li><b>Cada 4–6 semanas:</b> test de nivel (EF SET, Exam English, British Council) + grabación de speaking de 2 min. Regístralo en Hitos.</li>
+  </ul>
+</div></section>
+
+<section class="card mb-4"><div class="card-body">
+  <h2 class="card-title">Medir speaking y writing</h2>
+  <ul class="mb-0 d-grid gap-2">
+    <li><b>Grábate</b> 2 min hablando de un tema sin preparar y guarda los audios para compararlos.</li>
+    <li><b>IA con voz:</b> “Act as a Cambridge speaking examiner. Interview me for 10 minutes. Then give me my estimated CEFR level for fluency, vocabulary, grammar, and pronunciation, and point out my three most important mistakes.”</li>
+    <li><b>Tutor:</b> clase de prueba en italki/Preply (5–10 USD) y pide tu nivel MCER.</li>
+    <li><b>Writing:</b> Cambridge Write &amp; Improve (gratis) te da el nivel de tus textos.</li>
+  </ul>
+</div></section>
+{% endblock %}
