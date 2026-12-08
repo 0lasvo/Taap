@@ -19,6 +19,7 @@ import webbrowser
 import urllib.request
 
 import rutas
+import barra_tareas
 
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("TAAP_PUERTO") or os.environ.get("PLAN_INGLES_PUERTO") or "5000")
@@ -176,7 +177,9 @@ def ventanas_taap():
             return True
 
         u32.EnumWindows(_cb, 0)
-        return hay
+    for hwnd in hay:  # que la barra de tareas la agrupe con Taap y no con Edge (ver barra_tareas.py)
+        barra_tareas.marcar_ventana(hwnd)
+    return hay
 
 
 def _contar_peticiones(wsgi):
@@ -194,6 +197,7 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(2)
         except (AttributeError, OSError):
             pass
+    barra_tareas.marcar_proceso()
     exe = buscar_navegador()
     if not tomar_instancia():  # ya hay una Taap: no se abre otra, se le pide que muestre su ventana
         for _ in range(90):  # si la otra aún está arrancando, se espera a su servidor (máx. ~45 s)
@@ -211,6 +215,7 @@ def main():
                 "de entorno TAAP_PUERTO con otro número (por ejemplo 5050).", icono=0x10)
         return
 
+    barra_tareas.preparar()  # accesos directos (barra de tareas, Inicio, Escritorio) con el identificador de Taap
     from werkzeug.serving import make_server
     import app as webapp  # crea/migra la base y carga el mazo
     import sync
@@ -255,7 +260,9 @@ def main():
 
     def tick():
         flot.procesar()
-        if time.time() - revision["vistas"] > 2:  # aprende las ventanas nuevas mientras aún muestran su título
+        # Aprende las ventanas nuevas mientras aún muestran su título y las agrupa con Taap en la barra de tareas.
+        # Justo después de abrir una se revisa más seguido, para que no se vea un botón de Edge aparte.
+        if time.time() - revision["vistas"] > (0.25 if time.time() - _abierta_en < 30 else 2):
             revision["vistas"] = time.time()
             ventanas_taap()
         # Se apaga solo cuando de verdad se cerró todo. Edge puede congelar ventanas minimizadas (sin latidos),

@@ -35,8 +35,9 @@ Name: "desktopicon"; Description: "Crear un acceso directo en el Escritorio"; Gr
 Source: "dist\Taap\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\Taap.exe"; IconFilename: "{app}\_internal\static\app.ico"
-Name: "{userdesktop}\{#AppName}"; Filename: "{app}\Taap.exe"; IconFilename: "{app}\_internal\static\app.ico"; Tasks: desktopicon
+; AppUserModelID: el mismo que pone Taap a su ventana (barra_tareas.py), para que se agrupen en la barra de tareas.
+Name: "{group}\{#AppName}"; Filename: "{app}\Taap.exe"; IconFilename: "{app}\_internal\static\app.ico"; AppUserModelID: "Taap.App"
+Name: "{userdesktop}\{#AppName}"; Filename: "{app}\Taap.exe"; IconFilename: "{app}\_internal\static\app.ico"; AppUserModelID: "Taap.App"; Tasks: desktopicon
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
