@@ -24,8 +24,13 @@ HOST = "127.0.0.1"
 PORT = int(os.environ.get("TAAP_PUERTO") or os.environ.get("PLAN_INGLES_PUERTO") or "5000")
 URL = f"http://{HOST}:{PORT}"
 LOG = os.path.join(rutas.DATOS, "app.log")
+CLAVE = os.path.join(rutas.DATOS, "instance", "lanzador.clave")  # la usa un 2.º Taap.exe para avisar a este
 _ultima_peticion = time.time()
 _mutex = None
+_conocidas = {}       # hwnd -> pid de las ventanas de Taap ya vistas (se siguen reconociendo aunque cambie el título)
+_abierta_en = 0.0     # cuándo se abrió la última ventana (Edge tarda un par de segundos en mostrarla)
+_lock_lista = threading.Lock()
+_lock_mostrar = threading.Lock()
 
 # En el .exe sin consola, stdout/stderr no existen: se mandan a un archivo de log.
 if sys.stdout is None or sys.stderr is None:
@@ -69,6 +74,11 @@ def buscar_navegador():
 
 
 def abrir_ventana(exe):
+    global _abierta_en
+    _abierta_en = time.time()
+    if not exe:
+        webbrowser.open(URL)
+        return None
     perfil = os.path.join(rutas.DATOS, "ventana")  # perfil propio: la app no se mezcla con tus pestañas
     return subprocess.Popen([exe, f"--app={URL}", f"--user-data-dir={perfil}", "--window-size=1280,860",
                              "--no-first-run", "--no-default-browser-check", "--disable-features=Translate"])
@@ -83,7 +93,8 @@ def tomar_instancia():
     import ctypes
     k32 = ctypes.windll.kernel32
     k32.CreateMutexW.restype = ctypes.c_void_p
-    _mutex = k32.CreateMutexW(None, False, "Local\\TaapInstanciaUnica")
+    nombre = "Local\\TaapInstanciaUnica" + ("" if PORT == 5000 else f"-{PORT}")  # otro puerto = otra Taap (pruebas)
+    _mutex = k32.CreateMutexW(None, False, nombre)
     return not (_mutex and k32.GetLastError() == 183)  # 183 = ERROR_ALREADY_EXISTS
 
 
@@ -99,36 +110,73 @@ def traer_al_frente(hwnd):
 
 
 def mostrar_existente(exe):
-    """Trae al frente la ventana de Taap; si no queda ninguna (solo la flotante o el servidor), abre una."""
-    v = ventanas_taap()
-    if v:
-        traer_al_frente(v[0])
-    else:
-        abrir_ventana(exe) if exe else webbrowser.open(URL)
+    """Trae al frente la ventana de Taap; si no queda ninguna (solo la flotante o el servidor), abre una.
+    Solo lo ejecuta la Taap en marcha (un 2.º Taap.exe se lo pide por /api/mostrar) y nunca dos a la vez,
+    así varios doble clic seguidos no abren varias ventanas."""
+    with _lock_mostrar:
+        v = ventanas_taap()
+        while not v and time.time() - _abierta_en < 25:  # se acaba de abrir una y Edge aún no la muestra: se espera
+            time.sleep(0.25)
+            v = ventanas_taap()
+        if v:
+            traer_al_frente(v[0])
+        else:
+            abrir_ventana(exe)
+
+
+def pedir_mostrar():
+    """Desde un 2.º Taap.exe: pide a la Taap en marcha que muestre su ventana. False si no lo entendió
+    (p. ej. una versión anterior sin /api/mostrar)."""
+    try:
+        with open(CLAVE, encoding="utf-8") as f:
+            clave = f.read().strip()
+        if os.name == "nt":  # este proceso lo abrió el usuario: le cede a la otra Taap el permiso de pasar al frente
+            import ctypes
+            ctypes.windll.user32.AllowSetForegroundWindow(-1)  # ASFW_ANY
+        req = urllib.request.Request(URL + "/api/mostrar", data=b"", method="POST", headers={"X-Taap-Clave": clave})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return r.status == 200
+    except Exception:
+        return False
 
 
 def ventanas_taap():
-    """Ventanas de Taap abiertas (aunque estén minimizadas). Sus títulos terminan en "· Taap"."""
+    """Ventanas de Taap abiertas (aunque estén minimizadas). Se reconocen porque su título termina en "· Taap";
+    una vez vistas se recuerdan, así se siguen contando aunque muestren otra página (p. ej. el inicio de sesión
+    de Google) o el título aún no haya cargado."""
     if os.name != "nt":
         return []
     import ctypes
     from ctypes import wintypes
     u32 = ctypes.windll.user32
-    hay = []
 
-    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
-    def _cb(hwnd, _):
-        n = u32.GetWindowTextLengthW(hwnd)
-        if n and (u32.IsWindowVisible(hwnd) or u32.IsIconic(hwnd)):
-            buf = ctypes.create_unicode_buffer(n + 1)
-            u32.GetWindowTextW(hwnd, buf, n + 1)
-            if buf.value.rstrip().endswith("· Taap"):
-                hay.append(hwnd)
-                return False
-        return True
+    def pid_de(hwnd):
+        pid = wintypes.DWORD()
+        u32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        return pid.value
 
-    u32.EnumWindows(_cb, 0)
-    return hay
+    with _lock_lista:
+        for hwnd, pid in list(_conocidas.items()):  # olvida las que se cerraron (o cuyo número se reutilizó)
+            if not u32.IsWindow(hwnd) or pid_de(hwnd) != pid:
+                del _conocidas[hwnd]
+        hay = []
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def _cb(hwnd, _):
+            if u32.IsWindowVisible(hwnd) or u32.IsIconic(hwnd):
+                if hwnd in _conocidas:
+                    hay.append(hwnd)
+                else:
+                    n = u32.GetWindowTextLengthW(hwnd)
+                    buf = ctypes.create_unicode_buffer(n + 1)
+                    u32.GetWindowTextW(hwnd, buf, n + 1)
+                    if n and buf.value.rstrip().endswith("· Taap"):
+                        _conocidas[hwnd] = pid_de(hwnd)
+                        hay.append(hwnd)
+            return True
+
+        u32.EnumWindows(_cb, 0)
+        return hay
 
 
 def _contar_peticiones(wsgi):
@@ -147,16 +195,16 @@ def main():
         except (AttributeError, OSError):
             pass
     exe = buscar_navegador()
-    if not tomar_instancia():  # ya hay una Taap: no se abre otra, se muestra la existente
-        for _ in range(40):  # si la otra aún está arrancando, se espera a su servidor (máx. ~20 s)
+    if not tomar_instancia():  # ya hay una Taap: no se abre otra, se le pide que muestre su ventana
+        for _ in range(90):  # si la otra aún está arrancando, se espera a su servidor (máx. ~45 s)
             if ya_corre():
+                pedir_mostrar()  # si falla no se abre nada aquí: la otra Taap abrirá su propia ventana
                 break
             time.sleep(0.5)
-        if ya_corre():
-            mostrar_existente(exe)
         return
     if ya_corre():  # servidor de una versión anterior sin mutex
-        mostrar_existente(exe)
+        if not pedir_mostrar():
+            mostrar_existente(exe)
         return
     if not puerto_libre():
         mensaje(f"El puerto {PORT} está ocupado por otro programa.\n\nCierra ese programa o define la variable "
@@ -172,6 +220,18 @@ def main():
     hilo.start()
     hilo.join(15)
 
+    import secrets
+    clave = secrets.token_urlsafe(32)
+    os.makedirs(os.path.dirname(CLAVE), exist_ok=True)
+    with open(CLAVE, "w", encoding="utf-8") as f:
+        f.write(clave)
+    webapp.app.config["CLAVE_LANZADOR"] = clave
+    webapp.app.config["MOSTRAR"] = lambda: mostrar_existente(exe)
+
+    # Desde que el servidor responde hasta que aparece la primera ventana pasan unos segundos: se marca ya como
+    # "ventana en camino" para que un doble clic en ese hueco espere a esa ventana en vez de abrir otra.
+    global _abierta_en
+    _abierta_en = time.time() + 30
     servidor = make_server(HOST, PORT, _contar_peticiones(webapp.app), threaded=True)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     print(time.strftime("%Y-%m-%d %H:%M:%S"), "Servidor iniciado en", URL)
@@ -184,17 +244,20 @@ def main():
     flot = Flotante(root, abrir_app=lambda: mostrar_existente(exe))
     webapp.app.config["FLOTANTE"] = flot
 
-    abrir_ventana(exe) if exe else webbrowser.open(URL)
+    abrir_ventana(exe)  # (sin _lock_mostrar: si un 2.º Taap.exe espera dentro, espera justo a esta ventana)
     # Cada ventana de la app avisa al servidor cada 30 s (ver tick() para las condiciones de apagado).
     # (No se espera al proceso de Edge: puede quedarse en segundo plano aunque cierres las ventanas.)
     global _ultima_peticion
     _ultima_peticion = time.time() + 30  # margen para que la primera ventana cargue
 
     import pomodoro as pomo
-    revision = {"t": 0}
+    revision = {"t": 0, "vistas": 0}
 
     def tick():
         flot.procesar()
+        if time.time() - revision["vistas"] > 2:  # aprende las ventanas nuevas mientras aún muestran su título
+            revision["vistas"] = time.time()
+            ventanas_taap()
         # Se apaga solo cuando de verdad se cerró todo. Edge puede congelar ventanas minimizadas (sin latidos),
         # por eso también se comprueba si quedan ventanas de Taap y si hay un Pomodoro corriendo.
         if time.time() - _ultima_peticion > 300 and not flot.abierta() and time.time() - revision["t"] > 10:

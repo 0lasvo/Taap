@@ -24,7 +24,6 @@
   ('practica_inicio', 'bi-mortarboard', 'Práctica', ep.startswith('practica')),
   ('hitos', 'bi-trophy', 'Hitos', ep == 'hitos'),
   ('guia', 'bi-signpost-2', 'Guía', ep == 'guia'),
-  ('perfil_view', 'bi-person-circle', 'Perfil', ep == 'perfil_view'),
   ('config', 'bi-gear', 'Ajustes', ep == 'config'),
 ] %}
 <header class="topbar d-lg-none">
@@ -56,8 +55,6 @@
       <div class="mt-auto p-3 d-flex align-items-center gap-2 border-top">
         <a class="perfil-chip" href="{{ url_for('perfil_view') }}" title="Mi perfil">
           {{ avatar_html(avatar, perfil, 30) }}<span class="text-truncate">{{ perfil.nombre.split()[0] if perfil.nombre else 'Perfil' }}</span></a>
-        {% if sync_on %}<button class="btn btn-icon btn-sm ms-auto" type="button" data-sync title="Sincronizar ahora · {{ sync_texto }}"
-          aria-label="Sincronizar ahora"><i class="bi bi-arrow-repeat"></i></button>{% endif %}
       </div>
     </div>
   </aside>

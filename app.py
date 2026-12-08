@@ -90,7 +90,7 @@ def _guard():
     # web maliciosa use "DNS rebinding" para leer tus datos a través del navegador.
     if request.host.rsplit(":", 1)[0].strip("[]") not in HOSTS_LOCALES:
         abort(403)
-    if request.endpoint in ("static", "api_ping"):
+    if request.endpoint in ("static", "api_ping", "api_mostrar"):
         return
     session.permanent = True
     if request.method == "POST":
@@ -464,6 +464,18 @@ def api_flotante():
         f.enviar(acc, d.get("valor"))
         f.esperar(0.6)
     return jsonify({"disponible": bool(f), "abierta": bool(f and f.abierta()), "prefs": pomo.flotante()})
+
+
+@app.route("/api/mostrar", methods=["POST"])
+def api_mostrar():
+    """Lo llama un segundo Taap.exe que se abrió con Taap ya en marcha: en vez de abrir otra Taap, esta
+    trae al frente su ventana (o abre una si no queda ninguna). Solo atiende al lanzador, que conoce la clave
+    guardada en la carpeta de datos (así una página web no puede andar abriendo ventanas)."""
+    mostrar, clave = app.config.get("MOSTRAR"), app.config.get("CLAVE_LANZADOR")
+    if not mostrar or not clave or not hmac.compare_digest(request.headers.get("X-Taap-Clave", ""), clave):
+        abort(403)
+    mostrar()
+    return jsonify({"ok": True})
 
 
 @app.route("/api/ventana/encima", methods=["POST"])

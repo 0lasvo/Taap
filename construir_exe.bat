@@ -32,7 +32,9 @@ python -m PyInstaller --noconfirm --clean --windowed ^
 
 echo.
 echo  [3/4] Comprimiendo version portable (dist\Taap-portable.zip)...
-powershell -NoProfile -Command "Compress-Archive -Path 'dist\Taap' -DestinationPath 'dist\Taap-portable.zip' -Force" || goto :error
+rem Se usa Python y no PowerShell: PowerShell no puede abrir carpetas con caracteres especiales en la ruta.
+if exist "dist\Taap-portable.zip" del "dist\Taap-portable.zip"
+python -c "import shutil; shutil.make_archive('dist/Taap-portable', 'zip', 'dist', 'Taap')" || goto :error
 
 echo.
 echo  [4/4] Creando el instalador (requiere Inno Setup 6)...
