@@ -108,7 +108,15 @@ img, svg, video, canvas, iframe { max-width: 100%; }
 /* Celdas de tabla apilada: sin fondos por celda; la fila actual se marca en la tarjeta */
 .table.apilada > tbody > tr > td { background: transparent !important; box-shadow: none !important; }
 .table.apilada > tbody > tr.current { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--pink); background: var(--subtle); }
-.card-body, .alert, .modal-body { overflow-wrap: anywhere; }
+.card-body, .alert, .modal-body { overflow-wrap: break-word; }  /* parte solo lo que no cabe (URLs largas), nunca palabras normales */
+/* Los controles no se encogen por debajo de su texto (si no, el texto se sale o se parte: «Mínim-o»).
+   Sus contenedores hacen salto de línea en su lugar. */
+.d-flex > .btn, .d-flex > .btn-group, .d-flex > .input-group, .d-flex > select, .d-flex > .form-select,
+.btn-group > .btn, .page-head > a.btn, .page-head > .btn { flex-shrink: 0; min-width: auto; }
+.page-head > .d-flex { flex-wrap: wrap; }
+.btn-group:not(.btn-group-vertical) { flex-wrap: wrap; }
+/* Selects que se ajustan a su texto en vez de recortarlo */
+select.form-select.w-auto, .page-head .form-select, .input-group > .form-select, .filtros .form-select { field-sizing: content; width: auto; }
 .sidebar { --bs-offcanvas-width: 250px; --bs-offcanvas-bg: var(--surface); --bs-offcanvas-border-color: var(--ink); }
 @media (min-width: 992px) {
   .sidebar { width: 236px; flex: 0 0 236px; position: sticky; top: 0; height: 100vh; border-right: 2px solid var(--ink); background: var(--surface); }
@@ -416,8 +424,8 @@ table.words td.trcell { white-space: normal; min-width: 220px; }
 .formas-mini { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
 .inline-edit summary { list-style: none; }
 .inline-edit summary::-webkit-details-marker { display: none; }
-.inline-edit[open] form { display: flex; gap: .3rem; margin-top: .4rem; }
-.inline-edit form input { min-width: min(200px, 100%); }
+.inline-edit[open] form { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; margin-top: .4rem; max-width: 320px; margin-left: auto; }
+.inline-edit form input { min-width: min(200px, 100%); flex: 1 1 200px; }
 .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
 .block { border: 1.5px solid var(--ink); border-radius: var(--radius); padding: .9rem; }
 .block b { display: block; margin-top: .4rem; } .block p { margin: .3rem 0 0; color: var(--muted); font-size: .87rem; }
@@ -478,6 +486,17 @@ code.path { display: block; padding: .6rem .8rem; background: var(--subtle); bor
 .reglas-tabs .nav-link.active { background: var(--pink); color: #000; border-color: var(--ink); }
 .regla .ejemplos { padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
 .regla .ejemplos li { margin-bottom: .15rem; }
+.regla-mas { margin-top: .75rem; border-top: 1px solid var(--divider); padding-top: .6rem; }
+.regla-mas > summary { cursor: pointer; font-weight: 700; font-size: .85rem; width: fit-content; }
+.regla-mas > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.regla-detalle { padding-left: 1.1rem; margin: .6rem 0 0; font-size: .88rem; display: grid; gap: .35rem; }
+.regla-sub { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: .8rem 0 .35rem; }
+.regla-errores { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; font-size: .85rem; }
+.regla-errores li { display: flex; flex-wrap: wrap; gap: .25rem .9rem; border-left: 3px solid var(--coral); padding: .1rem 0 .1rem .6rem; }
+.regla-errores .mal { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--coral); }
+.regla-errores .bien { font-weight: 600; }
+.regla-errores .bien i { color: var(--teal); }
+.regla-truco { margin: .8rem 0 0; padding: .5rem .7rem; font-size: .85rem; background: var(--yellow); color: #000; border: 1.5px solid var(--ink); border-radius: var(--radius); }
 .regla.destacada { border-color: var(--ink); box-shadow: var(--shadow); }
 .regla-chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 3px;
   border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); text-decoration: none; }
@@ -616,3 +635,44 @@ a.practica-tile:hover { transform: translateY(-2px); }
 .sync-aviso.ok { border-left: 6px solid var(--teal); }
 .sync-aviso.error { border-left: 6px solid var(--coral); }
 @media (prefers-reduced-motion: reduce) { [data-sync].girando i { animation: none; } }
+
+/* ===== Curso de gramática ===== */
+.gram-nivel.actual { border-color: var(--ink); box-shadow: var(--shadow); }
+.gram-item { color: var(--ink); text-decoration: none; transition: transform .08s ease, box-shadow .08s ease; }
+.gram-item:hover { color: var(--ink); transform: translate(-1px, -1px); box-shadow: var(--shadow-sm); }
+.gram-num { flex-shrink: 0; display: inline-grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink);
+  border-radius: var(--radius); font-weight: 800; background: var(--subtle); }
+.gram-explica { padding-left: 1.1rem; margin: 0; display: grid; gap: .55rem; }
+.gram-tabla th { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.gram-tabla td { font-weight: 500; }
+.gram-practica { position: sticky; top: 1rem; }
+.gram-repaso { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; font-size: .88rem; }
+.gram-repaso li { display: flex; flex-direction: column; border-left: 3px solid var(--yellow); padding-left: .6rem; }
+.gram-repaso b::before { content: '→ '; color: var(--teal); }
+.gram-prompt { font-weight: 700; font-size: 1.25rem; line-height: 1.35; margin-bottom: 1rem; }
+.ordenar-frase { min-height: 3rem; padding: .5rem; border: 2px dashed var(--divider-strong); border-radius: var(--radius);
+  display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.ordenar-frase.ok { border-style: solid; border-color: var(--teal); }
+.ordenar-frase.bad { border-style: solid; border-color: var(--coral); }
+.ordenar-fichas { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.ficha-orden, .ficha-puesta { padding: .3rem .6rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
+  color: var(--ink); font-weight: 600; }
+.ficha-orden:hover:not(:disabled) { background: var(--subtle); }
+.ficha-orden:disabled { opacity: .3; }
+.ficha-puesta { background: var(--yellow); color: #000; }
+@media (max-width: 1199.98px) { .gram-practica { position: static; } }
+
+/* ===== Comprensión auditiva, pronunciación y conversación ===== */
+.transcripcion { padding-left: 0; list-style: none; margin: .8rem 0 0; display: grid; gap: .5rem; }
+.transcripcion li { padding: .35rem .5rem; border-left: 3px solid var(--divider-strong); border-radius: 2px; transition: background-color .15s; }
+.transcripcion li.sonando { background: var(--subtle); border-left-color: var(--pink); }
+.transcripcion .quien { margin-right: .25rem; }
+.transcripcion .quien.q1 { color: var(--teal); }
+.transcripcion .quien.q2 { color: var(--coral); }
+.resp-ok { background: color-mix(in srgb, var(--teal) 22%, transparent); border-radius: 3px; }
+.resp-mal { background: color-mix(in srgb, var(--coral) 22%, transparent); border-radius: 3px; text-decoration: line-through; }
+.pares td { white-space: nowrap; }
+
+/* ===== Mi curso ===== */
+.curso-area { display: block; color: var(--ink); text-decoration: none; padding: .6rem .75rem; border: 2px solid var(--divider); border-radius: var(--radius); transition: border-color .12s; }
+.curso-area:hover { color: var(--ink); border-color: var(--ink); }

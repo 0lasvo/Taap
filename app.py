@@ -20,6 +20,10 @@ import retos
 import reglas
 import perfil
 import practica
+import gramatica
+import escucha
+import habla_datos
+import curso
 import apariencia
 import pomodoro as pomo
 import sync
@@ -32,6 +36,8 @@ HOST, PORT = "127.0.0.1", 5000  # solo accesible desde esta computadora
 os.makedirs(INST, exist_ok=True)
 db.init()  # crea/migra la base SQLite
 practica._tablas()  # lecturas hechas y textos escritos
+gramatica.tablas()  # lecciones de gramática hechas
+escucha.tablas()  # audios de comprensión auditiva hechos
 sync.migrar()  # identificadores globales para sincronizar entre computadoras
 pomo.iniciar_vigilante()  # completa los bloques del Pomodoro a tiempo, haya o no ventanas abiertas
 
@@ -515,14 +521,53 @@ def ventana_encima(on):
 
 
 # ---------------- Práctica: lectura, shadowing, escritura, test de ubicación ----------------
+# ---------------- Mi curso ----------------
+@app.route("/curso")
+def curso_inicio():
+    av = curso.avance()
+    meta = datos.get_config()["meta_diaria"]
+    return render_template("curso.html", av=av, en_curso=curso.nivel_en_curso(av), criterios=curso.CRITERIOS,
+                           plan=curso.plan_semanal(meta), meta=meta)
+
+
+# ---------------- Gramática ----------------
+@app.route("/gramatica")
+def gramatica_inicio():
+    por_nivel, resumen = gramatica.curso()
+    nivel = datos.get_config()["nivel_actual"]
+    return render_template("gramatica.html", por_nivel=por_nivel, resumen=resumen, nivel=nivel,
+                           sugerida=gramatica.siguiente_recomendada(nivel), aprobada=gramatica.APROBADA)
+
+
+@app.route("/gramatica/<lid>")
+def gramatica_leccion(lid):
+    l = gramatica.leccion(lid)
+    if not l:
+        abort(404)
+    return render_template("gramatica_leccion.html", l=l, aprobada=gramatica.APROBADA)
+
+
+@app.route("/api/gramatica/terminar", methods=["POST"])
+def api_gramatica_terminar():
+    d = request.get_json(silent=True) or {}
+    total = max(0, min(100, to_int(d.get("total")) or 0))
+    res = gramatica.guardar(str(d.get("id", "")), to_int(d.get("aciertos")) or 0, total,
+                            max(0, min(4 * 3600, to_int(d.get("segundos")) or 0)), pomo.enfoque_activo())
+    if res is None:
+        return jsonify({"error": "Lección no encontrada"}), 400
+    return jsonify(res)
+
+
 @app.route("/practica")
 def practica_inicio():
     with db.conn() as c:
         n_lect = c.execute("SELECT COUNT(DISTINCT lectura) FROM lecturas_hechas").fetchone()[0]
         n_esc = c.execute("SELECT COUNT(*) FROM escritos").fetchone()[0]
+        n_esc_aud = c.execute("SELECT COUNT(DISTINCT audio) FROM escuchas_hechas").fetchone()[0]
         test = c.execute("""SELECT nivel, fecha FROM tests WHERE test = 'Test de ubicación de Taap'
                             ORDER BY fecha DESC, id DESC LIMIT 1""").fetchone()
     return render_template("practica.html", n_lect=n_lect, n_total=len(practica.lecturas()), n_esc=n_esc,
+                           n_esc_aud=n_esc_aud, n_aud=len(escucha.AUDIOS),
                            test=dict(test) if test else None, ia=bool(practica.clave_ia()))
 
 
@@ -563,6 +608,51 @@ def api_practica_lectura_terminar():
     segundos = max(0, min(3 * 3600, to_int(d.get("segundos")) or 0))
     practica.guardar_lectura(l["id"], aciertos, total, segundos)
     return jsonify({"ok": True, "minutos": practica.sumar_minutos("reading", segundos, pomo.enfoque_activo())})
+
+
+@app.route("/practica/escucha")
+def practica_escuchas():
+    return render_template("escuchas.html", audios=escucha.lista(), nivel=datos.get_config()["nivel_actual"])
+
+
+@app.route("/practica/escucha/<aid>")
+def practica_escucha(aid):
+    a = escucha.audio(aid)
+    if not a:
+        abort(404)
+    return render_template("escucha.html", a=a)
+
+
+@app.route("/api/practica/escucha/terminar", methods=["POST"])
+def api_practica_escucha_terminar():
+    d = request.get_json(silent=True) or {}
+    total = max(0, min(20, to_int(d.get("total")) or 0))
+    res = escucha.guardar(str(d.get("id", "")), to_int(d.get("aciertos")) or 0, total, to_int(d.get("escuchas")) or 1,
+                          max(0, min(3 * 3600, to_int(d.get("segundos")) or 0)), pomo.enfoque_activo())
+    if res is None:
+        return jsonify({"error": "Audio no encontrado"}), 400
+    return jsonify(res)
+
+
+@app.route("/practica/pronunciacion")
+def practica_pronunciacion():
+    cs = habla_datos.CONTRASTES
+    actual = next((c for c in cs if c["id"] == request.args.get("c")), cs[0])
+    return render_template("pronunciacion.html", contrastes=cs, actual=actual)
+
+
+@app.route("/practica/conversacion")
+def practica_conversaciones():
+    temas = {n: [t for t in habla_datos.TEMAS if t["nivel"] == n] for n in vocab.LEVELS}
+    return render_template("conversaciones.html", temas=temas, nivel=datos.get_config()["nivel_actual"])
+
+
+@app.route("/practica/conversacion/<tid>")
+def practica_conversacion(tid):
+    t = next((x for x in habla_datos.TEMAS if x["id"] == tid), None)
+    if not t:
+        abort(404)
+    return render_template("conversacion.html", t=t)
 
 
 @app.route("/practica/shadowing")

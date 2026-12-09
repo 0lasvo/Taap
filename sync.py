@@ -42,7 +42,7 @@ FORMATO = 1
 
 # ------------------------------------------------------------------ qué se sincroniza
 # tabla -> (columnas clave, consulta de exportación)
-UID = ("tests", "respuestas", "sesiones_vocab", "retos", "lecturas_hechas", "escritos")
+UID = ("tests", "respuestas", "sesiones_vocab", "retos", "lecturas_hechas", "escritos", "gramatica_hecha", "escuchas_hechas")
 CONFIG_LOCAL = {"ejemplos_version", "formas_version", "vocab_base_version", "pomodoro_estado", "ia_clave"}
 TABLAS = {
     "config": (("clave",), "SELECT clave, valor FROM config"),

@@ -12,11 +12,23 @@
   // Puntos por tipo: producir (escribir, completar frases, dictado) vale más que reconocer; las palabras maduras suman extra.
   const BASE = { escribir: 15, frase: 12, dictado: 15, forma: 10, en_es: 8, es_en: 8, emparejar: 5 };
   const base = q => (BASE[q.tipo] || 10) + (q.madura ? 5 : 0);
+  // Nivel de la voz en las preguntas de audio: cambia la voz, la velocidad, las ayudas y los puntos del dictado.
+  const VOZ = {
+    facil: { mult: 0.7, seg: 60, escuchas: Infinity, lento: true },
+    normal: { mult: 1, seg: 45, escuchas: Infinity, lento: true },
+    dificil: { mult: 1.5, seg: 40, escuchas: 3, lento: false },
+  };
+  let nivelVoz = TaapVoz.nivel(), escuchas = 0;
   const anotar = (q, ok, tipo) => { if (q && q.id) resultados.push({ id: q.id, tipo: tipo || q.tipo, ok: !!ok, fiable: !!q.fiable }); };
   let fallos = new Map(), modo = 'mixto', reloj = false, tLimite = 0, tFin = 0, tTimer = null, pistaUsada = false;
   let segundos = 0, ultimaAccion = Date.now(), contador = null, ultimoCfg = null;
 
   // ---------- Configuración ----------
+  const radioVoz = document.querySelector(`input[name="voz"][value="${TaapVoz.nivel()}"]`);
+  if (radioVoz) radioVoz.checked = true;
+  document.querySelectorAll('input[name="voz"]').forEach(r => r.addEventListener('change', () => {
+    TaapVoz.setNivel(r.value); TaapVoz.hablar('Listen and write what you hear.', 1, null, r.value);
+  }));
   $('fuente').addEventListener('change', () => { $('nivelBox').hidden = !conNivel(); });
   const conNivel = () => ['nivel', 'no_estudiadas'].includes($('fuente').value);
   $('bEmpezar').addEventListener('click', () => empezar());
@@ -28,6 +40,7 @@
       modo: document.querySelector('input[name="modo"]:checked').value,
       fuente: $('fuente').value, nivel: conNivel() ? $('nivel').value : '',
       n: document.querySelector('input[name="n"]:checked').value, reloj: $('reloj').checked,
+      voz: (document.querySelector('input[name="voz"]:checked') || {}).value || 'normal',
     };
     ultimoCfg = { ...cfg, ids: undefined };
     const qs = new URLSearchParams({ modo: cfg.modo, fuente: cfg.fuente, nivel: cfg.nivel || '', n: cfg.n });
@@ -38,7 +51,7 @@
       if (!r.ok) throw new Error('No se pudo crear el reto (¿sesión expirada?)');
       const d = await r.json();
       if (!d.preguntas.length) throw new Error(d.aviso || 'No hay suficientes palabras para este reto.');
-      preguntas = d.preguntas; modo = cfg.modo; reloj = !!cfg.reloj;
+      preguntas = d.preguntas; modo = cfg.modo; reloj = !!cfg.reloj; nivelVoz = VOZ[cfg.voz] ? cfg.voz : 'normal';
       i = puntos = racha = mejorRacha = aciertos = segundos = 0; fallos = new Map(); resultados = [];
       $('setup').hidden = true; $('fin').hidden = true; $('juego').hidden = false;
       $('gRelojBar').hidden = !reloj;
@@ -72,11 +85,17 @@
       prepararEmparejar(q);
     } else if (q.tipo === 'dictado') {
       $('qPrompt').textContent = 'Escucha y escribe la frase';
-      $('qSub').textContent = 'Puedes repetirla las veces que quieras. La pista muestra la traducción.';
+      const n = q.frase.trim().split(/\s+/).length;
+      $('qSub').textContent = {
+        facil: `Voz clara y lenta · la frase tiene ${n} palabras. Repítela las veces que quieras.`,
+        normal: 'Puedes repetirla las veces que quieras. La pista muestra la traducción.',
+        dificil: `Ritmo nativo y acento variado · solo ${VOZ.dificil.escuchas} escuchas, sin modo lento · puntos ×${VOZ.dificil.mult}.`,
+      }[nivelVoz];
+      escuchas = 0; $('qPlay').disabled = false; $('qLento').hidden = !VOZ[nivelVoz].lento;
       $('qDictado').hidden = false; $('qEscribir').hidden = false; $('qPista').hidden = false;
       $('qInput').value = ''; $('qInput').disabled = false; $('qInput').className = 'form-control form-control-lg';
       $('qInput').placeholder = 'Lo que oíste…';
-      setTimeout(() => { hablar(q.frase, 0.9); $('qInput').focus(); }, 250);
+      setTimeout(() => { escuchar(q.frase, 1); $('qInput').focus(); }, 250);
     } else if (q.tipo === 'escribir') {
       $('qPrompt').textContent = q.prompt;
       $('qSub').textContent = 'Escribe la palabra en inglés';
@@ -107,7 +126,7 @@
       });
     }
     $('qCard').classList.remove('flip'); void $('qCard').offsetWidth; $('qCard').classList.add('flip');
-    iniciarReloj(q.tipo === 'dictado' ? 45 : (TIEMPO[q.tipo] || 15));
+    iniciarReloj(q.tipo === 'dictado' ? VOZ[nivelVoz].seg : (TIEMPO[q.tipo] || 15));
   }
 
   // ---------- Reloj ----------
@@ -216,21 +235,19 @@
   }
 
   // ---------- Dictado ----------
-  let voz = null;
-  function elegirVoz() {
-    const vs = ('speechSynthesis' in window) ? speechSynthesis.getVoices() : [];
-    voz = vs.find(v => v.lang === 'en-US' && /natural|online/i.test(v.name)) || vs.find(v => v.lang === 'en-US') ||
-          vs.find(v => (v.lang || '').startsWith('en')) || null;
+  // Cada reproducción cuenta; en «difícil» hay un máximo de escuchas por frase.
+  function escuchar(texto, mult) {
+    const max = VOZ[nivelVoz].escuchas;
+    if (escuchas >= max) return;
+    escuchas++;
+    TaapVoz.hablar(texto, mult, null, nivelVoz);
+    if (max !== Infinity) {
+      $('qPlay').disabled = escuchas >= max;
+      $('qPlay').title = escuchas >= max ? 'Ya usaste tus escuchas' : `Te quedan ${max - escuchas} escucha(s)`;
+    }
   }
-  if ('speechSynthesis' in window) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
-  function hablar(texto, vel) {
-    if (!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(texto); u.lang = 'en-US'; u.rate = vel || 0.9; if (voz) u.voice = voz;
-    speechSynthesis.speak(u);
-  }
-  $('qPlay').addEventListener('click', () => hablar(preguntas[i].frase || preguntas[i].w, 0.9));
-  $('qLento').addEventListener('click', () => hablar(preguntas[i].frase || preguntas[i].w, 0.6));
+  $('qPlay').addEventListener('click', () => escuchar(preguntas[i].frase || preguntas[i].w, 1));
+  $('qLento').addEventListener('click', () => escuchar(preguntas[i].frase || preguntas[i].w, 0.65));
   const CONTR = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are',
     "they're": 'they are', "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "i'll": 'i will',
     "you'll": 'you will', "he'll": 'he will', "she'll": 'she will', "we'll": 'we will', "they'll": 'they will', "i'd": 'i would',
@@ -266,7 +283,7 @@
     $('qInput').classList.add(ok ? 'is-valid' : casi ? 'is-casi' : 'is-invalid');
     if (ok || casi) aciertos++; else fallar(q);
     anotar(q, ok || casi);
-    sumar(ok || casi, Math.round(base(q) * r.ratio), ok ? bonusTiempo() : 0);
+    sumar(ok || casi, Math.round(base(q) * r.ratio * VOZ[nivelVoz].mult), ok ? bonusTiempo() : 0);
     const d = $('qDiff'); d.replaceChildren(); d.hidden = false;
     r.out.forEach(([tipo, w]) => { const sp = document.createElement('span'); sp.className = 'w-' + tipo; sp.textContent = w; d.append(sp, ' '); });
     const msg = ok ? `¡Muy bien! ${Math.round(r.ratio * 100)} % de la frase.` :
@@ -396,7 +413,7 @@
     if (e.key === 'Enter' && respondida && e.target.id !== 'bSiguiente') { e.preventDefault(); siguiente(); return; }
     const qd = preguntas[i];
     if (qd && qd.tipo === 'dictado' && !respondida && e.key.toLowerCase() === 'r' && (e.ctrlKey || !e.target.matches('input'))) {
-      e.preventDefault(); hablar(qd.frase, 0.9); return;
+      e.preventDefault(); escuchar(qd.frase, 1); return;
     }
     if (e.target.matches('input')) return;
     const q = preguntas[i];

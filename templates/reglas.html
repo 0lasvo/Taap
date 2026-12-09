@@ -8,6 +8,19 @@
     {% if r.ejemplos %}
     <ul class="ejemplos mb-0">{% for e in r.ejemplos %}<li>{{ e }}</li>{% endfor %}</ul>
     {% endif %}
+    {% if r.detalle or r.errores or r.truco %}
+    <details class="regla-mas">
+      <summary>Más a fondo</summary>
+      {% if r.detalle %}<ul class="regla-detalle">{% for d in r.detalle %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      {% if r.errores %}
+      <div class="regla-sub">Errores típicos</div>
+      <ul class="regla-errores">{% for mal, bien in r.errores %}
+        <li><span class="mal"><i class="bi bi-x-lg"></i> {{ mal }}</span><span class="bien"><i class="bi bi-check-lg"></i> {{ bien }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if r.truco %}<p class="regla-truco"><i class="bi bi-lightbulb"></i> {{ r.truco }}</p>{% endif %}
+    </details>
+    {% endif %}
   </div>
 </article>
 {% endmacro %}
@@ -35,7 +48,7 @@
 <div class="tab-content">
   <div class="tab-pane fade {{ 'show active' if activo == 'general' else '' }}" id="t-general" role="tabpanel">
     <div class="alert alert-primary border-0 d-flex gap-2"><i class="bi bi-lightbulb"></i>
-      <div>Estas reglas valen para todos los niveles. Si solo recuerdas tres: <b>intenta recordar antes de ver la respuesta</b>,
+      <div>Estas reglas valen para todos los niveles. Abre «Más a fondo» en cada regla para ver los matices, los errores típicos y un truco para recordarla. Si solo recuerdas tres: <b>intenta recordar antes de ver la respuesta</b>,
         <b>nunca te saltes los repasos</b> y <b>usa la palabra en una frase tuya</b>.</div></div>
     <div class="row row-cols-1 row-cols-lg-2 g-0 gx-3">
       {% for r in generales %}<div class="col">{{ regla(r) }}</div>{% endfor %}

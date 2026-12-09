@@ -219,8 +219,34 @@ class Paginas(unittest.TestCase):
                   "/api/vocab/reto?modo=dictado&fuente=nivel&nivel=A2&n=8", "/api/vocab/reto?fuente=no_estudiadas&nivel=B1&n=8",
                   "/practica", "/practica/lectura", "/practica/lectura/b1-decir-no", "/practica/shadowing",
                   "/practica/escritura", "/practica/test", "/api/practica/test", "/api/practica/shadowing?nivel=B1",
-                  "/api/practica/palabra?w=went"]:
+                  "/api/practica/palabra?w=went", "/curso", "/gramatica", "/gramatica/a1-be", "/gramatica/c2-elipsis",
+                  "/practica/escucha", "/practica/escucha/b2-noticias", "/practica/pronunciacion", "/practica/pronunciacion?c=th-s",
+                  "/practica/conversacion", "/practica/conversacion/c1-cultura", "/practica/lectura/c2-memoria"]:
             self.assertEqual(c.get(u).status_code, 200, u)
+
+
+class CursoNuevo(unittest.TestCase):
+    def test_gramatica_y_escucha_guardan(self):
+        c, tok = cliente()
+        h = {"X-CSRF": tok}
+        r = c.post("/api/gramatica/terminar", json={"id": "a1-be", "aciertos": 7, "total": 8, "segundos": 90}, headers=h)
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        self.assertTrue(r.get_json()["dominada"])
+        self.assertEqual(c.post("/api/gramatica/terminar", json={"id": "no-existe", "aciertos": 1, "total": 2}, headers=h).status_code, 400)
+        r = c.post("/api/practica/escucha/terminar", json={"id": "a1-cafe", "aciertos": 3, "total": 4, "escuchas": 2, "segundos": 40}, headers=h)
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        self.assertIn("a1-be", c.get("/gramatica").get_data(as_text=True))
+
+    def test_contenido_consistente(self):
+        import gramatica_datos, escucha_datos, habla_datos
+        for l in gramatica_datos.LECCIONES:
+            for e in l["ejercicios"]:
+                if e["t"] == "opcion":
+                    self.assertTrue(0 <= e["r"] < len(e["o"]), l["id"])
+        for a in escucha_datos.AUDIOS:
+            self.assertTrue(all(0 <= h < len(a["hablantes"]) for h, _ in a["lineas"]), a["id"])
+            self.assertTrue(all(0 <= p["r"] < len(p["o"]) for p in a["preguntas"]), a["id"])
+        self.assertTrue(all(len(p) == 2 for c in habla_datos.CONTRASTES for p in c["pares"]))
 
 
 class Practica(unittest.TestCase):

@@ -24,20 +24,8 @@
   }
 
   // ---------- Voz ----------
-  let voz = null;
-  function elegirVoz() {
-    const vs = ('speechSynthesis' in window) ? speechSynthesis.getVoices() : [];
-    voz = vs.find(v => v.lang === 'en-US' && /natural|online/i.test(v.name)) || vs.find(v => v.lang === 'en-US') ||
-          vs.find(v => v.lang && v.lang.startsWith('en')) || null;
-  }
-  if ('speechSynthesis' in window) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
-  function hablar(texto, vel, alTerminar) {
-    if (!('speechSynthesis' in window) || !texto) { if (alTerminar) alTerminar(); return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(texto); u.lang = 'en-US'; u.rate = vel || 0.95; if (voz) u.voice = voz;
-    if (alTerminar) u.onend = alTerminar;
-    speechSynthesis.speak(u);
-  }
+  // Voz según el nivel elegido (fácil / normal / difícil); vel es relativa a 0.9 (0.65 = «más lento»).
+  const hablar = (texto, vel, alTerminar) => TaapVoz.hablar(texto, (vel || 0.9) / 0.9, alTerminar);
 
   // Cronómetro de tiempo activo: se pausa tras 2 min sin actividad o con la pestaña oculta.
   function cronometro(el) {
@@ -239,7 +227,11 @@
         const o = document.createElement('option'); o.textContent = t; sel.appendChild(o);
       });
       $('eMeta').textContent = cfg.meta[nv] || 100;
+      verTema();
     }
+    // En pantallas estrechas el tema no cabe en el selector: se muestra completo debajo.
+    function verTema() { $('eTemaTxt').textContent = $('eTema').value; $('eTema').title = $('eTema').value; }
+    $('eTema').addEventListener('change', verTema);
     function contar() {
       $('ePalabras').textContent = (txt.value.match(/[A-Za-z0-9']+/g) || []).length;
       try { localStorage.setItem('taap_borrador', txt.value); } catch (e) { /* */ }

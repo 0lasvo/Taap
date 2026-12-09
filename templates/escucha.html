@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ a.titulo }}{% endblock %}
+{% block content %}
+<div id="escucha" data-id="{{ a.id }}" data-api="{{ url_for('api_practica_escucha_terminar') }}">
+<header class="page-head">
+  <div>
+    <h1>{{ a.titulo }}</h1>
+    <p class="sub"><span class="badge text-bg-light">{{ a.nivel }}</span> {{ a.contexto }}
+      {% if a.hecho %}· tu mejor resultado: <b>{{ a.hecho.mejor }} %</b>{% endif %}</p>
+  </div>
+  <div class="d-flex gap-2 align-items-center">
+    <select class="form-select w-auto" data-voz-nivel aria-label="Voz">
+      <option value="facil">Voz fácil</option><option value="normal">Voz normal</option><option value="dificil">Voz difícil</option></select>
+    <a class="btn btn-outline-secondary" href="{{ url_for('practica_escuchas') }}"><i class="bi bi-arrow-left me-1"></i> Audios</a>
+  </div>
+</header>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="card mb-4"><div class="card-body">
+      <h2 class="card-title">1. Escucha</h2>
+      <p class="small text-body-secondary">Primero escúchalo completo sin leer. Puedes repetirlo; cuantas menos veces lo necesites, mejor.
+        {% if a.hablantes | length > 1 %}Personajes: <b>{{ a.hablantes | join(', ') }}</b>.{% endif %}</p>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <button class="btn btn-primary btn-lg" type="button" id="eReproducir"><i class="bi bi-play-fill"></i> Escuchar</button>
+        <button class="btn btn-outline-secondary" type="button" id="eLento"><i class="bi bi-speedometer"></i> Más lento</button>
+        <button class="btn btn-outline-secondary" type="button" id="eParar" disabled><i class="bi bi-stop-fill"></i> Parar</button>
+        <span class="small text-body-secondary nums ms-auto" id="eVeces">0 escuchas</span>
+      </div>
+    </div></section>
+
+    <section class="card"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="card-title m-0">Transcripción</h2>
+        <button class="btn btn-sm btn-outline-secondary" type="button" id="eVerTexto"><i class="bi bi-eye"></i> Mostrar</button>
+      </div>
+      <p class="small text-body-secondary mb-0" id="eTextoAviso">Oculta para que entrenes el oído. Ábrela al terminar (o si te atoras de verdad).</p>
+      <ol class="transcripcion" id="eTexto" hidden>
+        {% for h, t in a.lineas %}
+        <li data-linea="{{ loop.index0 }}"><button type="button" class="ej-play" data-h="{{ h }}" data-t="{{ t }}" title="Escuchar esta línea"><i class="bi bi-volume-up"></i></button>
+          {% if a.hablantes | length > 1 %}<b class="quien q{{ h }}">{{ a.hablantes[h] }}:</b>{% endif %} <span lang="en">{{ t }}</span></li>
+        {% endfor %}
+      </ol>
+    </div></section>
+  </div>
+
+  <div class="col-lg-6">
+    <section class="card"><div class="card-body">
+      <h2 class="card-title">2. Responde</h2>
+      <form id="ePreguntas">
+        {% for p in a.preguntas %}
+        {% set qi = loop.index0 %}
+        <fieldset class="mb-3" data-r="{{ p.r }}">
+          <legend class="fs-6 fw-semibold">{{ loop.index }}. {{ p.q }}</legend>
+          {% for o in p.o %}
+          <div class="form-check"><input class="form-check-input" type="radio" name="q{{ qi }}" id="q{{ qi }}_{{ loop.index0 }}" value="{{ loop.index0 }}">
+            <label class="form-check-label" for="q{{ qi }}_{{ loop.index0 }}">{{ o }}</label></div>
+          {% endfor %}
+        </fieldset>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit" id="eComprobar">Comprobar respuestas</button>
+      </form>
+      <div class="mt-3" id="eResultado" hidden></div>
+      {% if a.siguiente %}<a class="btn btn-outline-secondary mt-2" id="eSiguiente" href="{{ url_for('practica_escucha', aid=a.siguiente) }}" hidden>Siguiente audio <i class="bi bi-arrow-right"></i></a>{% endif %}
+    </div></section>
+  </div>
+</div>
+<script id="lineas" type="application/json">{{ a.lineas | tojson }}</script>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='escucha.js') }}"></script>{% endblock %}

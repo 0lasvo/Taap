@@ -8,6 +8,8 @@
     <p class="sub">Escucha, repite imitando el ritmo y la entonación, grábate y compara. Repite cada frase hasta que suene parecida.</p>
   </div>
   <div class="d-flex gap-2 align-items-center">
+    <select class="form-select w-auto" data-voz-nivel aria-label="Voz" title="Voz: fácil (clara y lenta), normal o difícil (ritmo nativo, varios acentos)">
+      <option value="facil">Voz fácil</option><option value="normal">Voz normal</option><option value="dificil">Voz difícil</option></select>
     <select class="form-select" id="sNivel" aria-label="Nivel">
       {% for l in niveles %}<option {{ 'selected' if l == nivel else '' }}>{{ l }}</option>{% endfor %}
     </select>
@@ -28,7 +30,7 @@
   </div>
   <div class="alert alert-light small mb-3" id="sReco" hidden></div>
   <div class="alert alert-warning small" id="sErr" hidden></div>
-  <div class="d-flex justify-content-between">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
     <button class="btn btn-outline-secondary" type="button" id="sPrev"><i class="bi bi-chevron-left"></i> Anterior</button>
     <button class="btn btn-outline-secondary" type="button" id="sFin"><i class="bi bi-check2"></i> Terminar y guardar tiempo</button>
     <button class="btn btn-outline-secondary" type="button" id="sNext">Siguiente <i class="bi bi-chevron-right"></i></button>

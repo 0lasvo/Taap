@@ -18,9 +18,11 @@
 {% set ep = request.endpoint or '' %}
 {% set NAV = [
   ('dashboard', 'bi-speedometer2', 'Dashboard', ep == 'dashboard'),
+  ('curso_inicio', 'bi-map', 'Mi curso', ep == 'curso_inicio'),
   ('registro', 'bi-journal-check', 'Registrar día', ep.startswith('registro')),
   ('pomodoro', 'bi-stopwatch', 'Pomodoro', ep == 'pomodoro'),
   ('vocab_inicio', 'bi-translate', 'Vocabulario (Anki)', ep.startswith('vocab')),
+  ('gramatica_inicio', 'bi-journal-text', 'Gramática', ep.startswith('gramatica')),
   ('practica_inicio', 'bi-mortarboard', 'Práctica', ep.startswith('practica')),
   ('hitos', 'bi-trophy', 'Hitos', ep == 'hitos'),
   ('guia', 'bi-signpost-2', 'Guía', ep == 'guia'),

@@ -14,13 +14,14 @@
   <div class="col-lg-8">
     <section class="card"><div class="card-body">
       <div class="row g-2 mb-3">
-        <div class="col-sm-3">
+        <div class="col-auto">
           <select class="form-select" id="eNivel" aria-label="Nivel">
             {% for l in niveles %}<option {{ 'selected' if l == nivel else '' }}>{{ l }}</option>{% endfor %}
           </select>
         </div>
-        <div class="col-sm-9">
+        <div class="col-12">
           <select class="form-select" id="eTema" aria-label="Tema" lang="en"></select>
+          <p class="small text-body-secondary mt-1 mb-0 d-sm-none" id="eTemaTxt" lang="en"></p>
         </div>
       </div>
       <script id="temas" type="application/json">{{ {'temas': temas, 'meta': meta} | tojson }}</script>

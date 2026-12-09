@@ -8,7 +8,9 @@
     <h1 lang="en">{{ l.titulo }}</h1>
     <p class="sub"><span class="badge text-bg-light">{{ l.nivel }}</span> {{ l.palabras }} palabras · toca una palabra para ver su traducción</p>
   </div>
-  <div class="d-flex gap-2">
+  <div class="d-flex gap-2 align-items-center">
+    <select class="form-select w-auto" data-voz-nivel aria-label="Voz" title="Voz: fácil (clara y lenta), normal o difícil (ritmo nativo, varios acentos)">
+      <option value="facil">Voz fácil</option><option value="normal">Voz normal</option><option value="dificil">Voz difícil</option></select>
     <button class="btn btn-outline-secondary" type="button" id="bLeer"><i class="bi bi-volume-up me-1"></i> Escuchar texto</button>
     <a class="btn btn-outline-secondary" href="{{ url_for('practica_lecturas') }}"><i class="bi bi-arrow-left me-1"></i> Lecturas</a>
   </div>

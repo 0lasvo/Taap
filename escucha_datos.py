@@ -1,0 +1,281 @@
+"""Comprensión auditiva: diálogos y monólogos por nivel, leídos con una voz distinta por personaje.
+
+Cada audio: id, nivel, titulo, contexto (en español, para situarte antes de escuchar), hablantes (nombres),
+lineas [(índice del hablante, texto)], preguntas [P(pregunta, opciones, índice_correcto)].
+En A1–A2 las preguntas van en español; desde B1, en inglés (como en los exámenes).
+"""
+
+
+def P(q, o, r):
+    return {"q": q, "o": o, "r": r}
+
+
+AUDIOS = []
+
+
+def D(**kw):
+    AUDIOS.append(kw)
+
+
+# ============================================================================================ A1
+D(id="a1-cafe", nivel="A1", titulo="En la cafetería", contexto="Una clienta pide algo en una cafetería.",
+  hablantes=["Barista", "Laura"],
+  lineas=[(0, "Hi, good morning! What can I get you?"),
+          (1, "Good morning. Can I have a large coffee with milk, please?"),
+          (0, "Sure. Hot or iced?"),
+          (1, "Hot, please. And a chocolate muffin."),
+          (0, "I'm sorry, we don't have chocolate muffins today. We have blueberry or banana."),
+          (1, "Oh, OK. Banana, please."),
+          (0, "Is that for here or to go?"),
+          (1, "To go, please. How much is it?"),
+          (0, "That's six dollars and fifty cents."),
+          (1, "Here you are. Can I pay by card?"),
+          (0, "Of course. Have a nice day!")],
+  preguntas=[P("¿Qué bebida pide Laura?", ["Un café grande con leche", "Un té frío", "Un café pequeño sin leche"], 0),
+             P("¿Qué panqué se lleva al final?", ["De chocolate", "De plátano", "De mora azul"], 1),
+             P("¿Se lo toma en la cafetería?", ["Sí", "No, es para llevar"], 1),
+             P("¿Cuánto paga?", ["$5.60", "$6.50", "$16.50"], 1)])
+
+D(id="a1-vecino", nivel="A1", titulo="El vecino nuevo", contexto="Dos personas se conocen en el pasillo de su edificio.",
+  hablantes=["Mark", "Sofía"],
+  lineas=[(0, "Hello! Are you the new neighbor?"),
+          (1, "Yes, I am. I'm Sofía. I live in apartment 4B."),
+          (0, "Nice to meet you, Sofía. I'm Mark. I'm in 4C, next door."),
+          (1, "Nice to meet you too. Where are you from, Mark?"),
+          (0, "I'm from Canada, from Toronto. And you?"),
+          (1, "I'm from Mexico, from Puebla. I'm a nurse at the hospital on Main Street."),
+          (0, "Oh, really? My wife works there too! She's a doctor."),
+          (1, "What a small world! What's her name?"),
+          (0, "Her name is Helen. Come and have dinner with us on Saturday."),
+          (1, "Thank you! I'd love to.")],
+  preguntas=[P("¿En qué departamento vive Sofía?", ["4C", "4B", "B4"], 1),
+             P("¿De dónde es Mark?", ["De Toronto, Canadá", "De Puebla, México", "De Main Street"], 0),
+             P("¿En qué trabaja la esposa de Mark?", ["Es enfermera", "Es doctora", "Es maestra"], 1),
+             P("¿Qué día la invitan a cenar?", ["El viernes", "El sábado", "El domingo"], 1)])
+
+D(id="a1-direcciones", nivel="A1", titulo="¿Dónde está el museo?", contexto="Un turista pregunta cómo llegar a un museo.",
+  hablantes=["Turista", "Señora"],
+  lineas=[(0, "Excuse me. Is there a museum near here?"),
+          (1, "Yes, the City Museum. It's not far."),
+          (0, "Great. How do I get there?"),
+          (1, "Go straight on this street and turn left at the bank."),
+          (0, "Straight on and left at the bank. OK."),
+          (1, "Then walk for two blocks. The museum is on the right, next to a big park."),
+          (0, "Is it open today?"),
+          (1, "Yes, but it closes at five o'clock."),
+          (0, "Thank you very much!"),
+          (1, "You're welcome.")],
+  preguntas=[P("¿Dónde tiene que dar vuelta?", ["A la derecha en el parque", "A la izquierda en el banco", "A la izquierda en el museo"], 1),
+             P("¿Cuántas cuadras camina después?", ["Una", "Dos", "Cinco"], 1),
+             P("¿Qué hay junto al museo?", ["Un banco", "Un parque grande", "Una escuela"], 1),
+             P("¿A qué hora cierra el museo?", ["A las 5", "A las 2", "No cierra hoy"], 0)])
+
+# ============================================================================================ A2
+D(id="a2-hotel", nivel="A2", titulo="Reservar un hotel por teléfono", contexto="Un cliente llama para reservar una habitación.",
+  hablantes=["Recepcionista", "David"],
+  lineas=[(0, "Good afternoon, Hotel Riverside. How can I help you?"),
+          (1, "Hi. I'd like to book a room for next weekend, please."),
+          (0, "Of course. Which nights?"),
+          (1, "Friday and Saturday, the 14th and the 15th."),
+          (0, "A single or a double room?"),
+          (1, "A double, please. It's for me and my wife."),
+          (0, "Let me check... Yes, we have a double room with a view of the river. It's one hundred and twenty dollars a night."),
+          (1, "Does that include breakfast?"),
+          (0, "Yes, breakfast is included, from seven to ten. Parking is fifteen dollars extra per day."),
+          (1, "That's fine. We're coming by train, so we don't need parking."),
+          (0, "Perfect. Can I have your name, please?"),
+          (1, "David Morales. M-O-R-A-L-E-S.")],
+  preguntas=[P("¿Cuántas noches quiere David?", ["Una", "Dos", "Tres"], 1),
+             P("¿Cuánto cuesta la habitación por noche?", ["$120", "$112", "$150"], 0),
+             P("¿Qué está incluido en el precio?", ["El estacionamiento", "El desayuno", "La cena"], 1),
+             P("¿Por qué no necesitan estacionamiento?", ["Porque llegan en tren", "Porque es muy caro", "Porque no tienen carro"], 0)])
+
+D(id="a2-doctor", nivel="A2", titulo="En el consultorio", contexto="Un paciente explica al médico cómo se siente.",
+  hablantes=["Doctora", "Paciente"],
+  lineas=[(0, "Good morning. What seems to be the problem?"),
+          (1, "I've had a terrible headache for three days, and I feel very tired."),
+          (0, "Do you have a fever?"),
+          (1, "Yes, a little. Last night it was thirty-eight degrees."),
+          (0, "Do you have a sore throat or a cough?"),
+          (1, "No, my throat is fine. But my back hurts."),
+          (0, "It sounds like the flu. You should stay in bed for a couple of days and drink a lot of water."),
+          (1, "Can I go to work tomorrow?"),
+          (0, "No, you shouldn't. You need to rest. Take these pills twice a day, after breakfast and after dinner."),
+          (1, "OK. Thank you, doctor.")],
+  preguntas=[P("¿Desde cuándo le duele la cabeza?", ["Desde ayer", "Desde hace tres días", "Desde hace una semana"], 1),
+             P("¿Qué NO tiene el paciente?", ["Fiebre", "Dolor de espalda", "Dolor de garganta"], 2),
+             P("¿Qué le dice la doctora sobre el trabajo?", ["Que puede ir mañana", "Que no debería ir", "Que trabaje desde casa"], 1),
+             P("¿Cuándo debe tomar las pastillas?", ["Una vez al día", "Después del desayuno y de la cena", "Antes de dormir"], 1)])
+
+D(id="a2-planes", nivel="A2", titulo="Planes para el fin de semana", contexto="Dos amigos hablan de qué hacer el sábado.",
+  hablantes=["Kevin", "Ana"],
+  lineas=[(0, "Hey Ana, are you doing anything this Saturday?"),
+          (1, "Not much. I'm going to clean my apartment in the morning. Why?"),
+          (0, "Some friends and I are going to the beach. Do you want to come?"),
+          (1, "That sounds great! What time are you leaving?"),
+          (0, "Around eleven. It's about two hours by car."),
+          (1, "Oh, I can't leave before twelve. I have a yoga class until half past eleven."),
+          (0, "No problem. We can pick you up at your place at twelve."),
+          (1, "Perfect. Should I bring anything?"),
+          (0, "Maybe some drinks. Carlos is bringing food."),
+          (1, "OK, I'll buy some juice and water on Friday.")],
+  preguntas=[P("¿Qué va a hacer Ana el sábado en la mañana?", ["Ir a la playa", "Limpiar su departamento y yoga", "Comprar comida"], 1),
+             P("¿Cuánto tardan en llegar a la playa?", ["Una hora", "Dos horas", "Media hora"], 1),
+             P("¿A qué hora recogen a Ana?", ["A las 11", "A las 11:30", "A las 12"], 2),
+             P("¿Qué va a llevar Ana?", ["Comida", "Bebidas", "Nada"], 1)])
+
+# ============================================================================================ B1
+D(id="b1-entrevista", nivel="B1", titulo="Una entrevista de trabajo", contexto="Una candidata en una entrevista para un puesto de ventas.",
+  hablantes=["Manager", "Elena"],
+  lineas=[(0, "Thanks for coming in, Elena. So, tell me a bit about your experience."),
+          (1, "Sure. I've worked in customer service for five years, first in a call center and then in a clothing store, where I became assistant manager."),
+          (0, "Why do you want to leave your current job?"),
+          (1, "I really enjoy it, but there aren't many opportunities to grow. I'd like to move into sales, and your company has a great reputation for training."),
+          (0, "What would you say is your biggest weakness?"),
+          (1, "I used to find it hard to say no to people, so I took on too much work. Now I plan my week carefully and I'm better at setting priorities."),
+          (0, "This job involves a lot of travel, about one week a month. Would that be a problem?"),
+          (1, "Not at all. Actually, I'd enjoy it. I don't have children and I love meeting new people."),
+          (0, "Great. Do you have any questions for me?"),
+          (1, "Yes. How soon will you make a decision?"),
+          (0, "We're interviewing three more candidates this week, so you'll hear from us by next Wednesday.")],
+  preguntas=[P("What was Elena's last position at the clothing store?", ["Sales assistant", "Assistant manager", "Store manager"], 1),
+             P("Why does she want to change jobs?", ["She doesn't like her boss.", "She wants more opportunities to grow.", "The salary is too low."], 1),
+             P("How did she deal with her weakness?", ["She stopped helping people.", "She plans her week and sets priorities.", "She asked for a new position."], 1),
+             P("When will she get an answer?", ["This week", "By next Wednesday", "In a month"], 1)])
+
+D(id="b1-devolucion", nivel="B1", titulo="Devolver un producto", contexto="Un cliente regresa una aspiradora a la tienda.",
+  hablantes=["Cliente", "Empleada"],
+  lineas=[(0, "Hi. I bought this vacuum cleaner here two weeks ago, and it's already stopped working."),
+          (1, "I'm sorry to hear that. Do you have the receipt?"),
+          (0, "Yes, here it is. It worked fine for a few days, but now it makes a strange noise and then switches off."),
+          (1, "I see. Would you like a replacement or a refund?"),
+          (0, "To be honest, I'd prefer a refund. I've read online that this model has a lot of problems."),
+          (1, "No problem. Since it's within thirty days, we can give you your money back. Did you pay by card or in cash?"),
+          (0, "By card."),
+          (1, "Then the money will go back to your card. It usually takes three to five working days."),
+          (0, "That's fine. Can you recommend a better model?"),
+          (1, "This one over here is a bit more expensive, but it has a two-year guarantee and much better reviews.")],
+  preguntas=[P("When did he buy the vacuum cleaner?", ["Two days ago", "Two weeks ago", "A month ago"], 1),
+             P("What does he want?", ["A replacement", "His money back", "A repair"], 1),
+             P("How long will the refund take?", ["Immediately", "Three to five working days", "Thirty days"], 1),
+             P("What is special about the model the assistant recommends?", ["It's cheaper.", "It has a two-year guarantee.", "It's the same model."], 1)])
+
+D(id="b1-viaje", nivel="B1", titulo="Un viaje que salió mal", contexto="Una amiga cuenta sus vacaciones a otro.",
+  hablantes=["Tom", "Rachel"],
+  lineas=[(0, "So, how was your trip to Peru? You must have had an amazing time!"),
+          (1, "Well, it was amazing in the end, but the first few days were a disaster."),
+          (0, "Really? What happened?"),
+          (1, "First, our flight was delayed for six hours, so we missed our connection in Bogotá and had to sleep at the airport."),
+          (0, "Oh no!"),
+          (1, "And when we finally arrived in Lima, my suitcase wasn't there. The airline had sent it to Chile!"),
+          (0, "Did you get it back?"),
+          (1, "Yes, but only three days later. I had to buy clothes, and I was wearing the same shoes the whole time."),
+          (0, "But you went to Machu Picchu, right?"),
+          (1, "Yes, and that made it all worth it. We hiked for four days and the views were incredible.")],
+  preguntas=[P("Why did they sleep at the airport?", ["Their flight was cancelled.", "They missed their connection.", "They lost their passports."], 1),
+             P("Where did her suitcase go?", ["To Bogotá", "To Chile", "To Lima"], 1),
+             P("How long did she wait for her suitcase?", ["One day", "Three days", "Four days"], 1),
+             P("How does she feel about the trip now?", ["It was worth it.", "She regrets going.", "She'd never go back."], 0)])
+
+# ============================================================================================ B2
+D(id="b2-remoto", nivel="B2", titulo="¿Trabajo remoto o en la oficina?", contexto="Dos colegas discuten la nueva política de su empresa.",
+  hablantes=["James", "Priya"],
+  lineas=[(0, "Have you seen the email? Management wants everyone back in the office four days a week."),
+          (1, "I know. I'm not thrilled about it. My commute takes an hour and a half each way."),
+          (0, "I get that, but honestly, I think it might be good for the team. Since we went remote, communication has really suffered."),
+          (1, "Has it, though? We have more meetings than ever."),
+          (0, "Exactly, and that's the problem. Things that used to take a five-minute chat at someone's desk now take a thirty-minute video call."),
+          (1, "Fair point. But I'm far more productive at home. Nobody interrupts me, and I'm not exhausted from traveling."),
+          (0, "Maybe the answer is somewhere in between. Two days in the office for collaboration, and the rest at home for focused work."),
+          (1, "That would make a lot more sense. Why don't we suggest it at Friday's meeting?"),
+          (0, "Good idea. If enough people back it, they might reconsider.")],
+  preguntas=[P("What is the new company policy?", ["Fully remote work", "Four days a week in the office", "Two days in the office"], 1),
+             P("What is James's main argument for the office?", ["People are lazier at home.", "Communication has got worse.", "The office is more comfortable."], 1),
+             P("Why does Priya prefer working from home?", ["She has children.", "She's more productive and avoids a long commute.", "She doesn't like her colleagues."], 1),
+             P("What do they decide to do?", ["Complain to HR", "Propose a hybrid model on Friday", "Look for new jobs"], 1)])
+
+D(id="b2-casero", nivel="B2", titulo="Un problema con el casero", contexto="Una inquilina llama a su casero por una fuga de agua.",
+  hablantes=["Inquilina", "Casero"],
+  lineas=[(0, "Hi, Mr. Green, it's Lucy from flat 3. I'm calling about the leak in the bathroom again."),
+          (1, "Oh, hello, Lucy. I thought the plumber had fixed that last month."),
+          (0, "He did, but it started again on Sunday, and it's worse this time. There's water coming through the ceiling of the kitchen downstairs."),
+          (1, "That doesn't sound good. I'll call him this afternoon and get him to come round as soon as possible."),
+          (0, "Thank you. To be honest, I'd rather you sent a different plumber. Obviously the first repair didn't work."),
+          (1, "I understand. I'll ask a company my brother uses. They're more expensive, but they're very reliable."),
+          (0, "Also, a few of my towels and a rug were ruined. Would you be willing to cover the cost?"),
+          (1, "Let's see what the plumber says first. If the leak was caused by the pipes, then yes, of course I'll pay for the damage."),
+          (0, "That's fair. Could you let me know by tomorrow when they're coming?"),
+          (1, "I'll text you tonight.")],
+  preguntas=[P("When did the problem start again?", ["Last month", "On Sunday", "This afternoon"], 1),
+             P("What does Lucy ask for?", ["A different plumber", "A new flat", "Lower rent"], 0),
+             P("Under what condition will Mr. Green pay for the damage?", ["If Lucy sends photos", "If the pipes caused the leak", "Only if the insurance pays"], 1),
+             P("How will he contact her?", ["He'll call tomorrow.", "He'll text her tonight.", "He'll visit her."], 1)])
+
+D(id="b2-noticias", nivel="B2", titulo="Noticias de la radio", contexto="Un boletín de noticias local (una sola voz).",
+  hablantes=["Locutor"],
+  lineas=[(0, "Good evening. Here are the local headlines."),
+          (0, "The city council has approved a plan to close the old town center to cars on weekends, starting in March. Shop owners are divided: some expect more customers on foot, while others fear that people will simply go to shopping malls instead."),
+          (0, "Meanwhile, the long-awaited new library on Hill Street will not open in January as planned. Construction has been delayed by heavy rain, and the opening is now expected at the end of April."),
+          (0, "And finally, good news for runners: registration for the city marathon opens tomorrow at nine a.m. Last year all ten thousand places were taken in less than three hours, so organizers recommend signing up early."),
+          (0, "Now, the weather. Expect a cold and windy night, with temperatures dropping to two degrees.")],
+  preguntas=[P("When will the town center be closed to cars?", ["Every day from March", "On weekends from March", "Only in January"], 1),
+             P("Why are some shop owners worried?", ["Rents will go up.", "Customers may go to malls instead.", "There will be too many tourists."], 1),
+             P("Why has the library opening been delayed?", ["Lack of money", "Bad weather", "A legal problem"], 1),
+             P("How quickly did marathon places sell out last year?", ["In less than three hours", "In one day", "In a week"], 0)])
+
+# ============================================================================================ C1
+D(id="c1-sueno", nivel="C1", titulo="Podcast: la ciencia del sueño", contexto="Una presentadora entrevista a un investigador del sueño.",
+  hablantes=["Host", "Dr. Patel"],
+  lineas=[(0, "Dr. Patel, a lot of people boast about getting by on five hours of sleep. Is that actually possible?"),
+          (1, "For a tiny fraction of the population, yes. There's a rare genetic mutation that allows some people to function well on very little sleep. But for the vast majority, it's wishful thinking. They've simply got used to feeling tired and no longer notice how impaired they are."),
+          (0, "So what does chronic sleep deprivation actually do to us?"),
+          (1, "The effects are surprisingly wide-ranging. In the short term, your memory and concentration suffer, and you're far more likely to make poor decisions. Over the long term, it's been linked to heart disease, diabetes and even depression."),
+          (0, "Can you make up for it at the weekend?"),
+          (1, "Partially, but not entirely. Sleeping in on Saturday will reduce some of the tiredness, but studies suggest it doesn't fully reverse the damage. Consistency matters more than people think."),
+          (0, "What's your single best piece of advice?"),
+          (1, "Get up at the same time every day, including weekends. Your body clock thrives on routine, and once that's stable, falling asleep at night becomes much easier.")],
+  preguntas=[P("According to Dr. Patel, people who claim to need only five hours…", ["usually have a genetic mutation.", "have mostly just got used to being tired.", "are more productive than others."], 1),
+             P("Which long-term effect is NOT mentioned?", ["Heart disease", "Diabetes", "Weight loss"], 2),
+             P("What does he say about sleeping more at the weekend?", ["It completely solves the problem.", "It helps a little but doesn't fully undo the damage.", "It makes things worse."], 1),
+             P("His main recommendation is to…", ["sleep at least nine hours.", "wake up at the same time every day.", "avoid coffee completely."], 1)])
+
+D(id="c1-conflicto", nivel="C1", titulo="Mediar un conflicto en el trabajo", contexto="Una gerente habla con dos empleados que no se ponen de acuerdo.",
+  hablantes=["Manager", "Carlos", "Nina"],
+  lineas=[(0, "Thanks for coming, both of you. I've noticed some tension in the team lately, and I'd like to clear the air."),
+          (1, "Frankly, the problem is that I keep getting last-minute requests from Nina's department. I'm expected to drop everything, and then my own deadlines slip."),
+          (2, "I appreciate that it's frustrating, but those requests usually come from clients, not from me. I'm just passing them on."),
+          (1, "I understand that, but surely some of them could be anticipated? We get the same kind of request at the end of every month."),
+          (0, "That's a fair point. Nina, would it be feasible to send Carlos a forecast at the start of each month?"),
+          (2, "I think so, as long as he understands it won't be a hundred percent accurate."),
+          (1, "That's fine. Even a rough idea would make a huge difference."),
+          (0, "Great. Let's try it for two months and then review how it's going. In the meantime, if something truly urgent comes up, come to me first and I'll help prioritize.")],
+  preguntas=[P("What is Carlos's main complaint?", ["Nina is rude to him.", "Last-minute requests make him miss his deadlines.", "He has too few clients."], 1),
+             P("How does Nina defend herself?", ["The requests come from clients.", "Carlos is too slow.", "She didn't know about the problem."], 0),
+             P("What solution is agreed?", ["Carlos will move to another team.", "Nina will send a monthly forecast.", "Clients will be charged more."], 1),
+             P("What will happen after two months?", ["They'll review how it's going.", "Nina will be promoted.", "The forecasts will stop."], 0)])
+
+# ============================================================================================ C2
+D(id="c2-debate-ia", nivel="C2", titulo="Debate: la IA en la educación", contexto="Dos profesores debaten en una mesa redonda.",
+  hablantes=["Prof. Hughes", "Dr. Moreno"],
+  lineas=[(0, "Let me play devil's advocate. If a machine can write a passable essay in seconds, aren't we wasting students' time by making them write essays at all?"),
+          (1, "I'd argue the opposite. The point of an essay was never the finished product; it's the thinking that goes into it. Outsourcing that is a bit like paying someone to go to the gym for you."),
+          (0, "A neat analogy, but surely the skills that matter are shifting. Knowing how to question and refine what an AI produces may well be more valuable than writing from scratch."),
+          (1, "I don't dispute that it's a valuable skill. My concern is that you can't critically evaluate a text unless you've learned to construct an argument yourself. Judgment is built on practice."),
+          (0, "So where does that leave assessment? Take-home essays are, frankly, no longer a reliable measure of anything."),
+          (1, "On that, we're in complete agreement. I'd shift the weight towards oral defenses and work produced in class, where we can see the reasoning unfold."),
+          (0, "Which, ironically, is how universities assessed students two centuries ago.")],
+  preguntas=[P("What is Dr. Moreno's gym analogy meant to show?", ["Essays are a waste of time.", "The value lies in the process of thinking, not the final text.", "Students should exercise more."], 1),
+             P("Prof. Hughes suggests that an increasingly valuable skill is…", ["writing faster.", "questioning and improving AI output.", "memorizing information."], 1),
+             P("Why does Dr. Moreno think students still need to write?", ["To evaluate texts, you must first learn to build arguments.", "Because AI is often wrong.", "Because employers require it."], 0),
+             P("On what point do they fully agree?", ["AI should be banned.", "Take-home essays are no longer reliable.", "Oral exams are unfair."], 1)])
+
+D(id="c2-conferencia", nivel="C2", titulo="Conferencia: economía del comportamiento", contexto="Fragmento de una clase universitaria (una sola voz).",
+  hablantes=["Profesora"],
+  lineas=[(0, "Classical economics rests on a rather flattering assumption: that people weigh up costs and benefits and then act in their own best interest. Behavioral economics, by contrast, starts from what people actually do, which, as it turns out, is often rather different."),
+          (0, "Consider loss aversion. Numerous experiments have shown that the pain of losing a hundred dollars is roughly twice as intense as the pleasure of gaining the same amount. This asymmetry helps explain why investors hold on to failing stocks far longer than they should: selling would mean admitting the loss."),
+          (0, "Or take the so-called default effect. When employees are automatically enrolled in a pension plan and have to opt out, participation rates soar, sometimes above ninety percent. When they have to opt in, a large proportion never get round to it, even though the financial case is overwhelming."),
+          (0, "The policy implications are significant. Governments have increasingly used these insights to nudge citizens towards better choices without restricting their freedom. Critics, however, argue that the line between a gentle nudge and manipulation is not always as clear as its advocates would have us believe.")],
+  preguntas=[P("What assumption of classical economics does the lecturer describe as 'flattering'?", ["That markets are always fair", "That people act rationally in their own interest", "That governments know best"], 1),
+             P("According to research on loss aversion, losing $100…", ["feels about twice as bad as winning $100 feels good.", "feels the same as winning $100.", "matters less to rich people."], 0),
+             P("What happens when pension enrollment is automatic?", ["Participation falls.", "Participation rises dramatically.", "Employees complain."], 1),
+             P("What criticism of 'nudging' is mentioned?", ["It is too expensive.", "It can come close to manipulation.", "It never works."], 1)])

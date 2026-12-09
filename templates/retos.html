@@ -74,6 +74,18 @@
           </div>
         </div>
 
+        <h2 class="card-title">4. Voz del audio <span class="tip" tabindex="0" data-tip="Se usa en el Dictado (y en el modo Mixto). Tu elección también queda como voz de Estudiar y Práctica.">i</span></h2>
+        <div class="btn-group mb-2" role="group" aria-label="Dificultad de la voz">
+          <input type="radio" class="btn-check" name="voz" id="vozF" value="facil"><label class="btn btn-outline-secondary" for="vozF"><i class="bi bi-ear"></i> Fácil</label>
+          <input type="radio" class="btn-check" name="voz" id="vozN" value="normal" checked><label class="btn btn-outline-secondary" for="vozN">Normal</label>
+          <input type="radio" class="btn-check" name="voz" id="vozD" value="dificil"><label class="btn btn-outline-secondary" for="vozD"><i class="bi bi-fire"></i> Difícil</label>
+        </div>
+        <ul class="small text-body-secondary mb-4 ps-3">
+          <li><b>Fácil:</b> voz clara y lenta, siempre la misma; te dice cuántas palabras tiene la frase. Puntos de dictado ×0,7.</li>
+          <li><b>Normal:</b> voz natural a ritmo moderado. Puntos ×1.</li>
+          <li><b>Difícil:</b> ritmo nativo y acentos de varios países, solo 3 escuchas y sin modo lento. Puntos ×1,5.</li>
+        </ul>
+
         <button class="btn btn-primary btn-lg" id="bEmpezar" type="button"><i class="bi bi-play-fill"></i> Empezar reto</button>
         <div class="alert alert-danger mt-3 mb-0" id="setupErr" hidden></div>
       </div></section>
@@ -86,6 +98,7 @@
           <li><b>10 puntos</b> por acierto.</li>
           <li><b>Racha</b> 🔥: hasta +10 extra si encadenas aciertos.</li>
           <li><b>Contrarreloj</b>: puntos extra por los segundos que te sobren.</li>
+          <li><b>Voz</b>: el dictado vale ×0,7 en fácil, ×1 en normal y ×1,5 en difícil.</li>
           <li>En «Escribir», un error de una letra cuenta como <b>casi</b> (5 puntos).</li>
           <li>Las palabras que ya estudiaste y fallas <b>vuelven a tu repaso de hoy</b>, como «Otra vez» en Anki.</li>
           <li>El tiempo del reto se suma a <b>Vocabulario</b> en tu registro del día.</li>

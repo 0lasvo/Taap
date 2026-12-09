@@ -9,6 +9,20 @@
 </div></div>
 
 <section class="card mb-4"><div class="card-body">
+  <h2 class="card-title">Cómo usar Taap como tu escuela</h2>
+  <ol class="d-grid gap-2 mb-0">
+    <li><b>Ubícate:</b> haz el <a href="{{ url_for('practica_test') }}">test de ubicación</a> y marca tu nivel en Ajustes.</li>
+    <li><b>Sigue el temario:</b> en <a href="{{ url_for('curso_inicio') }}">Mi curso</a> ves qué te falta del nivel en cada área y cuándo puedes pasar al siguiente.</li>
+    <li><b>Todos los días:</b> los repasos de <a href="{{ url_for('vocab_inicio') }}">Vocabulario</a> (10–20 min) y una actividad más.</li>
+    <li><b>Durante la semana, rota:</b> una lección de <a href="{{ url_for('gramatica_inicio') }}">Gramática</a>, un audio de
+      <a href="{{ url_for('practica_escuchas') }}">comprensión auditiva</a>, una <a href="{{ url_for('practica_lecturas') }}">lectura</a>,
+      un tema de <a href="{{ url_for('practica_conversaciones') }}">conversación</a> en voz alta, un texto de
+      <a href="{{ url_for('practica_escritura') }}">escritura</a> y unos minutos de <a href="{{ url_for('practica_pronunciacion') }}">pronunciación</a>.</li>
+    <li><b>Cada 4–6 semanas:</b> un test externo (EF SET es gratis) registrado en Hitos para comprobar que subes de verdad.</li>
+  </ol>
+</div></section>
+
+<section class="card mb-4"><div class="card-body">
   <h2 class="card-title">Tu punto de partida</h2>
   {% macro dur(h, hd) %}{% set m = h / (hd * 30.4) %}{% if h <= 0 %}—{% elif m < 1 %}menos de 1 mes{% elif m < 12 %}~{{ m | round | int }} meses{% else %}~{{ ((m / 12) | round(1) | string).replace('.', ',') }} años{% endif %}{% endmacro %}
   <p>Tu nivel actual es <b>{{ s.nivel }}</b> <span class="text-body-secondary">(cámbialo en <a href="{{ url_for('config') }}">Ajustes</a> cuando un test confirme que subiste)</span>.

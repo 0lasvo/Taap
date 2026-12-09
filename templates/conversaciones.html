@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Conversación{% endblock %}
+{% set activo = nivel if nivel in temas else 'A1' %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Conversación</h1>
+    <p class="sub">Como en una clase de speaking: preguntas para responder en voz alta, frases útiles y tu voz grabada para compararte.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+</header>
+<ul class="nav nav-pills reglas-tabs mb-4" role="tablist">
+  {% for n in temas %}
+  <li class="nav-item" role="presentation"><button class="nav-link {{ 'active' if n == activo else '' }}" data-bs-toggle="pill" data-bs-target="#c-{{ n }}" type="button" role="tab">{{ n }}{% if n == nivel %} <span class="small opacity-75">· tu nivel</span>{% endif %}</button></li>
+  {% endfor %}
+</ul>
+<div class="tab-content">
+  {% for n, ts in temas.items() %}
+  <div class="tab-pane fade {{ 'show active' if n == activo else '' }}" id="c-{{ n }}" role="tabpanel">
+    <div class="row g-3">
+      {% for t in ts %}
+      <div class="col-md-6"><a class="card h-100 gram-item" href="{{ url_for('practica_conversacion', tid=t.id) }}"><div class="card-body d-flex gap-3">
+        <div class="kpi-icon"><i class="bi bi-chat-dots"></i></div>
+        <div><div class="fw-semibold">{{ t.titulo }}</div>
+          <div class="small text-body-secondary" lang="en">{{ t.preguntas[0] }}</div>
+          <span class="badge text-bg-light mt-2">{{ t.preguntas | length }} preguntas</span></div>
+      </div></a></div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

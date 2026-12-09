@@ -10,12 +10,12 @@
     <form method="post" action="{{ url_for('test_nuevo') }}">
       <input type="hidden" name="csrf" value="{{ csrf_token() }}">
       <div class="row g-3">
-        <div class="col-sm-6 col-lg"><label class="form-label" for="tf">Fecha</label><input class="form-control" id="tf" type="date" name="fecha" value="{{ hoy }}" required></div>
-        <div class="col-sm-6 col-lg"><label class="form-label" for="tt">Test</label><input class="form-control" id="tt" name="test" placeholder="EF SET 50 min" required></div>
-        <div class="col-sm-4 col-lg"><label class="form-label" for="tp">Puntaje</label><input class="form-control" id="tp" name="puntaje" placeholder="38/100"></div>
-        <div class="col-sm-4 col-lg"><label class="form-label" for="tn">Nivel</label>
+        <div class="col-sm-6 col-lg-4 col-xl-2"><label class="form-label" for="tf">Fecha</label><input class="form-control" id="tf" type="date" name="fecha" value="{{ hoy }}" required></div>
+        <div class="col-sm-6 col-lg-4 col-xl-3"><label class="form-label" for="tt">Test</label><input class="form-control" id="tt" name="test" placeholder="EF SET 50 min" required></div>
+        <div class="col-sm-3 col-lg-4 col-xl-2"><label class="form-label" for="tp">Puntaje</label><input class="form-control" id="tp" name="puntaje" placeholder="38/100"></div>
+        <div class="col-sm-3 col-lg-4 col-xl-2"><label class="form-label" for="tn">Nivel</label>
           <select class="form-select" id="tn" name="nivel">{% for l in LEVELS[1:] %}<option>{{ l }}</option>{% endfor %}</select></div>
-        <div class="col-sm-4 col-lg"><label class="form-label" for="th">Habilidad</label>
+        <div class="col-sm-6 col-lg-8 col-xl-3"><label class="form-label" for="th">Habilidad</label>
           <select class="form-select" id="th" name="habilidad">
             <option>Reading + Listening</option><option>Speaking</option><option>Writing</option><option>Gramática / Vocab</option><option>General</option></select></div>
         <div class="col-12"><label class="form-label" for="tno">Notas</label><input class="form-control" id="tno" name="notas" placeholder="Listening más débil que reading"></div>

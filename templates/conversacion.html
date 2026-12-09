@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ t.titulo }}{% endblock %}
+{% block content %}
+<div id="conversa" data-api-min="{{ url_for('api_practica_minutos') }}">
+<header class="page-head">
+  <div>
+    <h1>{{ t.titulo }}</h1>
+    <p class="sub"><span class="badge text-bg-light">{{ t.nivel }}</span> Responde cada pregunta en voz alta durante 30–60 segundos. Grábate y escúchate.</p>
+  </div>
+  <div class="d-flex gap-2 align-items-center">
+    <select class="form-select w-auto" data-voz-nivel aria-label="Voz">
+      <option value="facil">Voz fácil</option><option value="normal">Voz normal</option><option value="dificil">Voz difícil</option></select>
+    <a class="btn btn-outline-secondary" href="{{ url_for('practica_conversaciones') }}"><i class="bi bi-arrow-left me-1"></i> Temas</a>
+  </div>
+</header>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="card reto-card"><div class="card-body">
+      <div class="d-flex justify-content-between small text-body-secondary mb-2"><span id="cvCount"></span><span class="nums" id="cvTiempo">0:00</span></div>
+      <div class="gram-prompt text-center" id="cvPregunta" lang="en"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+        <button class="btn btn-outline-secondary" type="button" id="cvOir"><i class="bi bi-volume-up"></i> Escuchar pregunta</button>
+        <button class="btn btn-danger" type="button" id="cvGrabar"><i class="bi bi-record-circle"></i> Grabar mi respuesta</button>
+        <button class="btn btn-outline-secondary" type="button" id="cvMia" disabled><i class="bi bi-play-fill"></i> Escucharme</button>
+      </div>
+      <div class="alert alert-light small" id="cvTexto" hidden></div>
+      <div class="alert alert-warning small" id="cvErr" hidden></div>
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <button class="btn btn-outline-secondary" type="button" id="cvAnt"><i class="bi bi-chevron-left"></i> Anterior</button>
+        <button class="btn btn-outline-secondary" type="button" id="cvFin"><i class="bi bi-check2"></i> Terminar y guardar tiempo</button>
+        <button class="btn btn-outline-secondary" type="button" id="cvSig">Siguiente <i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div></section>
+    <section class="card mt-4"><div class="card-body">
+      <h2 class="card-title">Autoevaluación</h2>
+      <ul class="small mb-0 d-grid gap-1">
+        <li>¿Hablaste al menos 30 segundos sin detenerte mucho?</li>
+        <li>¿Usaste el tiempo verbal correcto (pasado para lo que ya pasó, present perfect para experiencias)?</li>
+        <li>¿Usaste al menos dos de las frases útiles?</li>
+        <li>¿Diste una razón o un ejemplo («because…», «for example…»)?</li>
+        <li>Al escucharte: ¿se entienden las terminaciones -s y -ed?</li>
+      </ul>
+    </div></section>
+  </div>
+  <div class="col-lg-5">
+    <section class="card mb-4"><div class="card-body">
+      <h2 class="card-title">Frases útiles</h2>
+      <ul class="ejemplos-lista">
+        {% for en, es in t.frases %}
+        <li><div class="ej-en"><button type="button" class="ej-play" data-decir="{{ en }}"><i class="bi bi-volume-up"></i></button><span lang="en">{{ en }}</span></div><div class="ej-es">{{ es }}</div></li>
+        {% endfor %}
+      </ul>
+    </div></section>
+    <section class="card"><div class="card-body">
+      <h2 class="card-title">Respuesta de ejemplo</h2>
+      <p class="small text-body-secondary">Para la primera pregunta. Úsala como modelo, no para memorizar.</p>
+      <p class="mb-2" lang="en">{{ t.modelo }}</p>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-decir="{{ t.modelo }}"><i class="bi bi-volume-up"></i> Escuchar</button>
+    </div></section>
+  </div>
+</div>
+<script id="preguntas" type="application/json">{{ t.preguntas | tojson }}</script>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='habla.js') }}"></script>{% endblock %}

@@ -24,19 +24,7 @@
   function showError(msg) { const e = $('sErr'); e.textContent = msg; e.hidden = false; }
 
   // ---------- Audio ----------
-  let voice = null;
-  function pickVoice() {
-    const vs = speechSynthesis.getVoices();
-    voice = vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang && v.lang.startsWith('en')) || null;
-  }
-  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function speak(text) {
-    if (!('speechSynthesis' in window) || !text) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.9; if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
-  }
+  const speak = text => TaapVoz.hablar(text);  // voz según el nivel elegido (fácil / normal / difícil)
 
   // ---------- Cola ----------
   function remaining() { return queue.length + Math.min(newLeft, newPool.length); }

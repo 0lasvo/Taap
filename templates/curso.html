@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Mi curso{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Mi curso <span class="tip" tabindex="0" data-tip="El temario de cada nivel, como en una escuela: lo que debes dominar en cada área para pasar al siguiente. Se actualiza solo con lo que haces en Taap.">i</span></h1>
+    <p class="sub">El temario completo de A1 a C2. Estás cursando <b>{{ en_curso }}</b>.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_test') }}"><i class="bi bi-clipboard-check me-1"></i> Test de ubicación</a>
+</header>
+
+<ul class="nav nav-pills reglas-tabs mb-4" role="tablist">
+  {% for n, a in av.items() %}
+  <li class="nav-item" role="presentation"><button class="nav-link {{ 'active' if n == en_curso else '' }}" data-bs-toggle="pill" data-bs-target="#n-{{ n }}" type="button" role="tab">
+    {% if a.completo %}<i class="bi bi-check-circle-fill me-1"></i>{% endif %}{{ n }}{% if n == en_curso %} <span class="small opacity-75">· en curso</span>{% endif %}</button></li>
+  {% endfor %}
+</ul>
+
+<div class="tab-content mb-4">
+  {% for n, a in av.items() %}
+  <div class="tab-pane fade {{ 'show active' if n == en_curso else '' }}" id="n-{{ n }}" role="tabpanel">
+    <div class="row g-4">
+      <div class="col-xl-8">
+        <section class="card mb-4"><div class="card-body">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 class="card-title m-0">Nivel {{ n }} · {{ a.global }} % del camino</h2>
+            {% if a.completo %}<span class="badge text-bg-success"><i class="bi bi-trophy"></i> Nivel completado</span>
+            {% else %}<span class="small text-body-secondary">~{{ a.horas }} h de estudio acumuladas (desde cero) para completar {{ n }}</span>{% endif %}
+          </div>
+          <div class="d-grid gap-3">
+            {% for ar in a.areas %}
+            <a class="curso-area" href="{{ url_for(ar.url[0], **ar.url[1]) }}">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                <span class="fw-semibold"><i class="bi {{ ar.icono }} me-1"></i> {{ ar.nombre }}</span>
+                <span class="small nums {{ 'text-success fw-semibold' if ar.pct >= ar.meta else 'text-body-secondary' }}">{{ ar.pct }} % · meta {{ ar.meta }} %</span>
+              </div>
+              <div class="bar"><div class="fill {{ 'green' if ar.pct >= ar.meta else '' }}" style="width: {{ ar.pct }}%"></div></div>
+              <div class="small text-body-secondary mt-1">{{ ar.detalle }}</div>
+            </a>
+            {% endfor %}
+          </div>
+          <hr>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('practica_conversaciones') }}"><i class="bi bi-chat-dots"></i> {{ a.conversacion }} temas de conversación</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('practica_escritura', nivel=n) }}"><i class="bi bi-pencil-square"></i> Escritura: {{ a.escritos }} texto{{ '' if a.escritos == 1 else 's' }}</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('practica_pronunciacion') }}"><i class="bi bi-soundwave"></i> Pronunciación</a>
+            {% if a.logros %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('hitos') }}"><i class="bi bi-trophy"></i> Logros {{ a.logros.hechos }}/{{ a.logros.total }}</a>{% endif %}
+          </div>
+        </div></section>
+      </div>
+      <div class="col-xl-4">
+        <section class="card h-100"><div class="card-body">
+          <h2 class="card-title">Al terminar {{ n }} podrás…</h2>
+          <ul class="d-grid gap-2 mb-0">{% for p in a.puedo %}<li>{{ p }}</li>{% endfor %}</ul>
+        </div></section>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="card h-100"><div class="card-body">
+      <h2 class="card-title">Tu semana tipo ({{ meta }} min al día)</h2>
+      <p class="small text-body-secondary">Así reparte el tiempo una escuela que trabaja todas las habilidades. Ajusta tu meta diaria en Ajustes.</p>
+      <div class="d-grid gap-2">
+        {% for b in plan %}
+        <div class="d-flex justify-content-between border-bottom pb-1"><span>{{ b.actividad }}</span><b class="nums">{{ b.minutos }} min</b></div>
+        {% endfor %}
+      </div>
+      <p class="small text-body-secondary mt-3 mb-0">Todos los días: los repasos de vocabulario. Rota el resto durante la semana y deja el fin de semana para series, podcasts y conversación.</p>
+    </div></section>
+  </div>
+  <div class="col-lg-6">
+    <section class="card h-100"><div class="card-body">
+      <h2 class="card-title">¿Cuándo paso al siguiente nivel?</h2>
+      <ul class="d-grid gap-2">
+        <li>Gramática: {{ criterios.gramatica }} % de las lecciones del nivel dominadas (cada una con {{ criterios.gramatica }} % o más).</li>
+        <li>Vocabulario: {{ criterios.vocab }} % de las palabras del nivel dominadas en el repaso espaciado.</li>
+        <li>Lectura y comprensión auditiva: {{ criterios.lecturas }} % de los textos y audios del nivel aprobados.</li>
+        <li>Speaking y writing: no se corrigen solos. Graba tus respuestas, usa la corrección de escritura y, cada 4–6 semanas, haz un test externo.</li>
+      </ul>
+      <p class="small text-body-secondary mb-0">Son criterios de práctica, no un certificado. Para validar tu nivel, haz el test de ubicación de Taap o un examen como EF SET (gratis), Cambridge o TOEFL, y regístralo en Hitos.</p>
+    </div></section>
+  </div>
+</div>
+{% endblock %}

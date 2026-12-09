@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Pronunciación{% endblock %}
+{% block content %}
+<div id="pronun" data-api-min="{{ url_for('api_practica_minutos') }}">
+<header class="page-head">
+  <div>
+    <h1>Pronunciación: pares mínimos</h1>
+    <p class="sub">Entrena el oído con los sonidos del inglés que no existen en español. Si no los oyes, no los podrás decir.</p>
+  </div>
+  <div class="d-flex gap-2 align-items-center">
+    <select class="form-select w-auto" data-voz-nivel aria-label="Voz">
+      <option value="facil">Voz fácil</option><option value="normal">Voz normal</option><option value="dificil">Voz difícil</option></select>
+    <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+  </div>
+</header>
+
+<div class="d-flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Sonidos">
+  {% for c in contrastes %}
+  <a class="btn btn-sm {{ 'btn-primary' if c.id == actual.id else 'btn-outline-secondary' }}" href="{{ url_for('practica_pronunciacion', c=c.id) }}">{{ c.titulo }}</a>
+  {% endfor %}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="card mb-4"><div class="card-body">
+      <h2 class="card-title">{{ actual.titulo }}</h2>
+      <p class="mb-3">{{ actual.como }}</p>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0 pares">
+        <thead><tr><th>{{ actual.sonidos[0] }}</th><th>{{ actual.sonidos[1] }}</th><th></th></tr></thead>
+        <tbody>{% for a, b in actual.pares %}
+          <tr><td><button type="button" class="ej-play" data-decir="{{ a }}"><i class="bi bi-volume-up"></i></button> <b lang="en">{{ a }}</b></td>
+              <td><button type="button" class="ej-play" data-decir="{{ b }}"><i class="bi bi-volume-up"></i></button> <b lang="en">{{ b }}</b></td>
+              <td class="text-end"><button type="button" class="btn btn-sm btn-outline-secondary" data-par="{{ a }}|{{ b }}">Las dos</button></td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+      <p class="small text-body-secondary mt-3 mb-0">Escucha cada par varias veces y repítelo en voz alta exagerando la diferencia. Después ponte a prueba.</p>
+    </div></section>
+  </div>
+  <div class="col-lg-6">
+    <section class="card reto-card"><div class="card-body text-center">
+      <h2 class="card-title">¿Cuál oíste?</h2>
+      <div id="pjInicio">
+        <p class="text-body-secondary">10 rondas: oirás una de las dos palabras de un par. Elige cuál fue.</p>
+        <button class="btn btn-primary btn-lg" type="button" id="pjEmpezar"><i class="bi bi-play-fill"></i> Empezar</button>
+      </div>
+      <div id="pjJuego" hidden>
+        <div class="small text-body-secondary mb-2 nums" id="pjCount"></div>
+        <button class="btn btn-primary btn-lg mb-3" type="button" id="pjOtraVez"><i class="bi bi-volume-up-fill"></i> Escuchar otra vez</button>
+        <div class="d-grid gap-2" id="pjOpciones"></div>
+        <div class="alert mt-3 mb-0" id="pjFb" hidden></div>
+      </div>
+      <div id="pjFin" hidden>
+        <div class="display-6 fw-bold nums" id="pjPct"></div>
+        <p class="text-body-secondary" id="pjMsg"></p>
+        <button class="btn btn-outline-secondary" type="button" id="pjRepetir"><i class="bi bi-arrow-repeat"></i> Otra vez</button>
+      </div>
+    </div></section>
+  </div>
+</div>
+<script id="pares" type="application/json">{{ actual.pares | tojson }}</script>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='habla.js') }}"></script>{% endblock %}

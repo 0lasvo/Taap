@@ -10,6 +10,30 @@
 
 <div class="row g-3">
   <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_escuchas') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-headphones"></i></div>
+      <div><h2 class="card-title mb-1">Comprensión auditiva</h2>
+        <p class="small text-body-secondary mb-2">Diálogos de la vida real, noticias y conferencias de A1 a C2, con una voz distinta por personaje y preguntas de comprensión.</p>
+        <span class="badge text-bg-light">{{ n_esc_aud }} / {{ n_aud }} hechos</span> <span class="badge text-bg-light">Suma a Listening</span></div>
+    </div></a>
+  </div>
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_conversaciones') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-chat-dots"></i></div>
+      <div><h2 class="card-title mb-1">Conversación</h2>
+        <p class="small text-body-secondary mb-2">Temas por nivel con preguntas para responder en voz alta, frases útiles, una respuesta modelo y tu voz grabada.</p>
+        <span class="badge text-bg-light">Suma a Speaking</span></div>
+    </div></a>
+  </div>
+  <div class="col-md-6">
+    <a class="card h-100 practica-tile" href="{{ url_for('practica_pronunciacion') }}"><div class="card-body d-flex gap-3">
+      <div class="kpi-icon"><i class="bi bi-soundwave"></i></div>
+      <div><h2 class="card-title mb-1">Pronunciación</h2>
+        <p class="small text-body-secondary mb-2">Pares mínimos (ship / sheep, very / berry, think / sink…): los sonidos que el español no tiene, explicados y para entrenar el oído.</p>
+        <span class="badge text-bg-light">13 sonidos</span> <span class="badge text-bg-light">Suma a Listening</span></div>
+    </div></a>
+  </div>
+  <div class="col-md-6">
     <a class="card h-100 practica-tile" href="{{ url_for('practica_lecturas') }}"><div class="card-body d-flex gap-3">
       <div class="kpi-icon"><i class="bi bi-book-half"></i></div>
       <div><h2 class="card-title mb-1">Lectura graduada</h2>

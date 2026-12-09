@@ -81,6 +81,9 @@
         <div class="col-sm-6"><label class="form-label" for="ni">Empezar desde el nivel <span class="tip" tabindex="0" data-tip="Las palabras nuevas salen en orden A1 → C2 desde este nivel. Si eres A2, empezar en A1 está bien: marca “Ya la sé” en las que conozcas y avanzarás rápido.">i</span></label>
           <select class="form-select" id="ni" name="nivel_inicio">{% for l in ['A1','A2','B1','B2','C1','C2'] %}<option {{ 'selected' if v.cfg.nivel_inicio == l else '' }}>{{ l }}</option>{% endfor %}</select></div>
       </div>
+      <div class="mt-3"><label class="form-label" for="vz">Voz al pronunciar <span class="tip" tabindex="0" data-tip="Fácil: una voz clara y lenta, siempre la misma. Normal: voz natural a ritmo moderado. Difícil: ritmo nativo y acentos de varios países, como en la vida real. Se aplica en Estudiar, Retos y Práctica.">i</span></label>
+        <select class="form-select" id="vz" data-voz-nivel>
+          <option value="facil">Fácil: clara y lenta</option><option value="normal">Normal: natural, ritmo moderado</option><option value="dificil">Difícil: ritmo nativo y varios acentos</option></select></div>
       <div class="form-check form-switch my-3">
         <input class="form-check-input" type="checkbox" role="switch" id="aa" name="audio_auto" value="1" {{ 'checked' if v.cfg.audio_auto else '' }}>
         <label class="form-check-label" for="aa">Pronunciar la palabra automáticamente</label>

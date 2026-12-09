@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Comprensión auditiva{% endblock %}
+{% set activo = nivel if nivel in audios else 'A1' %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Comprensión auditiva</h1>
+    <p class="sub">Diálogos y noticias de la vida real, con una voz distinta por personaje. Escucha sin leer, responde y después revisa la transcripción.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('practica_inicio') }}"><i class="bi bi-arrow-left me-1"></i> Práctica</a>
+</header>
+
+<ul class="nav nav-pills reglas-tabs mb-4" role="tablist">
+  {% for n in audios %}
+  <li class="nav-item" role="presentation"><button class="nav-link {{ 'active' if n == activo else '' }}" data-bs-toggle="pill" data-bs-target="#e-{{ n }}" type="button" role="tab">{{ n }}{% if n == nivel %} <span class="small opacity-75">· tu nivel</span>{% endif %}</button></li>
+  {% endfor %}
+</ul>
+<div class="tab-content">
+  {% for n, xs in audios.items() %}
+  <div class="tab-pane fade {{ 'show active' if n == activo else '' }}" id="e-{{ n }}" role="tabpanel">
+    <div class="row g-3">
+      {% for a in xs %}
+      <div class="col-md-6"><a class="card h-100 gram-item" href="{{ url_for('practica_escucha', aid=a.id) }}"><div class="card-body d-flex gap-3">
+        <div class="kpi-icon"><i class="bi bi-headphones"></i></div>
+        <div class="flex-grow-1">
+          <div class="fw-semibold">{{ a.titulo }}</div>
+          <div class="small text-body-secondary mb-2">{{ a.contexto }}</div>
+          <span class="badge text-bg-light">~{{ (a.segundos / 60) | round(0, 'ceil') | int }} min</span>
+          <span class="badge text-bg-light">{{ a.voces }} {{ 'voz' if a.voces == 1 else 'voces' }}</span>
+          {% if a.hecho %}<span class="badge {{ 'text-bg-success' if a.hecho.mejor >= 75 else 'text-bg-warning' }}">{{ a.hecho.mejor }} %</span>{% endif %}
+        </div>
+      </div></a></div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

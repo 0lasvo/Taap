@@ -108,3 +108,101 @@ document.querySelectorAll('[data-autosubmit]').forEach(el =>
     finally { btns.forEach(x => { x.disabled = false; x.classList.remove('girando'); }); }
   }));
 })();
+
+// ---------- Voz en inglés (compartida por Estudiar, Retos y Práctica) ----------
+// Tres niveles: fácil = una voz clara de EE. UU., más lenta; normal = voz natural de EE. UU. a ritmo moderado;
+// difícil = ritmo nativo y acentos variados (EE. UU., Reino Unido, Australia, Irlanda, Canadá…).
+window.TaapVoz = (() => {
+  const NIVELES = {
+    facil: { nombre: 'Fácil', vel: 0.72, desc: 'Voz clara y lenta, siempre la misma (inglés de EE. UU.).' },
+    normal: { nombre: 'Normal', vel: 0.9, desc: 'Voz natural de EE. UU. a ritmo moderado.' },
+    dificil: { nombre: 'Difícil', vel: 1.05, desc: 'Ritmo nativo y acentos variados: EE. UU., Reino Unido, Australia, Irlanda…' },
+  };
+  // Voces de Edge que se entienden mejor (dicción neutra y pausada), en orden de preferencia.
+  const CLARAS = /\b(Jenny|Aria|Guy|Michelle|Christopher|Eric|Roger|Steffan|Zira|David|Mark)\b/;
+  const ACENTOS = ['en-GB', 'en-AU', 'en-IE', 'en-CA', 'en-US', 'en-NZ'];
+  const hay = 'speechSynthesis' in window;
+  let voces = [];
+  const cargar = () => { voces = hay ? speechSynthesis.getVoices().filter(v => (v.lang || '').startsWith('en')) : []; };
+  if (hay) { cargar(); speechSynthesis.addEventListener('voiceschanged', cargar); }
+
+  function nivel() {
+    try { const n = localStorage.getItem('taapVoz'); return NIVELES[n] ? n : 'normal'; } catch (e) { return 'normal'; }
+  }
+  function setNivel(n) {
+    if (!NIVELES[n]) return;
+    try { localStorage.setItem('taapVoz', n); } catch (e) { /* sin almacenamiento: se usa solo en esta página */ }
+    document.querySelectorAll('[data-voz-nivel]').forEach(s => { s.value = n; });
+  }
+  const natural = v => /natural|online/i.test(v.name);
+  const hash = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+  function vozPara(n, texto) {
+    const us = voces.filter(v => v.lang === 'en-US');
+    if (n === 'facil') {
+      return us.filter(natural).find(v => CLARAS.test(v.name)) || us.find(v => CLARAS.test(v.name)) || us[0] || voces[0] || null;
+    }
+    if (n === 'dificil') {  // el acento depende del texto: al repetir la misma frase suena con la misma voz
+      const acentos = ACENTOS.filter(l => voces.some(v => v.lang === l));
+      if (acentos.length) {
+        const h = hash(texto), lang = acentos[h % acentos.length];
+        const del = voces.filter(v => v.lang === lang && natural(v));
+        const lista = del.length ? del : voces.filter(v => v.lang === lang);
+        return lista[(h >>> 4) % lista.length];
+      }
+    }
+    return us.find(natural) || us[0] || voces[0] || null;
+  }
+
+  // mult: 1 = velocidad normal del nivel; < 1 más lento (botón «Más lento»). n: nivel a usar (por defecto el elegido).
+  function hablar(texto, mult = 1, alTerminar = null, n = nivel()) {
+    if (!hay || !texto) { if (alTerminar) alTerminar(); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto);
+    const v = vozPara(n, texto);
+    u.lang = v ? v.lang : 'en-US'; if (v) u.voice = v;
+    u.rate = Math.max(0.4, Math.min(1.6, NIVELES[n].vel * mult));
+    if (alTerminar) u.onend = alTerminar;
+    speechSynthesis.speak(u);
+  }
+
+  // Diálogos: cada personaje con su propia voz (h = 0, 1, 2…; sem = id del diálogo, para que en «difícil»
+  // cada diálogo tenga sus propios acentos pero el mismo personaje suene siempre igual).
+  const PAREJAS = { facil: ['Jenny', 'Guy', 'Aria', 'Christopher', 'Michelle', 'Eric'],
+                    normal: ['Ava', 'Andrew', 'Emma', 'Brian', 'Aria', 'Guy'] };
+  function vozHablante(n, h, sem) {
+    const us = voces.filter(v => v.lang === 'en-US' && natural(v));
+    if (n !== 'dificil') {
+      for (let k = 0; k < PAREJAS[n].length; k++) {
+        const nombre = PAREJAS[n][(h + k) % PAREJAS[n].length];
+        const v = us.find(x => x.name.includes(`Microsoft ${nombre} `));
+        if (v) return v;
+      }
+      const todas = us.length ? us : voces;
+      return todas.length ? todas[h % todas.length] : null;
+    }
+    const acentos = ACENTOS.filter(l => voces.some(v => v.lang === l && natural(v)));
+    if (!acentos.length) return vozPara('normal', '');
+    const base = hash(sem || '');
+    const lang = acentos[(base + h * 3) % acentos.length];
+    const lista = voces.filter(v => v.lang === lang && natural(v));
+    return lista[(base + h) % lista.length];
+  }
+  function hablarComo(texto, h, mult = 1, alTerminar = null, sem = '', n = nivel()) {
+    if (!hay || !texto) { if (alTerminar) alTerminar(); return; }
+    const u = new SpeechSynthesisUtterance(texto);
+    const v = vozHablante(n, h, sem);
+    u.lang = v ? v.lang : 'en-US'; if (v) u.voice = v;
+    u.rate = Math.max(0.4, Math.min(1.6, NIVELES[n].vel * mult));
+    if (alTerminar) { u.onend = alTerminar; u.onerror = alTerminar; }
+    speechSynthesis.speak(u);
+  }
+  const callar = () => { if (hay) speechSynthesis.cancel(); };
+
+  // Cualquier <select data-voz-nivel> de la página cambia el nivel guardado.
+  document.querySelectorAll('[data-voz-nivel]').forEach(s => {
+    s.value = nivel();
+    s.addEventListener('change', () => { setNivel(s.value); hablar('This is how I sound.', 1); });
+  });
+  return { NIVELES, nivel, setNivel, hablar, hablarComo, callar, disponible: hay };
+})();

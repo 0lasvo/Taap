@@ -10,6 +10,8 @@
     <button class="btn btn-sm btn-outline-secondary" id="bExit"><i class="bi bi-arrow-left"></i> Terminar</button>
     <div class="bar flex-grow-1"><div class="fill" id="sProg" style="width:0%"></div></div>
     <span class="small text-body-secondary nums" id="sCount"></span>
+    <select class="form-select form-select-sm w-auto" data-voz-nivel aria-label="Voz" title="Voz: fácil (clara y lenta), normal o difícil (ritmo nativo, varios acentos)">
+      <option value="facil">Voz fácil</option><option value="normal">Voz normal</option><option value="dificil">Voz difícil</option></select>
     <span class="small text-body-secondary nums" id="sTime" title="Tiempo activo (se pausa si no tocas nada por 90 s)">0:00</span>
   </div>
   <div class="alert alert-danger" id="sErr" hidden></div>
