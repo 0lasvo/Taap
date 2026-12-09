@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taap</title>
+  <meta name="description" content="Tu plan de inglés hasta C2: vocabulario con repaso espaciado y retos, sincronizado con Taap de escritorio.">
+  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F8F8F8" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Taap">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="barra">
+  <span class="marca"><img src="icons/icon-192.png" alt="" width="26" height="26"> Taap</span>
+  <button class="chip-sync" id="chipSync" type="button" hidden><span class="punto"></span><span id="chipSyncTxt"></span></button>
+</header>
+
+<main id="app">
+  <p class="cargando" id="cargando">Cargando tu mazo…</p>
+
+  <!-- ===================== Hoy ===================== -->
+  <section class="vista" id="v-inicio" hidden>
+    <h1 id="saludo">Hola</h1>
+    <p class="sub" id="subSaludo"></p>
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-et">Para repasar</span><b id="kPend">0</b></div>
+      <div class="kpi"><span class="kpi-et">Nuevas hoy</span><b id="kNuevas">0</b></div>
+      <div class="kpi"><span class="kpi-et">Min hoy</span><b id="kMin">0</b></div>
+    </div>
+    <button class="btn btn-rosa btn-grande" type="button" data-ir="estudiar">⚡ Estudiar ahora</button>
+    <button class="btn btn-amarillo btn-grande" type="button" data-ir="retos">🎮 Retos</button>
+    <div class="aviso" id="avisoSync" hidden></div>
+    <h2>Progreso por nivel</h2>
+    <div class="niveles" id="niveles"></div>
+    <p class="nota" id="notaVoces" hidden>💡 Para una voz más natural, descarga gratis una voz en inglés «mejorada» o «Premium» en
+      Ajustes de iPhone › Accesibilidad › Contenido leído › Voces › Inglés.</p>
+  </section>
+
+  <!-- ===================== Estudiar ===================== -->
+  <section class="vista" id="v-estudiar" hidden>
+    <div class="estudio-top">
+      <button class="btn btn-chico" type="button" id="bSalir">✕ Terminar</button>
+      <div class="barra-prog"><div class="relleno" id="sProg"></div></div>
+      <span class="num" id="sCount"></span>
+    </div>
+    <div class="tarjeta" id="card" hidden>
+      <div class="badges"><span class="badge" id="cLvl"></span><span class="badge" id="cPos"></span><span class="badge rosa" id="cNew" hidden>Nueva</span><span class="badge amarillo" id="cModo" hidden></span><span class="badge coral" id="cAtascada" hidden>Atascada</span></div>
+      <div class="frente" id="cFrente" hidden><div class="frente-txt" id="cFrenteTxt"></div><div class="sub" id="cFrenteSub"></div></div>
+      <div class="palabra" id="cWordRow"><span id="cWord" lang="en"></span><button class="btn-icono" type="button" id="cSpeak" aria-label="Escuchar">🔊</button></div>
+      <div class="ipa" id="cIpa"></div>
+      <div class="sub" id="cAlt"></div>
+      <div class="reverso" id="cBack" hidden>
+        <div class="trad" id="cTr"></div>
+        <div class="nota" id="cAuto" hidden>Traducción automática, puede no ser exacta.</div>
+        <div class="aviso amarillo" id="cFalso" hidden></div>
+        <div class="bloque" id="cModos" hidden><div class="et">Modos de empleo</div><dl class="formas" id="cFormas"></dl></div>
+        <div class="bloque" id="cEjBox" hidden><div class="et">Cómo se usa</div><ul class="ejemplos" id="cEjemplos"></ul></div>
+        <div class="aviso amarillo" id="cLeech" hidden><b>Palabra atascada:</b> escribe abajo una frase tuya con ella, en una situación de tu vida.</div>
+        <div class="bloque"><div class="et">Mi frase</div><div class="mi-frase" id="cFraseTxt" hidden></div>
+          <form class="fila" id="cFraseForm"><input id="cFraseIn" maxlength="300" placeholder="Una frase tuya (opcional)" autocomplete="off"><button class="btn btn-chico" type="submit">Guardar</button></form></div>
+        <div class="regla" id="cRegla" hidden></div>
+        <details class="corregir"><summary>Corregir traducción</summary>
+          <form class="fila" id="cEdit"><input id="cEditIn" maxlength="200" placeholder="traducción 1; traducción 2"><button class="btn btn-chico" type="submit">Guardar</button></form></details>
+      </div>
+    </div>
+    <div class="acciones" id="front" hidden>
+      <button class="btn" type="button" id="bKnow">Ya la sé</button>
+      <button class="btn btn-rosa" type="button" id="bShow">Mostrar respuesta</button>
+    </div>
+    <div class="grados" id="grades" hidden>
+      <button class="grado g1" data-g="1" type="button"><b>Otra vez</b><small id="p1"></small></button>
+      <button class="grado g2" data-g="2" type="button"><b>Difícil</b><small id="p2"></small></button>
+      <button class="grado g3" data-g="3" type="button"><b>Bien</b><small id="p3"></small></button>
+      <button class="grado g4" data-g="4" type="button"><b>Fácil</b><small id="p4"></small></button>
+    </div>
+    <div class="tarjeta centro" id="done" hidden>
+      <h2 id="dTitle">¡Sesión terminada! 🎉</h2>
+      <div class="kpis"><div class="kpi"><span class="kpi-et">Repasadas</span><b id="dRev">0</b></div>
+        <div class="kpi"><span class="kpi-et">Nuevas</span><b id="dNew">0</b></div>
+        <div class="kpi"><span class="kpi-et">Aciertos</span><b id="dOk">—</b></div></div>
+      <p class="sub" id="dMsg"></p>
+      <button class="btn btn-rosa btn-grande" type="button" data-ir="inicio">Volver</button>
+    </div>
+  </section>
+
+  <!-- ===================== Retos ===================== -->
+  <section class="vista" id="v-retos" hidden>
+    <div id="rSetup">
+      <h1>Retos</h1>
+      <p class="sub">Comparar, recordar y escribir: fija mucho más que voltear tarjetas.</p>
+      <h2>1. Tipo de reto</h2>
+      <div class="opciones-modo" id="rModos"></div>
+      <h2>2. ¿Con qué palabras?</h2>
+      <select id="rFuente">
+        <option value="estudiadas">Las que ya estudié</option>
+        <option value="dificiles">Mis palabras difíciles</option>
+        <option value="nivel">Palabras de un nivel…</option>
+        <option value="no_estudiadas">Palabras que no he estudiado de un nivel…</option>
+      </select>
+      <select id="rNivel" hidden></select>
+      <h2>3. Cantidad y voz</h2>
+      <div class="segmentado" id="rCantidad"></div>
+      <div class="segmentado" id="rVoz"></div>
+      <p class="nota" id="rVozDesc"></p>
+      <button class="btn btn-rosa btn-grande" type="button" id="rEmpezar">▶ Empezar reto</button>
+      <div class="aviso coral" id="rErr" hidden></div>
+    </div>
+    <div id="rJuego" hidden>
+      <div class="estudio-top">
+        <button class="btn btn-chico" type="button" id="rSalir">✕</button>
+        <div class="barra-prog"><div class="relleno" id="rProg"></div></div>
+        <span class="num" id="rCount"></span>
+      </div>
+      <div class="marcador"><span id="rRacha">🔥 0</span><b id="rPuntos">0 pts</b></div>
+      <div class="tarjeta">
+        <div class="badges"><span class="badge" id="qTipo"></span></div>
+        <div class="reto-prompt" id="qPrompt"></div>
+        <div class="sub centro" id="qSub"></div>
+        <div class="dictado" id="qDictado" hidden>
+          <button class="btn btn-rosa" type="button" id="qPlay">🔊 Escuchar</button>
+          <button class="btn" type="button" id="qLento">🐢 Más lento</button>
+        </div>
+        <div class="dif" id="qDiff" hidden></div>
+        <div class="lista-op" id="qOpciones"></div>
+        <form class="fila" id="qEscribir" hidden autocomplete="off">
+          <input id="qInput" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe en inglés…">
+          <button class="btn btn-rosa" type="submit">OK</button></form>
+        <button class="enlace" type="button" id="qPista" hidden>💡 Pista (−3 pts)</button>
+        <div class="match" id="qMatch" hidden><div id="qMatchIzq"></div><div id="qMatchDer"></div></div>
+        <div class="aviso" id="qFb" hidden></div>
+      </div>
+      <button class="btn btn-rosa btn-grande" type="button" id="rSiguiente" hidden>Siguiente</button>
+    </div>
+    <div class="tarjeta centro" id="rFin" hidden>
+      <div class="emoji" id="fEmoji">🏆</div>
+      <h2 id="fTitulo"></h2>
+      <div class="kpis"><div class="kpi"><span class="kpi-et">Puntos</span><b id="fPuntos">0</b></div>
+        <div class="kpi"><span class="kpi-et">Aciertos</span><b id="fAciertos">0%</b></div>
+        <div class="kpi"><span class="kpi-et">Racha</span><b id="fRacha">0</b></div></div>
+      <p class="sub" id="fMsg"></p>
+      <ul class="fallos" id="fFallos"></ul>
+      <button class="btn btn-grande" type="button" id="rRepetir" hidden>Repetir las que fallé</button>
+      <button class="btn btn-rosa btn-grande" type="button" id="rOtro">Otro reto</button>
+    </div>
+  </section>
+
+  <!-- ===================== Ajustes ===================== -->
+  <section class="vista" id="v-ajustes" hidden>
+    <h1>Ajustes</h1>
+    <div class="tarjeta">
+      <h2>Sincronizar con Taap de escritorio</h2>
+      <p class="sub" id="gEstado">Inicia sesión con la misma cuenta de Google que usas en la computadora.</p>
+      <div class="aviso amarillo" id="gSinCliente" hidden>Falta configurar el acceso de Google para esta app (ver README de la carpeta <code>movil</code>).</div>
+      <button class="btn btn-rosa btn-grande" type="button" id="gEntrar">Iniciar sesión con Google</button>
+      <button class="btn btn-grande" type="button" id="gSync" hidden>⟳ Sincronizar ahora</button>
+      <label class="switch"><input type="checkbox" id="gAuto" checked> Sincronizar sola al abrir y al terminar de estudiar</label>
+      <button class="enlace" type="button" id="gSalir" hidden>Cerrar sesión</button>
+    </div>
+    <div class="tarjeta">
+      <h2>Estudio</h2>
+      <label class="campo">Palabras nuevas por día<input type="number" id="aNuevas" min="0" max="200" inputmode="numeric"></label>
+      <label class="campo">Empezar desde el nivel<select id="aNivel"></select></label>
+      <label class="switch"><input type="checkbox" id="aAudio"> Pronunciar la palabra automáticamente</label>
+      <label class="campo">Voz al pronunciar<select id="aVoz"></select></label>
+      <p class="nota" id="aVozDesc"></p>
+      <button class="btn btn-chico" type="button" id="aProbar">🔊 Probar voz</button>
+    </div>
+    <div class="tarjeta">
+      <h2>Esta app</h2>
+      <p class="sub">Tus datos se guardan en este iPhone y, si inicias sesión, en tu Google Drive (carpeta oculta de Taap). Funciona sin internet.</p>
+      <p class="sub" id="aVersion"></p>
+      <button class="enlace peligro" type="button" id="aBorrar">Borrar los datos de este iPhone</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" hidden>
+  <button type="button" data-ir="inicio"><span>🏠</span>Hoy</button>
+  <button type="button" data-ir="estudiar"><span>⚡</span>Estudiar</button>
+  <button type="button" data-ir="retos"><span>🎮</span>Retos</button>
+  <button type="button" data-ir="ajustes"><span>⚙️</span>Ajustes</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
