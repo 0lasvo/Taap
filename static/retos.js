@@ -17,7 +17,8 @@
   let segundos = 0, ultimaAccion = Date.now(), contador = null, ultimoCfg = null;
 
   // ---------- Configuración ----------
-  $('fuente').addEventListener('change', () => { $('nivelBox').hidden = $('fuente').value !== 'nivel'; });
+  $('fuente').addEventListener('change', () => { $('nivelBox').hidden = !conNivel(); });
+  const conNivel = () => ['nivel', 'no_estudiadas'].includes($('fuente').value);
   $('bEmpezar').addEventListener('click', () => empezar());
   $('bOtro').addEventListener('click', () => { $('fin').hidden = true; $('setup').hidden = false; });
   $('bRepetir').addEventListener('click', () => empezar({ ...ultimoCfg, ids: [...fallos.keys()].join(',') }));
@@ -25,7 +26,7 @@
   async function empezar(cfg) {
     cfg = cfg || {
       modo: document.querySelector('input[name="modo"]:checked').value,
-      fuente: $('fuente').value, nivel: $('fuente').value === 'nivel' ? $('nivel').value : '',
+      fuente: $('fuente').value, nivel: conNivel() ? $('nivel').value : '',
       n: document.querySelector('input[name="n"]:checked').value, reloj: $('reloj').checked,
     };
     ultimoCfg = { ...cfg, ids: undefined };

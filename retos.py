@@ -69,6 +69,11 @@ def elegir(fuente, nivel, n, ids=None):
             return filas, None
         return elegir("estudiadas", nivel, n)[0], "Todavía no tienes palabras difíciles: el reto usa tus palabras estudiadas."
     nivel = nivel if nivel in vocab.LEVELS + ["Mías"] else "A1"
+    if fuente == "no_estudiadas":
+        filas = _filas("p.nivel = ? AND g.palabra_id IS NULL", [nivel], n)
+        if len(filas) >= 4:
+            return filas, None
+        return _filas("p.nivel = ?", [nivel], n), f"Ya estudiaste casi todas las palabras de {nivel}: el reto usa todo el nivel."
     return _filas("p.nivel = ?", [nivel], n), None
 
 

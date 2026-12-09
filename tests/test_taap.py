@@ -216,7 +216,7 @@ class Paginas(unittest.TestCase):
         for u in ["/", "/registro", "/pomodoro", "/pomodoro/mini", "/vocab", "/vocab/palabras", "/vocab/estudiar",
                   "/vocab/reglas", "/vocab/retos", "/hitos", "/guia", "/config", "/perfil", "/api/hoy", "/api/pomodoro",
                   "/vocab/palabras?estado=atascadas", "/vocab/palabras?estado=reportadas",
-                  "/api/vocab/reto?modo=dictado&fuente=nivel&nivel=A2&n=8",
+                  "/api/vocab/reto?modo=dictado&fuente=nivel&nivel=A2&n=8", "/api/vocab/reto?fuente=no_estudiadas&nivel=B1&n=8",
                   "/practica", "/practica/lectura", "/practica/lectura/b1-decir-no", "/practica/shadowing",
                   "/practica/escritura", "/practica/test", "/api/practica/test", "/api/practica/shadowing?nivel=B1",
                   "/api/practica/palabra?w=went"]:
