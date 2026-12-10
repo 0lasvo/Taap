@@ -43,7 +43,7 @@ const tabla = t => (T[t] = T[t] || {});
 export async function iniciar() {
   T = (await leer('tablas')) || {};
   const r = await fetch('mazo.json');
-  if (!r.ok) throw new Error('No se pudo cargar el mazo.');
+  if (!r.ok) throw new Error(`El servidor respondió ${r.status} al pedir el mazo.`);
   mazo = await r.json();
   porId = new Map(mazo.palabras.map(p => [p.i, p]));
 }

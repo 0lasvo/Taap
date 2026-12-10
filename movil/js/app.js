@@ -419,6 +419,7 @@ $('aNivel').addEventListener('change', () => D.setConfig({ nivel_inicio: $('aNiv
 $('aAudio').addEventListener('change', () => D.setConfig({ audio_auto: $('aAudio').checked }));
 $('aVoz').addEventListener('change', () => { V.setNivel($('aVoz').value); cfgR.voz = $('aVoz').value; $('aVozDesc').textContent = V.NIVELES[$('aVoz').value].desc; V.hablar('This is how I sound.'); });
 $('aProbar').addEventListener('click', () => V.hablar('Hello! This is how I sound when I read your English words.'));
+$('aReparar').addEventListener('click', () => reparar());
 $('aBorrar').addEventListener('click', async () => {
   if (!confirm('¿Borrar todo tu progreso guardado en este iPhone? Lo que ya esté sincronizado con Google Drive no se borra de allí.')) return;
   await D.borrarTodo(); await D.meta('token', null); toast('Datos de este iPhone borrados'); ir('inicio');
@@ -505,12 +506,31 @@ $('gSalir').addEventListener('click', async () => {
   await D.meta('token', null); await D.meta('correo', null); $('chipSync').hidden = true; pintarCuenta(); toast('Sesión cerrada. Tus datos siguen en este iPhone.');
 });
 
+// Borra la caché de la app y el service worker (no tus datos de estudio) y recarga desde el servidor.
+async function reparar() {
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) { /* aunque falle, se recarga */ }
+  location.replace(location.pathname + '?r=' + Date.now() + location.hash);
+}
+
 // ================================================================= Arranque
 (async () => {
   try {
     await D.iniciar();
   } catch (e) {
-    $('cargando').textContent = 'No se pudo cargar el mazo. Abre la app una vez con internet para descargarlo.';
+    const c = $('cargando'); c.replaceChildren();
+    c.append(el('b', null, 'No se pudo cargar el mazo.'), el('br'),
+      document.createTextNode(navigator.onLine ? 'Puede que el iPhone guardara una versión vieja de la app.' : 'Abre la app una vez con internet para descargarlo.'),
+      el('br'), el('small', 'nota', `Detalle: ${e && e.message ? e.message : e}`), el('br'));
+    const b = el('button', 'btn btn-rosa', 'Reparar y recargar'); b.type = 'button'; b.style.marginTop = '1rem';
+    b.addEventListener('click', reparar); c.append(b);
+    // Si hay una versión nueva de la app, instalarla y recargar solo
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+      navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+    }
     return;
   }
   $('cargando').hidden = true; $('tabs').hidden = false;
