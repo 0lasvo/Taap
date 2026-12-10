@@ -1,4 +1,4 @@
-// Datos del iPhone: el mazo (movil/datos/mazo.json) y tu progreso, guardado en IndexedDB con EXACTAMENTE el
+// Datos del iPhone: el mazo (movil/mazo.json) y tu progreso, guardado en IndexedDB con EXACTAMENTE el
 // formato del archivo de sincronización de Taap ({tabla: {clave: fila}}). Así sincronizar es solo combinar.
 import { schedule, previews, hoyISO, ATASCADA, MASTER_DAYS } from './repaso.js';
 
@@ -42,7 +42,7 @@ const tabla = t => (T[t] = T[t] || {});
 
 export async function iniciar() {
   T = (await leer('tablas')) || {};
-  const r = await fetch('datos/mazo.json');
+  const r = await fetch('mazo.json');
   if (!r.ok) throw new Error('No se pudo cargar el mazo.');
   mazo = await r.json();
   porId = new Map(mazo.palabras.map(p => [p.i, p]));

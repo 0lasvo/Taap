@@ -39,7 +39,7 @@ de Google Cloud (`taap-517118`), para que la app vea la misma carpeta oculta de 
 
 ## Actualizar el mazo o la app
 ```
-python herramientas/exportar_movil.py   # regenera datos/mazo.json, íconos y la versión del service worker
+python herramientas/exportar_movil.py   # regenera mazo.json, íconos y la versión del service worker
 git add movil && git commit -m "…" && git push
 ```
 Al abrir la app con internet, el iPhone descarga la versión nueva sola.

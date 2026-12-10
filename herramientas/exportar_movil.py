@@ -1,8 +1,8 @@
-"""Genera los datos de la app del iPhone (movil/datos/) a partir de las mismas fuentes que Taap de escritorio.
+"""Genera los datos de la app del iPhone (movil/mazo.json) a partir de las mismas fuentes que Taap de escritorio.
 
 Uso:  python herramientas/exportar_movil.py
 
-- movil/datos/mazo.json: palabras del mazo (con IPA, modos de empleo, regla y falso amigo) y sus ejemplos.
+- movil/mazo.json: palabras del mazo (con IPA, modos de empleo, regla y falso amigo) y sus ejemplos.
 - movil/icons/: íconos de la app.
 - Actualiza VERSION en movil/sw.js para que los iPhone descarguen la versión nueva.
 El mazo se construye en una base temporal (no toca tus datos): igual que una instalación nueva de Taap.
@@ -99,8 +99,7 @@ def version():
 if __name__ == "__main__":
     try:
         datos = mazo()
-        os.makedirs(os.path.join(MOVIL, "datos"), exist_ok=True)
-        ruta = os.path.join(MOVIL, "datos", "mazo.json")
+        ruta = os.path.join(MOVIL, "mazo.json")  # no en una carpeta «datos/»: .gitignore la excluye (son tus datos en la PC)
         with open(ruta, "w", encoding="utf-8", newline="\n") as f:
             json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
         iconos()
