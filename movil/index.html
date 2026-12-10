@@ -18,9 +18,21 @@
 </head>
 <body>
 <header class="barra">
-  <span class="marca"><img src="icons/icon-192.png" alt="" width="26" height="26"> Taap</span>
+  <button class="marca" type="button" id="bMenu" aria-haspopup="true" aria-expanded="false" aria-controls="menu" hidden>
+    <img src="icons/icon-192.png" alt="" width="26" height="26"><span class="marca-txt"><b>Taap</b><span id="seccion"></span></span><span class="flecha">▾</span></button>
   <button class="chip-sync" id="chipSync" type="button" hidden><span class="punto"></span><span id="chipSyncTxt"></span></button>
 </header>
+
+<nav class="menu" id="menu" hidden aria-label="Secciones">
+  <button type="button" data-ir="inicio"><span>🏠</span>Hoy</button>
+  <button type="button" data-ir="estudiar"><span>⚡</span>Estudiar</button>
+  <button type="button" data-ir="retos"><span>🎮</span>Retos</button>
+  <button type="button" data-ir="gramatica"><span>📘</span>Gramática</button>
+  <button type="button" data-ir="escucha"><span>🎧</span>Escucha</button>
+  <button type="button" data-ir="pomodoro"><span>⏱️</span>Pomodoro</button>
+  <button type="button" data-ir="ajustes"><span>⚙️</span>Ajustes</button>
+</nav>
+<div class="velo" id="velo" hidden></div>
 
 <main id="app">
   <p class="cargando" id="cargando">Cargando tu mazo…</p>
@@ -35,7 +47,12 @@
       <div class="kpi"><span class="kpi-et">Min hoy</span><b id="kMin">0</b></div>
     </div>
     <button class="btn btn-rosa btn-grande" type="button" data-ir="estudiar">⚡ Estudiar ahora</button>
-    <button class="btn btn-amarillo btn-grande" type="button" data-ir="retos">🎮 Retos</button>
+    <div class="atajos">
+      <button class="btn" type="button" data-ir="retos">🎮 Retos</button>
+      <button class="btn" type="button" data-ir="gramatica">📘 Gramática</button>
+      <button class="btn" type="button" data-ir="escucha">🎧 Escucha</button>
+      <button class="btn" type="button" data-ir="pomodoro">⏱️ Pomodoro</button>
+    </div>
     <div class="aviso" id="avisoSync" hidden></div>
     <h2>Progreso por nivel</h2>
     <div class="niveles" id="niveles"></div>
@@ -151,6 +168,10 @@
     </div>
   </section>
 
+  <section class="vista" id="v-gramatica" hidden></section>
+  <section class="vista" id="v-escucha" hidden></section>
+  <section class="vista" id="v-pomodoro" hidden></section>
+
   <!-- ===================== Ajustes ===================== -->
   <section class="vista" id="v-ajustes" hidden>
     <h1>Ajustes</h1>
@@ -182,12 +203,6 @@
   </section>
 </main>
 
-<nav class="tabs" id="tabs" hidden>
-  <button type="button" data-ir="inicio"><span>🏠</span>Hoy</button>
-  <button type="button" data-ir="estudiar"><span>⚡</span>Estudiar</button>
-  <button type="button" data-ir="retos"><span>🎮</span>Retos</button>
-  <button type="button" data-ir="ajustes"><span>⚙️</span>Ajustes</button>
-</nav>
 <div class="toast" id="toast" hidden></div>
 <script type="module" src="js/app.js"></script>
 </body>

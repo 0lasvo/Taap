@@ -215,3 +215,51 @@ export function records() {
   return out;
 }
 export const esperarGuardado = () => guardando;
+
+// ---------------------------------------------------------------- Curso: gramática y comprensión auditiva
+let contenido = null;
+export async function cargarContenido() {
+  if (!contenido) { const r = await fetch('contenido.json'); if (!r.ok) throw new Error(`El servidor respondió ${r.status}.`); contenido = await r.json(); }
+  return contenido;
+}
+function mejores(t, campo) {
+  const out = {};
+  for (const r of Object.values(tabla(t))) {
+    if (!r.total) continue;
+    const pct = Math.round(100 * r.aciertos / r.total), k = r[campo];
+    if (!out[k] || pct > out[k].mejor) out[k] = { mejor: pct, veces: (out[k] ? out[k].veces : 0) + 1 };
+    else out[k].veces++;
+  }
+  return out;
+}
+export const avanceGramatica = () => mejores('gramatica_hecha', 'leccion');
+export const avanceEscucha = () => mejores('escuchas_hechas', 'audio');
+const minutosDe = s => (s >= 30 ? Math.max(1, Math.round(s / 60)) : 0);
+export function guardarGramatica(leccion, aciertos, total, segundos, hoy = hoyISO()) {
+  const u = uid();
+  tabla('gramatica_hecha')[clave(u)] = { leccion, fecha: hoy, aciertos, total, segundos, uid: u };
+  const m = minutosDe(segundos); registroSumar('gramatica', Math.min(m, 240), 0, hoy);
+  persistir(); return m;
+}
+export function guardarEscucha(audio, aciertos, total, escuchas, segundos, hoy = hoyISO()) {
+  const u = uid();
+  tabla('escuchas_hechas')[clave(u)] = { audio, fecha: hoy, aciertos, total, escuchas: Math.max(1, escuchas), segundos, uid: u };
+  const m = minutosDe(segundos); registroSumar('listening', Math.min(m, 240), 0, hoy);
+  persistir(); return m;
+}
+
+// ---------------------------------------------------------------- Pomodoro (misma tabla que la PC)
+export const HABILIDADES = [['vocab', 'Vocabulario'], ['listening', 'Listening'], ['reading', 'Reading'], ['speaking', 'Speaking'],
+  ['writing', 'Writing'], ['gramatica', 'Gramática'], ['pasivo', 'Pasivo (series/podcast)']];
+export function guardarPomodoro({ id, inicio, fin, habilidad, minutos, completo }) {
+  const fecha = fin.slice(0, 10), k = clave(id);
+  if (tabla('pomodoros')[k] || minutos < 1) return false;  // el mismo bloque no se registra dos veces
+  tabla('pomodoros')[k] = { id, fecha, inicio, fin, habilidad, minutos: Math.min(240, minutos), completo: completo ? 1 : 0 };
+  registroSumar(habilidad, Math.min(240, minutos), 0, fecha);
+  persistir(); return true;
+}
+export function pomodorosDe(dia = hoyISO()) {
+  return Object.values(tabla('pomodoros')).filter(p => p.fecha === dia).sort((a, b) => (a.fin < b.fin ? 1 : -1));
+}
+export function minutosPorHabilidad(dia = hoyISO()) { return { ...(tabla('registro')[clave(dia)] || {}) }; }
+export const isoLocal = d => { const p = n => String(n).padStart(2, '0'); return `${hoyISO(d)}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };

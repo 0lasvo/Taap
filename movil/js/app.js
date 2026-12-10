@@ -5,6 +5,8 @@ import * as V from './voz.js';
 import { hoyISO } from './repaso.js';
 import { Drive, sincronizar, SyncError } from './sincro.js';
 import { GOOGLE_CLIENT_ID } from '../config.js';
+import * as Curso from './curso.js';
+import * as Pomo from './pomodoro.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -16,16 +18,30 @@ function toast(msg, ms = 3200) {
 }
 
 // ================================================================= Navegación
+const SECCIONES = { inicio: 'Hoy', estudiar: 'Estudiar', retos: 'Retos', gramatica: 'Gramática', escucha: 'Escucha', pomodoro: 'Pomodoro', ajustes: 'Ajustes' };
+function menu(abrir) {
+  $('menu').hidden = !abrir; $('velo').hidden = !abrir;
+  $('bMenu').setAttribute('aria-expanded', String(abrir)); $('bMenu').classList.toggle('abierto', abrir);
+}
+$('bMenu').addEventListener('click', () => menu($('menu').hidden));
+$('velo').addEventListener('click', () => menu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 function ir(v) {
+  menu(false);
   if (vista === 'estudiar' && v !== 'estudiar' && E.activa && !E.terminada) terminarEstudio(true);
+  if (vista === 'escucha' && v !== 'escucha') V.callar();
   vista = v;
+  $('seccion').textContent = SECCIONES[v] || '';
   document.querySelectorAll('.vista').forEach(s => { s.hidden = s.id !== `v-${v}`; });
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('activa', b.dataset.ir === v));
+  document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('activa', b.dataset.ir === v));
   scrollTo(0, 0);
   if (v === 'inicio') pintarInicio();
   if (v === 'estudiar') empezarEstudio();
   if (v === 'retos') mostrarSetupRetos();
   if (v === 'ajustes') pintarAjustes();
+  if (v === 'gramatica') Curso.mostrarGramatica($('v-gramatica'));
+  if (v === 'escucha') Curso.mostrarEscucha($('v-escucha'));
+  if (v === 'pomodoro') Pomo.mostrar($('v-pomodoro'));
   history.replaceState(null, '', `#${v}`);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
@@ -533,9 +549,10 @@ async function reparar() {
     }
     return;
   }
-  $('cargando').hidden = true; $('tabs').hidden = false;
+  $('cargando').hidden = true; $('bMenu').hidden = false;
+  Curso.iniciar({ toast, autoSync }); Pomo.iniciar({ toast, autoSync });
   const v = location.hash.slice(1);
-  ir(['inicio', 'estudiar', 'retos', 'ajustes'].includes(v) ? v : 'inicio');
+  ir(SECCIONES[v] ? v : 'inicio');
   $('aVersion').textContent = `Mazo: ${D.todas().length.toLocaleString('es-MX')} palabras.`;
   if (await D.meta('correo')) { chip('pend', 'Sin sincronizar'); autoSync(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden && E.activa && E.graded) D.esperarGuardado(); });

@@ -3,6 +3,7 @@
 Uso:  python herramientas/exportar_movil.py
 
 - movil/mazo.json: palabras del mazo (con IPA, modos de empleo, regla y falso amigo) y sus ejemplos.
+- movil/contenido.json: curso de gramática y audios de comprensión auditiva.
 - movil/icons/: íconos de la app.
 - Actualiza VERSION en movil/sw.js para que los iPhone descarguen la versión nueva.
 El mazo se construye en una base temporal (no toca tus datos): igual que una instalación nueva de Taap.
@@ -65,6 +66,13 @@ def mazo():
     return {"palabras": palabras, "reglas": reglas_usadas, "niveles": vocab.LEVELS}
 
 
+def contenido():
+    """Curso de gramática y comprensión auditiva (mismos archivos que la versión de escritorio)."""
+    import escucha_datos
+    import gramatica_datos
+    return {"gramatica": gramatica_datos.LECCIONES, "escucha": escucha_datos.AUDIOS}
+
+
 def iconos():
     sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
     import generar_icono as gi
@@ -102,6 +110,8 @@ if __name__ == "__main__":
         ruta = os.path.join(MOVIL, "mazo.json")  # no en una carpeta «datos/»: .gitignore la excluye (son tus datos en la PC)
         with open(ruta, "w", encoding="utf-8", newline="\n") as f:
             json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+        with open(os.path.join(MOVIL, "contenido.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(contenido(), f, ensure_ascii=False, separators=(",", ":"))
         iconos()
         v = version()
         print(f"Mazo: {len(datos['palabras'])} palabras ({os.path.getsize(ruta) // 1024} KB) · versión {v}")

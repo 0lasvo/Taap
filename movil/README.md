@@ -1,7 +1,8 @@
 # Taap móvil (iPhone)
 
-App web instalable (PWA) con el **vocabulario** (repaso espaciado FSRS) y los **retos** de Taap. Funciona sin internet
-y se sincroniza con Taap de escritorio a través del mismo archivo de tu Google Drive.
+App web instalable (PWA) con el **vocabulario** (repaso espaciado FSRS), los **retos**, el curso de **gramática**,
+la **comprensión auditiva** y el **Pomodoro** de Taap. Funciona sin internet y se sincroniza con Taap de escritorio
+a través del mismo archivo de tu Google Drive. El menú está en el ícono de Taap (arriba a la izquierda).
 
 - Mismo algoritmo que la PC: `js/repaso.js` es un port línea por línea de `vocab.py` + `fsrs` (Python).
 - Misma sincronización: `js/sincro.js` combina igual que `sync.py` (3 vías, mismas reglas por tabla).
